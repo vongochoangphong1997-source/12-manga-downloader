@@ -34,7 +34,7 @@ Linux, and as a **command line tool** for scripts, servers and Docker.
 
 ## Features
 
-- **[590 supported sites](#supported-sites)**, from big aggregators to small
+- **[592 supported sites](#supported-sites)**, from big aggregators to small
   scanlation groups.
 - In the app, **paste a URL and it loads**: the series, its chapters and the
   languages and scanlation groups it offers appear on their own.
@@ -330,7 +330,7 @@ environment variables.
 ## Supported sites
 
 <details>
-<summary><b>Show all 590 supported sites</b></summary>
+<summary><b>Show all 592 supported sites</b></summary>
 <br>
 
 | Site | Notes | Last verified |
@@ -723,6 +723,7 @@ environment variables.
 | [natsu.one](https://natsu.one) | NatsuID, Indonesian, some NSFW, former natsu.id | 2026-11-16 |
 | [nebulosascan.com](https://nebulosascan.com) | Portuguese | 2026-11-23 |
 | [nekoproject.org](https://nekoproject.org) | Spanish | 2026-11-23 |
+| [nettruyenar.com](https://nettruyenar.com) | NetTruyen, Vietnamese; mirrors on other domains are detected by markup | 2026-11-29 |
 | [ngamenkomik05.blogspot.com](https://ngamenkomik05.blogspot.com) | Indonesian | 2026-11-25 |
 | [nhaduong.com](https://nhaduong.com) | Vietnamese | 2026-11-23 |
 | [niji-translations.com](https://niji-translations.com) | Niji, Arabic, yuri | 2026-11-16 |
@@ -854,6 +855,7 @@ environment variables.
 | [tritinia.org](https://tritinia.org) | Tritinia Scans | 2026-11-16 |
 | [trmanga.com](https://trmanga.com) |  | 2026-11-16 |
 | [trmangaoku.com](https://trmangaoku.com) | Turkish | 2026-11-16 |
+| [truyenqqko.com](https://truyenqqko.com) | TruyenQQ, Vietnamese | 2026-11-29 |
 | [truyentranhdammyy.site](https://truyentranhdammyy.site) | Vietnamese, mostly NSFW | 2026-11-16 |
 | [tsundoku.com.br](https://tsundoku.com.br) | Portuguese | 2026-11-16 |
 | [tumanga.net](https://tumanga.net) | Spanish | 2026-11-09 |

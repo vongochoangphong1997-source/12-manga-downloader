@@ -206,6 +206,17 @@ var plainHTMLSelectors = []SiteSelector{
 		VolumeHeader: "dt",
 		VolumeScope:  "dd",
 	},
+	// TruyenQQ (Vietnamese; truyenqqko.com and its rotating mirrors): the
+	// series page lists every chapter, and readers ship their images as plain
+	// <img> tags whose CDN wants the site's Referer
+	{
+		Title:      `h1[itemprop="name"]`,
+		Rows:       ".works-chapter-list .works-chapter-item",
+		Link:         ".name-chap a",
+		ChapterTitle: ".name-chap a",
+		Image:        ".page-chapter img",
+		SeriesLink:   `a[itemprop="item"][href*="/truyen-tranh/"]`,
+	},
 	// manhuaplus.top: NetTruyen theme, not Madara like manhuaplus.com below;
 	// the series page lists every chapter and readers ship their images in HTML.
 	{

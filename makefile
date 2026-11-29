@@ -399,6 +399,7 @@ grabber: \
 	grabber/namicomic \
 	grabber/naver \
 	grabber/nebulosascan \
+	grabber/nettruyen \
 	grabber/ngamenkomik05 \
 	grabber/nhaduong \
 	grabber/nijitranslations \
@@ -1080,6 +1081,8 @@ grabber/mkissa:
 # bestChallenge/challenge titles use the same API; 183559 is a free series
 grabber/naver:
 	go run . 'https://comic.naver.com/webtoon/list?titleId=183559' 2-3
+grabber/nettruyen:
+	go run . https://nettruyenar.com/truyen-tranh/anh-sang-arad-25941 95
 
 # sites needing a real browser: not part of the `grabber` target since they
 # open a Chrome window and may require solving an interactive challenge
@@ -1520,6 +1523,7 @@ grabber/html: \
 	grabber/toomtammanga \
 	grabber/toonhunter \
 	grabber/trmanga \
+	grabber/truyenqq \
 	grabber/tsundoku \
 	grabber/tumanga \
 	grabber/uchuujinmangas \
@@ -1584,6 +1588,8 @@ grabber/asura:
 
 grabber/trmanga:
 	go run . https://trmanga.com/webtoon/no-place-for-the-fake-princess 50
+grabber/truyenqq:
+	go run . https://truyenqqko.com/truyen-tranh/cau-be-cua-than-chet-9441 350
 
 grabber/uzaymanga:
 	go run . https://uzaymanga.com/manga/kunlun-daginin-seytani-ustasi 10

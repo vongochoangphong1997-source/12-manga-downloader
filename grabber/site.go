@@ -240,6 +240,7 @@ func (g *Grabber) IdentifySite() (Site, []error) {
 		NewMeowingByMarkup(g),
 		NewMangaHub(g),
 		NewFansubsCat(g),
+		NewNettruyen(g),
 		plainHTML,
 		NewTcb(g),
 		NewJestful(g),
