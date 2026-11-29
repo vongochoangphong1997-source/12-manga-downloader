@@ -1,0 +1,44 @@
+{
+  "status": {
+    "fetching": "Đang lấy danh sách trang…",
+    "downloading": "đang tải",
+    "archiving": "đang đóng gói",
+    "done": "xong",
+    "failed": "lỗi: {{reason}}",
+    "skipped": "bỏ qua: {{reason}}"
+  },
+  "short": {
+    "fetching": "Đang lấy danh sách trang…",
+    "phase": "{{phase}} · {{percent}}",
+    "packing": "Đang đóng gói",
+    "downloading": "Đang tải",
+    "done": "Đã lưu",
+    "failed": "Lỗi",
+    "skipped": "Bỏ qua"
+  },
+  "title": {
+    "bundle": "Gói: chương {{range}}",
+    "volume": "{{volume}} · chương {{first}}–{{last}}",
+    "volumeChapter": "{{volume}} · chương {{first}}",
+    "volumeParts": "{{volume}} · {{count}} phần"
+  },
+  "phase": {
+    "gathering": "Đang thu thập thông tin…",
+    "downloading": "Đang tải…",
+    "downloadingLabel": "Đang tải {{label}}",
+    "creatingBundle": "Đang tạo gói cho chương {{range}}",
+    "waiting": "Đang chờ…",
+    "packing": "Đang đóng gói…"
+  },
+  "reason": {
+    "cancelled": "đã hủy trước khi mọi chương của nó bắt đầu",
+    "skipped": "mọi trang đều bị loại bởi --skip-pages",
+    "download": "tải xuống: {{reason}}",
+    "packing": "đóng gói: {{reason}}",
+    "filename": "tên file: {{reason}}",
+    "locked": "chương bị khóa",
+    "emptyVolume": "không tải được chương nào của tập này",
+    "exists": "{{name}} đã tồn tại",
+    "noPages": "không tìm thấy trang nào"
+  }
+}

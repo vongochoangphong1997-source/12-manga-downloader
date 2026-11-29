@@ -1,0 +1,8 @@
+{
+  "title": "Có bản cập nhật",
+  "body": "Đã có {{brand}} {{latest}} (bạn đang dùng {{current}}).",
+  "later": "Để sau",
+  "releaseNotes": "Ghi chú phát hành",
+  "now": "Cập nhật ngay",
+  "downloading": "Đang tải…"
+}

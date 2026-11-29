@@ -1,0 +1,46 @@
+{
+  "blocker": {
+    "loading": "Hãy chờ bộ truyện tải xong.",
+    "notLoaded": "Tải một bộ truyện để chọn chương.",
+    "stale": "Bộ lọc đã thay đổi: hãy tải lại bộ truyện trước.",
+    "noChapters": "Hãy chọn ít nhất một chương.",
+    "noVolumes": "Trang này không liệt kê tập: hãy nhập tập dưới dạng khoảng chương, ví dụ {{example}}."
+  },
+  "label": {
+    "download": "Tải xuống",
+    "chapters": "Tải {{chapters}}",
+    "bundle": "Tải {{chapters}} thành một file",
+    "volumes": "Tải {{volumes}} ({{chapters}})",
+    "volumesAndChapters": "Tải {{volumes}} và {{chapters}}",
+    "partsMerged": "Tải {{chapters}}, gộp các phần"
+  },
+  "dest": {
+    "cbzFiles": "Các file CBZ",
+    "cbzPerVolume": "Mỗi tập một file CBZ",
+    "cbzBundle": "Một file CBZ",
+    "cbrFiles": "Các file CBR",
+    "cbrPerVolume": "Mỗi tập một file CBR",
+    "cbrBundle": "Một file CBR",
+    "epubFiles": "Các file EPUB",
+    "epubPerVolume": "Mỗi tập một file EPUB",
+    "epubBundle": "Một file EPUB",
+    "pdfFiles": "Các file PDF",
+    "pdfPerVolume": "Mỗi tập một file PDF",
+    "pdfBundle": "Một file PDF",
+    "rawFiles": "Thư mục ảnh",
+    "rawPerVolume": "Mỗi tập một thư mục",
+    "rawBundle": "Một thư mục ảnh",
+    "files": "Các file"
+  },
+  "where": "{{what}} trong <dir>{{dir}}</dir>",
+  "progress": {
+    "label": "Tiến độ chung",
+    "chapters": "Xong {{done}}/{{total}} chương",
+    "files": "Xong {{done}}/{{total}} file",
+    "bundle": "Đang tạo gói",
+    "finishing": "Đang hoàn tất các chương hiện tại",
+    "cancelHint": "Các chương đang tải sẽ tải xong; không bắt đầu chương mới."
+  },
+  "cancelling": "Đang hủy…",
+  "failed": "Không tải được: {{error}}"
+}

@@ -1,0 +1,26 @@
+{
+  "url": {
+    "label": "Link bộ truyện",
+    "placeholder": "Dán link của bộ truyện hoặc một chương của nó",
+    "clear": "Xóa",
+    "clearLabel": "Xóa link",
+    "paste": "Dán",
+    "pasteLabel": "Dán link từ bộ nhớ tạm"
+  },
+  "load": {
+    "load": "Tải",
+    "loading": "Đang tải…",
+    "reload": "Tải lại"
+  },
+  "filter": {
+    "heading": "Lọc danh sách",
+    "language": "Ngôn ngữ",
+    "scanlator": "Nhóm dịch",
+    "any": "bất kỳ",
+    "noLanguage": "Trang này không có lựa chọn ngôn ngữ",
+    "noScanlator": "Trang này không có nhóm dịch để chọn",
+    "notApplied": "Chưa áp dụng",
+    "appliesAtOnce": "Chọn là áp dụng ngay",
+    "appliesOnLoad": "Áp dụng khi tải bộ truyện"
+  }
+}

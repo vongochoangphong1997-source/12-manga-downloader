@@ -211,7 +211,7 @@ function scenarioFrom(search: string): Scenario {
   return (SCENARIOS as readonly string[]).includes(value ?? '') ? (value as Scenario) : 'empty';
 }
 
-/** ?lang=system is the preference that follows the system; anything else but en, es, ca or ja is English */
+/** ?lang=system is the preference that follows the system; anything else but en, es, ca, ja or vi is English */
 function uiLanguageFrom(search: string): LangPref {
   const value = new URLSearchParams(search).get('lang');
   if (value === 'system') {

@@ -1,0 +1,83 @@
+{
+  "locked": {
+    "running": "Tùy chọn bị khóa khi đang tải xuống.",
+    "loading": "Tùy chọn bị khóa khi đang tải bộ truyện."
+  },
+  "save": {
+    "title": "Lưu",
+    "folder": "Thư mục",
+    "notSet": "Chưa đặt",
+    "browse": "Chọn…"
+  },
+  "skipExisting": {
+    "label": "Bỏ qua file đã có",
+    "hint": "File đã có trong thư mục sẽ không bị tải lại. Muốn tải lại một file hỏng thì xóa nó trước."
+  },
+  "format": {
+    "label": "Định dạng",
+    "cbz": "CBZ",
+    "cbr": "CBR",
+    "raw": "Thư mục",
+    "epub": "EPUB",
+    "pdf": "PDF"
+  },
+  "readingDirection": {
+    "label": "Hướng đọc",
+    "rtl": "Phải sang trái",
+    "ltr": "Trái sang phải",
+    "hint": "Chiều lật trang: manga đọc từ phải sang trái, truyện tranh phương Tây từ trái sang phải."
+  },
+  "packAs": {
+    "label": "Đóng gói theo",
+    "chapters": "Chương",
+    "parts": "Gộp phần",
+    "volumes": "Tập",
+    "bundle": "Một file"
+  },
+  "packHint": {
+    "chapters": "Mỗi chương một file.",
+    "parts": "Mỗi chương một file, các phần của chương được gộp vào. Chương không chia phần vẫn ra một file như bình thường.",
+    "volumes": "Mỗi tập một file, đặt ở phía trên danh sách chương. Chương không thuộc tập nào sẽ ra file riêng.",
+    "volumesNotLoaded": "Mỗi tập một file, đặt ở phía trên danh sách chương (khi đã tải). Chương không thuộc tập nào sẽ ra file riêng.",
+    "bundle": "Gộp các chương đã chọn vào một file duy nhất."
+  },
+  "pages": {
+    "title": "Trang",
+    "convert": "Chuyển sang JPEG",
+    "avif": "AVIF",
+    "webp": "WebP",
+    "convertHint": "Đa số máy đọc sách không mở được AVIF; WebP hay lỗi trên màn hình e-ink.",
+    "avifEpub": "Luôn bật với EPUB: trình đọc không hiển thị được AVIF.",
+    "convertPdf": "Luôn bật với PDF: PDF không nhúng được AVIF hay WebP.",
+    "compress": {
+      "label": "Nén trang",
+      "hint": "Lưu trang dưới dạng JPEG nếu làm file nhỏ hơn. Trang JPEG chỉ nhỏ đi khi đặt chất lượng JPEG thấp hơn, trong mục Nâng cao."
+    },
+    "quality": {
+      "label": "Chất lượng JPEG",
+      "hint": "Từ 1 đến 100: áp dụng cho mọi trang lưu dạng JPEG, do Chuyển sang JPEG hoặc Nén trang. Thấp hơn thì file nhỏ hơn.",
+      "invalid": "Hãy nhập một số nguyên từ 1 đến 100."
+    }
+  },
+  "skipPages": {
+    "label": "Bỏ trang",
+    "placeholder": "ví dụ {{example}}",
+    "hint": "Vị trí trang bị loại khỏi mọi chương: {{first}} là trang thứ hai, {{last}} là trang cuối."
+  },
+  "advanced": {
+    "title": "Nâng cao"
+  },
+  "template": {
+    "label": "Mẫu tên file",
+    "hint": "Dùng <code>{{series}}</code>, <code>{{number}}</code>, <code>{{title}}</code>, <code>{{siteTitle}}</code>, <code>{{group}}</code>, <code>{{volume}}</code> và <code>{{version}}</code>; <code>{{padded}}</code> thêm số 0 vào trước số. Nếu để nguyên, tập sẽ được đặt tên <code>{{volumeName}}</code>, hoặc <code>{{volumeGroupName}}</code> khi các chương cùng một nhóm dịch.",
+    "reset": "Dùng mẫu mặc định"
+  },
+  "browser": {
+    "label": "Hiện cửa sổ trình duyệt",
+    "hint": "Hiếm khi cần: cửa sổ tự mở khi trang web yêu cầu.",
+    "auto": "Cần cho trang này: cửa sổ sẽ tự mở."
+  },
+  "folder": {
+    "dialogTitle": "Chọn thư mục lưu"
+  }
+}

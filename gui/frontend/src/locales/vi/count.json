@@ -1,0 +1,20 @@
+{
+  "chapter_one": "{{count}} chương",
+  "chapter_other": "{{count}} chương",
+  "volume_one": "{{count}} tập",
+  "volume_other": "{{count}} tập",
+  "volumeFile_one": "{{count}} file tập",
+  "volumeFile_other": "{{count}} file tập",
+  "failed_one": "{{count}} lỗi",
+  "failed_other": "{{count}} lỗi",
+  "existing_one": "{{count}} đã tải trước đó",
+  "existing_other": "{{count}} đã tải trước đó",
+  "skipped_one": "{{count}} bỏ qua",
+  "skipped_other": "{{count}} bỏ qua",
+  "saved_one": "{{count}} đã lưu",
+  "saved_other": "{{count}} đã lưu",
+  "error_one": "{{count}} lỗi",
+  "error_other": "{{count}} lỗi",
+  "warning_one": "{{count}} cảnh báo",
+  "warning_other": "{{count}} cảnh báo"
+}

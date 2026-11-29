@@ -1,0 +1,12 @@
+{
+  "starting": "Đang khởi động…",
+  "readFailed": "Không đọc được trạng thái của cửa sổ: {{error}}",
+  "tabs": {
+    "label": "Bảng bên",
+    "options": "Tùy chọn",
+    "activity": "Hoạt động"
+  },
+  "download": "Tải xuống",
+  "running": "đang chạy",
+  "finished": "đã xong"
+}

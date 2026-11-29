@@ -102,7 +102,7 @@ describe('SettingsDialog', () => {
   });
 
   it('links the author alias and the license, untranslated, in each language', () => {
-    const lines = { en: 'Made with love by', es: 'Hecho con amor por', ca: 'Fet amb amor per', ja: '作者:' };
+    const lines = { en: 'Made with love by', es: 'Hecho con amor por', ca: 'Fet amb amor per', ja: '作者:', vi: 'Làm bằng cả tấm lòng bởi' };
     const author = '<a href="https://github.com/elboletaire">elboletaire</a>';
     const license = `<a href="${LICENSE_URL}">AGPL-3.0</a>`;
     for (const lang of LANGS) {
@@ -117,6 +117,7 @@ describe('SettingsDialog', () => {
       es: 'Apóyame en Ko-fi',
       ca: 'Dona&#x27;m suport a Ko-fi',
       ja: 'Ko-fiで応援する',
+      vi: 'Ủng hộ tác giả trên Ko-fi',
     };
     for (const lang of LANGS) {
       const html = render(lang, state());
@@ -138,5 +139,9 @@ describe('websiteURL', () => {
     expect(websiteURL('es')).toBe('https://mangadownloader.cat/es/');
     expect(websiteURL('ca')).toBe('https://mangadownloader.cat/ca/');
     expect(websiteURL('ja')).toBe('https://mangadownloader.cat/ja/');
+  });
+
+  it('sends vi to the English root, as the website has no Vietnamese pages', () => {
+    expect(websiteURL('vi')).toBe('https://mangadownloader.cat/');
   });
 });

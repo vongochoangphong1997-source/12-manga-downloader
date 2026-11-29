@@ -1,0 +1,31 @@
+{
+  "merged_one": "{{count}} chương gộp từ các phần",
+  "merged_other": "{{count}} chương gộp từ các phần",
+  "headline": {
+    "cancelledNoBundle": "Đã hủy, không tạo gói nào",
+    "cancelled": "Đã hủy, {{saved}}",
+    "bundleFailed": "Không ghi được gói",
+    "bundleExists": "Đã tải trước đó",
+    "bundleSaved": "Đã lưu {{bundle}}",
+    "inVolumes": "{{saved}} trong {{volumes}}",
+    "mergedFromParts": "{{saved}}, {{merged}}",
+    "nothingSaved": "Không lưu được gì",
+    "separator": ", "
+  },
+  "sentence": {
+    "cancelledNoBundle": "Đã hủy. Không tạo gói nào.",
+    "cancelledBeforeSaving": "Đã hủy trước khi lưu được gì.",
+    "savedBefore_one": "Đã hủy. {{count}} chương đã được lưu trước khi dừng, trong {{dir}}.",
+    "savedBefore_other": "Đã hủy. {{count}} chương đã được lưu trước khi dừng, trong {{dir}}.",
+    "bundleFailed": "Không ghi được gói.",
+    "bundleExists": "Gói đã có sẵn trong {{dir}}, nên không tải gì.",
+    "bundleSaved": "Đã lưu {{bundle}} vào {{dir}} ({{chapters}}).",
+    "mergedFromParts_one": "Đã lưu {{count}} chương vào {{dir}}, có {{merged}}.",
+    "mergedFromParts_other": "Đã lưu {{count}} chương vào {{dir}}, có {{merged}}.",
+    "volumeFiles_one": "Đã lưu {{count}} chương vào {{dir}}, thành {{files}}.",
+    "volumeFiles_other": "Đã lưu {{count}} chương vào {{dir}}, thành {{files}}.",
+    "saved_one": "Đã lưu {{count}} chương vào {{dir}}.",
+    "saved_other": "Đã lưu {{count}} chương vào {{dir}}.",
+    "nothingSaved": "Không lưu được gì."
+  }
+}

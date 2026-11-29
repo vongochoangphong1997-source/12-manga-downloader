@@ -1,0 +1,31 @@
+{
+  "label": "Tập",
+  "placeholder": "{{example}} (để trống thì dùng tập của trang)",
+  "title": "Các khoảng chương, mỗi nhóm là một tập, cách nhau bằng \"{{separator}}\". Bắt đầu một nhóm bằng \"{{prefix}}\" để đặt số tập, ví dụ \"{{example}}\".",
+  "useSite": "Dùng tập của trang",
+  "summary": {
+    "own_one": "{{count}} tập{{outside}}",
+    "own_other": "{{count}} tập{{outside}}",
+    "none": "Không có chương nào thuộc các tập này.",
+    "site": "Tập của trang: {{volumes}}{{outside}}",
+    "listed_one": "{{count}} tập, theo cách trang sắp xếp (không viết được dưới dạng khoảng chương){{outside}}",
+    "listed_other": "{{count}} tập, theo cách trang sắp xếp (không viết được dưới dạng khoảng chương){{outside}}",
+    "unlisted": "Trang này không liệt kê tập: hãy nhập tập dưới dạng khoảng chương.",
+    "outside_one": ", {{count}} chương nằm ngoài",
+    "outside_other": ", {{count}} chương nằm ngoài"
+  },
+  "group": {
+    "volume": "Tập {{number}}",
+    "loose": "Không thuộc tập nào"
+  },
+  "span": {
+    "none": "không có chương",
+    "one": "chương {{number}}",
+    "range": "chương {{first}}–{{last}}"
+  },
+  "parts": {
+    "chapter": "Chương {{number}}",
+    "count_one": "{{count}} phần",
+    "count_other": "{{count}} phần"
+  }
+}

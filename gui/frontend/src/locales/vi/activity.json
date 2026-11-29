@@ -1,0 +1,20 @@
+{
+  "emptyTitle": "Chưa tải gì cả.",
+  "emptyHint": "Chọn chương rồi bấm Tải xuống: mỗi chương sẽ hiện ở đây khi được tải và đóng gói.",
+  "lastDownload": "Lần tải gần nhất",
+  "openFolder": "Mở thư mục",
+  "existingNote_one": "{{count}} chương đã có sẵn trong thư mục nên được bỏ qua.",
+  "existingNote_other": "{{count}} chương đã có sẵn trong thư mục nên được bỏ qua.",
+  "skippedNote_one": "{{count}} chương bị bỏ qua: tùy chọn bỏ trang đã loại hết mọi trang.",
+  "skippedNote_other": "{{count}} chương bị bỏ qua: tùy chọn bỏ trang đã loại hết mọi trang.",
+  "failedChapters": "Chương bị lỗi",
+  "bundle": "Gói",
+  "chaptersInRun": "Các chương trong lượt này",
+  "thisRun": "Lượt này",
+  "lastRun": "Lượt trước",
+  "progress": "· xong {{finished}}/{{total}}",
+  "queued_one": "Còn {{count}} chương đang chờ",
+  "queued_other": "Còn {{count}} chương đang chờ",
+  "progressOf": "Tiến độ của {{title}}{{tags}}",
+  "progressBundle": "Tiến độ của gói"
+}

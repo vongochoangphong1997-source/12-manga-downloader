@@ -1,0 +1,27 @@
+{
+  "title": "Cài đặt",
+  "open": "Cài đặt",
+  "close": "Đóng",
+  "language": {
+    "heading": "Ngôn ngữ",
+    "systemOption": "Theo hệ thống ({{language}})"
+  },
+  "start": {
+    "heading": "Màn hình khởi đầu",
+    "simple": "Mở bằng giao diện đơn giản",
+    "hint": "Chỉ hiện logo và ô nhập link cho tới khi bắt đầu tải một bộ truyện."
+  },
+  "updates": {
+    "heading": "Cập nhật",
+    "check": "Kiểm tra phiên bản mới khi khởi động",
+    "hint": "Kiểm tra bản phát hành mới nhất mỗi lần mở ứng dụng, và đếm số người dùng hằng tháng mà không lưu IP của bạn.",
+    "devHint": "Bản phát triển không kiểm tra cập nhật."
+  },
+  "about": {
+    "version": "Manga Downloader {{version}}",
+    "website": "Trang web",
+    "issues": "Báo lỗi",
+    "kofi": "Ủng hộ tác giả trên Ko-fi",
+    "madeBy": "Làm bằng cả tấm lòng bởi <author>{{author}}</author> · © {{years}} · <license>{{license}}</license>"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Trình duyệt cần bạn thao tác",
+  "dismiss": "Bỏ qua",
+  "show": "Hiện cửa sổ trình duyệt",
+  "alert": "Một cửa sổ trình duyệt đã mở để vượt qua bước kiểm tra của {{host}}. Có thể bạn cần giải captcha hoặc câu đố ở đó; việc tải sẽ tự tiếp tục khi xong.",
+  "alertNamed": "{{browser}} đã mở một cửa sổ để vượt qua bước kiểm tra của {{host}}. Có thể bạn cần giải captcha hoặc câu đố ở đó; việc tải sẽ tự tiếp tục khi xong."
+}

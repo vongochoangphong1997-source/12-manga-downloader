@@ -1,0 +1,54 @@
+{
+  "section": "Chương",
+  "empty": {
+    "title": "Bắt đầu với một bộ truyện",
+    "paste": "Dán link của bộ truyện vào thanh phía trên (hoặc bấm nút Dán). Link của bất kỳ chương nào trong bộ cũng được.",
+    "listed": "Các chương sẽ được liệt kê ở đây, sẵn sàng để chọn và lưu cho trình đọc của bạn."
+  },
+  "loading": {
+    "asking": "Đang lấy danh sách chương từ {{host}}…",
+    "fetching": "Đang tải danh sách chương…"
+  },
+  "failed": {
+    "title": "Không tải được bộ truyện này",
+    "hint": "Hãy kiểm tra link có mở được bộ truyện trên trình duyệt không. Trang có bước kiểm tra Cloudflare có thể cần bật <em>Hiện cửa sổ trình duyệt</em>, trong Tùy chọn › Nâng cao.",
+    "retry": "Thử lại"
+  },
+  "reloading": "Đang tải lại…",
+  "splitParts_one": "{{count}} chương chia thành nhiều phần",
+  "splitParts_other": "{{count}} chương chia thành nhiều phần",
+  "selected": "Đã chọn <strong>{{selected}}</strong>/{{total}}",
+  "selectAll": "Chọn tất cả",
+  "selectNone": "Bỏ chọn tất cả",
+  "addRange": "Thêm khoảng vào lựa chọn",
+  "rangeLabel": "Khoảng chương cần thêm vào lựa chọn",
+  "rangeNone": "Không có chương nào khớp với khoảng đó.",
+  "rangeAdded_one": "Đã thêm {{count}} chương.",
+  "rangeAdded_other": "Đã thêm {{count}} chương.",
+  "listLabel": "Các chương của {{title}}",
+  "noneSelected": "chưa chọn",
+  "group": {
+    "selected_one": "đã chọn {{count}}",
+    "selected_other": "đã chọn {{count}}",
+    "aria": "{{label}} · {{detail}}, đã chọn {{selected}}/{{total}}",
+    "ariaFolded": "{{label}} · {{detail}}, đã chọn {{selected}}/{{total}}, đang thu gọn",
+    "fold": "Thu gọn {{label}}",
+    "unfold": "Mở rộng {{label}}"
+  },
+  "parts": {
+    "whole": "cả chương",
+    "partial": "{{selected}}/{{total}} phần",
+    "none": "Không có chương nào của bộ này được chia thành nhiều phần, nên mỗi chương vẫn ra một file như bình thường.",
+    "partialHint": "Chỉ các phần được chọn mới vào file của chương"
+  },
+  "locked": "Bị khóa nên không chọn được",
+  "duplicates": {
+    "language": "Một số số chương được liệt kê theo từng ngôn ngữ; nhãn ngôn ngữ giúp phân biệt.",
+    "group": "Một số số chương được liệt kê theo từng nhóm dịch; nhãn nhóm giúp phân biệt."
+  },
+  "hint": {
+    "volume": "Bấm vào một tập để chọn mọi chương của tập · <kbd>←</kbd><kbd>→</kbd> thu gọn · <kbd>Space</kbd> bật/tắt",
+    "part": "Bấm vào một chương để chọn mọi phần của chương · <kbd>←</kbd><kbd>→</kbd> thu gọn · <kbd>Space</kbd> bật/tắt",
+    "plain": "<kbd>Shift</kbd>+bấm để chọn cả khoảng · <kbd>↑</kbd><kbd>↓</kbd> di chuyển · <kbd>Space</kbd> bật/tắt"
+  }
+}
