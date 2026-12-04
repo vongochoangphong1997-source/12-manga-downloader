@@ -62,6 +62,18 @@ func tcbSeriesPath(u string) string {
 // and www.webtoonia.fun, which redirects to the apex.
 var tcbMovedHostRe = regexp.MustCompile(`(?i)^(https?://)(?:www\.)?(?:diamondfansub|webtoonia)\.(?:com|fun)/`)
 
+// tcbReaderPageRe matches the page a paged Madara reader adds to a chapter's
+// path, /p/{n}/
+var tcbReaderPageRe = regexp.MustCompile(`/p/\d+/?$`)
+
+// LinkedID returns the chapter a chapter link (or a page of its paged reader)
+// names, "" for a series link
+func (t *Tcb) LinkedID() string {
+	u := t.pastedURL()
+	u.Path = tcbReaderPageRe.ReplaceAllString(u.Path, "/")
+	return pathLinkedIDOf(u.String(), t.series)
+}
+
 // Test returns true if the URL is a compatible TCBScans URL
 func (t *Tcb) Test() (bool, error) {
 	t.URL = tcbMovedHostRe.ReplaceAllString(t.URL, "${1}webtoonia.fun/")
@@ -312,6 +324,35 @@ func tcbLastSegment(u string) string {
 	return u[strings.LastIndex(u, "/")+1:]
 }
 
+// tcbUndoubledHref drops the series slug that aquamanga.io's ajax/chapters repeats
+// in every href (/manga/x/x/chapter-1/ for /manga/x/chapter-1/), so the listed ID
+// matches the link a reader pastes. Other hrefs come back unchanged.
+func tcbUndoubledHref(href, series string) string {
+	u, err := url.Parse(href)
+	if err != nil {
+		return href
+	}
+	s, err := url.Parse(series)
+	if err != nil {
+		return href
+	}
+	if u.Host != "" && !strings.EqualFold(strings.TrimPrefix(u.Hostname(), "www."), strings.TrimPrefix(s.Hostname(), "www.")) {
+		return href
+	}
+	slug := tcbLastSegment(s.Path)
+	if slug == "" {
+		return href
+	}
+	prefix := strings.TrimSuffix(s.Path, "/") + "/"
+	rest, ok := strings.CutPrefix(u.Path, prefix+slug+"/")
+	if !ok || rest == "" {
+		return href
+	}
+	u.Path = prefix + rest
+	u.RawPath = ""
+	return u.String()
+}
+
 // FetchChapters returns a slice of chapters
 func (t Tcb) FetchChapters() (chapters Filterables, errs []error) {
 	tcbOwnRows(t.chaps, t.series).Each(func(i int, s *goquery.Selection) {
@@ -326,7 +367,7 @@ func (t Tcb) FetchChapters() (chapters Filterables, errs []error) {
 		if strings.Contains(t.URL, "://webtoonia.fun/") {
 			title, locked = strings.CutSuffix(title, tcbLockedSuffix)
 		}
-		href := link.AttrOr("href", "")
+		href := tcbUndoubledHref(link.AttrOr("href", ""), t.series)
 		num := tcbChapterNumber(title, href)
 		title, group := t.splitTitleGroup(title)
 		chapter := &TcbChapter{
@@ -581,9 +622,8 @@ func (t Tcb) readerImage(pageNum int, u string) Page {
 		u = t.BaseUrl() + u
 	}
 	return Page{
-		Number:     int64(pageNum + 1),
-		URL:        u,
-		RetryFlaky: t.retryFlaky(),
+		Number: int64(pageNum + 1),
+		URL:    u,
 	}
 }
 
@@ -605,9 +645,16 @@ func (t Tcb) readerPageImages(f Filterable, pageNum int, pageDoc *goquery.Docume
 			notice.Warn("page %d of %s has an image with no URL to fetch from", pageNum+1, ChapterLabel(f))
 			return
 		}
-		if !isThemeImage(u) {
-			pages = append(pages, t.readerImage(pageNum, u))
+		if isThemeImage(u) {
+			return
 		}
+		// kaliscan's page-break markup repeats each image in a row; a page
+		// the site repeats later is still a page of its own.
+		page := t.readerImage(pageNum, u)
+		if n := len(pages); n > 0 && pages[n-1].URL == page.URL {
+			return
+		}
+		pages = append(pages, page)
 	})
 	return pages
 }

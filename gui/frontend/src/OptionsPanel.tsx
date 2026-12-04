@@ -2,7 +2,10 @@
 // as a patch; App applies each patch over the last options sent, so two
 // controls can't overwrite each other's edits.
 
+import type { ReactNode } from 'react';
 import { browserSwitchOf } from './browserVisible';
+import { isBusy } from './run';
+import { countWriteOf } from './libraryOptions';
 import { avifEpubHint, avifSwitchOf, convertFlagsOf, convertPdfHint, convertValueOf, webpSwitchOf } from './convertImages';
 import { Check, Segmented, Switch, TextField } from './fields';
 import { errorMessage } from './format';
@@ -21,7 +24,7 @@ export function packHints(t: Translator): Record<PackAs, string> {
 }
 
 /** The template's tokens, passed as values so they stay as written */
-const TEMPLATE_TOKENS = {
+export const TEMPLATE_TOKENS = {
   series: '{{.Series}}',
   number: '{{.Number}}',
   title: '{{.Title}}',
@@ -41,10 +44,54 @@ interface Props {
   onError: (message: string) => void;
 }
 
+interface CountFieldProps {
+  label: string;
+  hint: string;
+  value: string;
+  min: number;
+  max: number;
+  disabled?: boolean;
+  locked?: boolean;
+  placeholder?: string;
+  note?: ReactNode;
+  /** Given, a blank box clears the value instead of being refused (the library's panels, where the built-in one applies) */
+  onClear?: () => Promise<void>;
+  onCommit: (value: number) => Promise<void>;
+  onError: (message: string) => void;
+}
+
+/** A whole-number field with the CLI flag's limits, refusing anything outside them. The library's panels share it */
+export function CountField({ label, hint, value, min, max, disabled, locked, placeholder, note, onClear, onCommit, onError }: CountFieldProps) {
+  const { t } = useI18n();
+  return (
+    <TextField
+      label={label}
+      value={value}
+      mono
+      disabled={disabled}
+      locked={locked}
+      placeholder={placeholder}
+      note={note}
+      hint={hint}
+      onCommit={(text) => {
+        const write = countWriteOf(text, min, max, onClear !== undefined);
+        if (write === null) {
+          return Promise.reject(new Error(t('options.count.invalid', { min, max })));
+        }
+        if (write.clear) {
+          return onClear ? onClear() : Promise.resolve();
+        }
+        return onCommit(write.value);
+      }}
+      onError={onError}
+    />
+  );
+}
+
 export function OptionsPanel({ state, onOptions, onChooseFolder, onError }: Props) {
   const { t } = useI18n();
   const o = state.options;
-  const locked = state.loading || state.running;
+  const locked = isBusy(state);
   const flags = convertFlagsOf(o.convertImages);
   const avif = avifSwitchOf(flags, o.format);
   const webp = webpSwitchOf(flags, o.format);
@@ -58,7 +105,11 @@ export function OptionsPanel({ state, onOptions, onChooseFolder, onError }: Prop
     <div className="options">
       {locked && (
         <p className="locked-note" role="status">
-          {state.running ? t('options.locked.running') : t('options.locked.loading')}
+          {state.running
+            ? t('options.locked.running')
+            : state.loading
+              ? t('options.locked.loading')
+              : t('library.defaults.lockedUpdating')}
         </p>
       )}
       <section className="opt-group" aria-labelledby="opt-save">
@@ -85,6 +136,14 @@ export function OptionsPanel({ state, onOptions, onChooseFolder, onError }: Prop
             </button>
           </div>
         </div>
+
+        <Switch
+          label={t('options.seriesFolder.label')}
+          description={t('options.seriesFolder.hint')}
+          checked={o.seriesFolder}
+          disabled={locked}
+          onChange={(seriesFolder) => set({ seriesFolder })}
+        />
 
         <Switch
           label={t('options.skipExisting.label')}
@@ -233,6 +292,36 @@ export function OptionsPanel({ state, onOptions, onChooseFolder, onError }: Prop
               }
               return onOptions({ jpegQuality: quality });
             }}
+            onError={onError}
+          />
+          <CountField
+            label={t('options.concurrency.chapters.label')}
+            hint={t('options.concurrency.chapters.hint')}
+            value={String(o.concurrency)}
+            min={1}
+            max={5}
+            disabled={locked}
+            onCommit={(concurrency) => onOptions({ concurrency })}
+            onError={onError}
+          />
+          <CountField
+            label={t('options.concurrency.pages.label')}
+            hint={t('options.concurrency.pages.hint')}
+            value={String(o.concurrencyPages)}
+            min={1}
+            max={10}
+            disabled={locked}
+            onCommit={(concurrencyPages) => onOptions({ concurrencyPages })}
+            onError={onError}
+          />
+          <CountField
+            label={t('options.retry.label')}
+            hint={t('options.retry.hint')}
+            value={String(o.retry)}
+            min={0}
+            max={3}
+            disabled={locked}
+            onCommit={(retry) => onOptions({ retry })}
             onError={onError}
           />
           <Switch

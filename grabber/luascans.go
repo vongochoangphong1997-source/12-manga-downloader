@@ -50,6 +50,15 @@ type LuascansChapter struct {
 	Slug string
 }
 
+// luascansChapterSlugRe captures the chapter slug of a chapter path,
+// /series/{series}/{chapter}
+var luascansChapterSlugRe = regexp.MustCompile(`^/series/[^/]+/([^/]+)/?$`)
+
+// LinkedID returns the chapter slug of a chapter link, "" for any other URL
+func (l *Luascans) LinkedID() string {
+	return submatch(luascansChapterSlugRe, l.pastedURL().Path, 1)
+}
+
 // Test returns true if the URL is a luacomic.org URL. The by-markup instance
 // also fetches a series or chapter URL on another host, once, to check its markup.
 func (l *Luascans) Test() (bool, error) {
@@ -299,10 +308,11 @@ func (l *Luascans) FetchChapter(f Filterable) (*Chapter, error) {
 
 // luascansPageURLs returns the page images of a reader page, in order. It's
 // scoped under div.container so the footer logo isn't matched; omegascans.org
-// marks its pages with data-fallback-index instead
+// marks its pages with data-fallback-index instead, and luacomic.org's current
+// reader with data-comic-page
 func luascansPageURLs(doc *goquery.Document) []string {
 	var srcs []string
-	doc.Find("div.container > div.flex.flex-col.justify-center.items-center > img, img[data-fallback-index]").Each(func(i int, s *goquery.Selection) {
+	doc.Find("div.container > div.flex.flex-col.justify-center.items-center > img, img[data-fallback-index], img[data-comic-page]").Each(func(i int, s *goquery.Selection) {
 		src := s.AttrOr("src", "")
 		if src == "" {
 			src = s.AttrOr("data-src", "")

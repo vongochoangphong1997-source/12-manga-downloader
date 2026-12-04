@@ -15,6 +15,9 @@ the website's WebPs, for #248.
 - **Light and dark**: set on the window, not the system. The patch sets the
   window's `NSAppearance` (Aqua or DarkAqua) from `SHOT_THEME`, and WebKit
   follows it for `prefers-color-scheme`; the startup background is set to match.
+- **No focus rings**: `&shot` marks the page (`data-shot`), and `styles.css`
+  drops every focus style under it, so the clicks the capture makes leave no
+  outline.
 - **The window frame is macOS's own**: the title bar, traffic lights, rounded
   corners and shadow are what `screencapture` captures. Nothing is drawn on.
   The window is brought to the front first, so it has the coloured traffic
@@ -64,6 +67,18 @@ constants near `RELEASE_VERSION` in `mock.ts`.
 - `14-skip-existing`: a run in progress whose first two chapters are already in
   the folder (`&exists` with `running`), listed as skipped above the rows
   downloading.
+- `15-library` to `20-library-empty`: the Library tab. The view switch is in the
+  header, which the simple start view hides, so 15, 16, 19 and 20 add `&nosimple`
+  and click the switch's Library tab (`[data-view=library]`) through `SHOT_JS`, as
+  `13-settings` clicks the gear. `16-library-options` opens series 2's own options
+  (`&open=2`), and `19-library-yaml` opens the YAML drawer (`&yaml`). `17-library-updating`
+  and `18-library-finished` open on the Library by themselves (the mock's update
+  scenarios), so they take no click; 18 adds `&tab=activity` to show the summary.
+  The Library section of `docs/app.md` gets its images when these shots are first
+  taken: add their `<picture>` references there at the same retake. The website's
+  Library section already references the crops of 15 and 17 (`library-list` and
+  `library-update`, see `website/README.md`) and shows them once their WebPs exist:
+  `SHOTS="15-library 17-library-updating" SHOT_LANG=all tools/screenshots/capture-all.sh --install`.
 
 ## Languages
 

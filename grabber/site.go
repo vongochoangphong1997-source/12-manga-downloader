@@ -21,6 +21,9 @@ type Grabber struct {
 	Settings *Settings
 	// identifyPages caches the pages fetched while IdentifySite runs (see identifyPage)
 	identifyPages *pageCache
+	// link is the URL as pasted, which a grabber's Test or resolveSeriesURL
+	// moves URL away from (see pasted)
+	link string
 }
 
 // Settings are grabber settings
@@ -69,6 +72,10 @@ type Settings struct {
 	SkipPages string
 	// OutputDir is the output directory for the downloaded files
 	OutputDir string
+	// SeriesFolder saves into a folder named after the series inside
+	// OutputDir (see core.Series.Dir), created when missing and reused by
+	// later runs
+	SeriesFolder bool
 	// BrowserVisible shows the browser window for sites that need one, so
 	// interactive challenges (e.g. cloudflare) can be solved manually
 	BrowserVisible bool
@@ -177,9 +184,11 @@ func (g *Grabber) IdentifySite() (Site, []error) {
 		NewMangapark(g),
 		NewGuya(g),
 		NewAtsumaru(g),
+		NewDoujinDesu(g),
 		NewGlobalcomix(g),
 		NewTanstackComic(g),
 		NewBigsolo(g),
+		NewBatcave(g),
 		NewChikari(g),
 		NewRSCComic(g),
 		NewFmteam(g),
@@ -200,7 +209,9 @@ func (g *Grabber) IdentifySite() (Site, []error) {
 		NewMangamoins(g),
 		NewJapscan(g),
 		NewTaiyo(g),
+		NewOremanga(g),
 		NewStonescape(g),
+		NewSiikomik(g),
 		NewUtoon(g),
 		NewComix(g),
 		NewToonkotsu(g),
@@ -314,20 +325,6 @@ func (g Grabber) BaseUrl() string {
 	return u.Scheme + "://" + u.Host
 }
 
-// retryFlakyHosts are the sites whose origin fails pages at random with a
-// 404 or 5xx (see Page.RetryFlaky).
-var retryFlakyHosts = []string{"mangazin.org"}
-
-// retryFlaky reports whether the site's pages opt in to Page.RetryFlaky
-func (g *Grabber) retryFlaky() bool {
-	if g == nil {
-		return false
-	}
-	u, _ := url.Parse(g.URL)
-	host := strings.TrimPrefix(strings.ToLower(u.Hostname()), "www.")
-	return slices.Contains(retryFlakyHosts, host)
-}
-
 // GetPreferredLanguage returns the preferred language for the site
 func (g Grabber) GetPreferredLanguage() string {
 	return g.Settings.Language
@@ -399,7 +396,7 @@ func NewSite(url string, settings *Settings) (Site, []error) {
 		return nil, []error{errors.New("invalid url")}
 	}
 
-	g := &Grabber{URL: url, Settings: settings}
+	g := &Grabber{URL: url, Settings: settings, link: url}
 
 	return g.IdentifySite()
 }

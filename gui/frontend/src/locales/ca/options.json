@@ -9,6 +9,10 @@
     "notSet": "Sense definir",
     "browse": "Examina…"
   },
+  "seriesFolder": {
+    "label": "Carpetes per sèrie",
+    "hint": "Cada sèrie es desa en una carpeta amb el seu nom dins de la carpeta de sortida, sempre la mateixa."
+  },
   "skipExisting": {
     "label": "Omet els fitxers existents",
     "hint": "Els fitxers que ja són a la carpeta no es tornen a descarregar. Si vols tornar a descarregar un fitxer malmès, esborra'l primer."
@@ -66,6 +70,23 @@
   },
   "advanced": {
     "title": "Avançat"
+  },
+  "concurrency": {
+    "chapters": {
+      "label": "Capítols alhora",
+      "hint": "De l'1 al 5: quants capítols es descarreguen alhora."
+    },
+    "pages": {
+      "label": "Pàgines alhora",
+      "hint": "De l'1 al 10: quantes pàgines d'un capítol es descarreguen alhora."
+    }
+  },
+  "retry": {
+    "label": "Reintents",
+    "hint": "Del 0 al 3: quantes vegades es torna a provar una pàgina que falla. Amb 0 no es reintenta."
+  },
+  "count": {
+    "invalid": "Escriu un nombre enter del {{min}} al {{max}}."
   },
   "template": {
     "label": "Plantilla del nom del fitxer",

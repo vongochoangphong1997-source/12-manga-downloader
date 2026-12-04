@@ -46,7 +46,21 @@ describe('createT', () => {
   it('picks the plural form by count, falling back to _other', () => {
     expect(createT('en', catalog)('count.chapter', { count: 1 })).toBe('1 chapter');
     expect(createT('en', catalog)('count.chapter', { count: 0 })).toBe('0 chapters');
-    expect(createT('es', catalog)('count.chapter', { count: 1000000 })).toBe('1000000 capítulos');
+    expect(createT('es', catalog)('count.chapter', { count: 1000000 })).toBe('1.000.000 capítulos');
+  });
+
+  it('groups the digits of a numeric count, while the plural still reads the number', () => {
+    // Catalan's 1.000 is not the singular: the plural is read from 1000, not from the text "1.000"
+    expect(createT('ca')('count.chapter', { count: 1000 })).toBe('1.000 capítols');
+    expect(createT('en')('count.chapter', { count: 1134 })).toBe('1,134 chapters');
+    expect(createT('en')('count.chapter', { count: 1 })).toBe('1 chapter');
+    expect(createT('ja')('count.chapter', { count: 1000 })).toBe('1,000話');
+    // Spanish leaves four digits ungrouped, as CLDR does
+    expect(createT('es')('count.chapter', { count: 1134 })).toBe('1134 capítulos');
+  });
+
+  it('keeps a count given as a string as it is written', () => {
+    expect(createT('en', catalog)('count.chapter', { count: '1,134' })).toBe('1,134 chapters');
   });
 
   it('uses the language, then English, then the key', () => {
@@ -95,8 +109,8 @@ describe('say', () => {
   const es = createT('es');
 
   it('translates a message with its args', () => {
-    const msg = { key: 'log.loaded', args: { title: 'Naruto', count: 2 }, text: 'Loaded Naruto: 2 chapters' };
-    expect(say(es, msg, 'Loaded Naruto: 2 chapters')).toBe('Se ha cargado Naruto: 2 capítulos');
+    const msg = { key: 'library.reason.failedChapters', args: { count: 2 }, text: '2 chapters failed' };
+    expect(say(es, msg, '2 chapters failed')).toBe('2 capítulos fallidos');
   });
 
   it('falls back to the message text for a key the catalog lacks', () => {

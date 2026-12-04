@@ -8,6 +8,7 @@ import (
 	"io"
 	"regexp"
 	"strconv"
+	"strings"
 
 	"github.com/PuerkitoBio/goquery"
 	"github.com/elboletaire/manga-downloader/http"
@@ -65,6 +66,16 @@ func inmangaSeriesURL(chapterURL, html string) (string, bool) {
 type InmangaChapter struct {
 	Chapter
 	Id string
+}
+
+// inmangaChapterIDRe captures the chapter UUID of a chapter path,
+// /ver/manga/{slug}/{number}/{uuid}
+var inmangaChapterIDRe = regexp.MustCompile(`(?i)^/ver/manga/[^/]+/[^/]+/([a-f0-9-]+)/?$`)
+
+// LinkedID returns the chapter UUID of a chapter link, "" for any other URL.
+// The listing serves UUIDs uppercase, so a pasted lowercase one is raised to match.
+func (i *Inmanga) LinkedID() string {
+	return strings.ToUpper(submatch(inmangaChapterIDRe, i.pastedURL().Path, 1))
 }
 
 // Test checks if the site is InManga

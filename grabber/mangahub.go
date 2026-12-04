@@ -131,6 +131,8 @@ func (m *MangaHub) FetchChapters() (Filterables, []error) {
 				Number: c.Number,
 				Volume: volume,
 				Label:  Label{Style: LabelNumbered},
+				// the reader path the chapter's link takes, so a pasted link matches it
+				ID: "/chapter/" + manga.slug + "/chapter-" + strconv.FormatFloat(c.Number, 'f', -1, 64),
 			},
 			source: manga.source,
 			slug:   manga.slug,
@@ -145,11 +147,6 @@ func (m *MangaHub) FetchChapters() (Filterables, []error) {
 func (m *MangaHub) FetchChapter(f Filterable) (*Chapter, error) {
 	mchap := f.(*MangaHubChapter)
 	warm := fmt.Sprintf("{ manga(x: %s, slug: %s) { title } }", mchap.source, strconv.Quote(mchap.slug))
-
-	// the chapter only answers once the session holds a page key
-	if err := m.ensureKeys(mchap.key, warm); err != nil {
-		return nil, err
-	}
 
 	var data struct {
 		Chapter *struct {
@@ -183,12 +180,19 @@ func (m *MangaHub) FetchChapter(f Filterable) (*Chapter, error) {
 		Volume:     mchap.Volume,
 		PagesCount: int64(len(images)),
 		Language:   "en",
+		ID:         mchap.ID,
 	}
 	for i, img := range images {
 		chapter.Pages = append(chapter.Pages, Page{Number: int64(i + 1), URL: img})
 	}
 
 	return chapter, nil
+}
+
+// LinkedID returns the chapter a reader link names, by its path. It's read
+// after FetchChapters, once resolveSeriesURL has moved URL to the series.
+func (m *MangaHub) LinkedID() string {
+	return m.pathLinkedID(m.URL)
 }
 
 // mangahubVolume returns the volume a title leads with, 0 when it names none
@@ -283,19 +287,9 @@ func (m *MangaHub) endpoint(path, rawQuery string) (string, error) {
 	return (&url.URL{Scheme: base.Scheme, Host: base.Host, Path: path, RawQuery: rawQuery}).String(), nil
 }
 
-// ensureKeys issues the session's page key on the run's first chapter
-func (m *MangaHub) ensureKeys(access, warm string) error {
-	m.mu.Lock()
-	defer m.mu.Unlock()
-	if len(m.keys) > 0 {
-		return nil
-	}
-
-	return m.issueKey(access, warm)
-}
-
 // pageKey returns the key of an envelope's key id, issuing the session's key
-// again when the run doesn't hold it yet
+// again when the run doesn't hold it yet. A site with chapter crypto turned off
+// lists its pages in the clear, so it is only asked for a key when it encrypted them
 func (m *MangaHub) pageKey(keyID, access, warm string) ([]byte, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()

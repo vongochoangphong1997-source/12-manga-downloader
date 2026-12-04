@@ -4,8 +4,9 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import i18next from 'i18next'
 import { defineConfig, type Plugin } from 'vite'
-import { localizeScreenshots } from './build/screenshots.ts'
+import { dropMissingShots, localizeScreenshots } from './build/screenshots.ts'
 import { parseSites, renderSites } from './build/sites.ts'
+import { switcher } from './build/switcher.ts'
 import { themeScript } from './src/theme.ts'
 import { LANG_INFO, LANGS, type Lang } from './src/lang.ts'
 import { fetchStats, renderStats, softwareVersion, type Stats } from './build/stats.ts'
@@ -78,16 +79,6 @@ function ogAlternates(lang: Lang): string {
     .join('\n    ')
 }
 
-function switcher(lang: Lang): string {
-  return LANGS.map((l) => {
-    const current = l === lang ? ' aria-current="page"' : ''
-    return (
-      `<a href="${base}${LANG_INFO[l].path}" hreflang="${l}" lang="${l}" data-lang="${l}"${current}>` +
-      `<span aria-hidden="true">${l.toUpperCase()}</span><span class="visually-hidden">${LANG_INFO[l].name}</span></a>`
-    )
-  }).join('')
-}
-
 function sitemap(): string {
   const lastmod = new Date().toISOString().slice(0, 10)
   const alts = [...LANGS.map((l) => [l, pageURL(l)]), ['x-default', pageURL('en')]]
@@ -146,13 +137,14 @@ async function renderPage(html: string, lang: Lang): Promise<string> {
   const softwareLine = version ? `"softwareVersion": ${JSON.stringify(version)},` : ''
 
   // Function replacers, so a "$" in the inserted text is never a replacement pattern.
-  // Translated screenshots where their WebP exists, else the English one.
-  return localizeScreenshots(html, lang, (url) => existsSync(path.join(root, url)))
+  // Translated screenshots where their WebP exists, else the English one; a shot not taken yet is left out.
+  const shotExists = (url: string) => existsSync(path.join(root, url))
+  return localizeScreenshots(dropMissingShots(html, shotExists), lang, shotExists)
     .replace('<!-- theme:init -->', () => themeScript())
     .replace('<!-- fonts:ja -->', () => (lang === 'ja' ? '<link rel="stylesheet" href="/src/japanese-fonts.css" />' : ''))
     .replace('<!-- i18n:alternates -->', () => alternates())
     .replace('<!-- i18n:og-alternates -->', () => ogAlternates(lang))
-    .replace('<!-- i18n:switcher -->', () => switcher(lang))
+    .replace('<!-- i18n:switcher -->', () => switcher(lang, base))
     .replace('<!-- i18n:banners -->', () => banners(lang, (key) => t(key)))
     .replace('<!-- i18n:runtime -->', () => `<script type="application/json" id="i18n-runtime">${runtime}</script>`)
     .replace('<!-- release:data -->', () => (releaseData ? `<script type="application/json" id="latest-release">${releaseData}</script>` : ''))

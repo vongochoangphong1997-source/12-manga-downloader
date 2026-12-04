@@ -511,6 +511,41 @@ func TestTcbFetchChapterSinglePageFetchesOnce(t *testing.T) {
 	}
 }
 
+// kaliscan renders each page-break twice, the same image in a row; a page
+// the site repeats later is kept, as only consecutive duplicates are doubles.
+func TestTcbFetchChapterDoubledPageBreaks(t *testing.T) {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/manga/x/ch-1/", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprint(w, `<div class="reading-content">
+<div class="page-break"><img id="image-0" data-src="
+	/img/00.jpg" class="wp-manga-chapter-img"></div>
+<div class="page-break"><img id="image-1" data-src="
+	/img/00.jpg" class="wp-manga-chapter-img"></div>
+<div class="page-break"><img id="image-2" data-src="/img/01.jpg"></div>
+<div class="page-break"><img id="image-3" data-src="/img/01.jpg"></div>
+<div class="page-break"><img id="image-4" data-src="/img/02.jpg"></div>
+<div class="page-break"><img id="image-5" data-src="/img/01.jpg"></div>
+</div>`)
+	})
+	srv := httptest.NewServer(mux)
+	t.Cleanup(srv.Close)
+
+	tcb := NewTcb(&Grabber{URL: srv.URL + "/manga/x/", Settings: &Settings{}})
+	chapter, err := tcb.FetchChapter(&TcbChapter{Chapter{Title: "ch-1", Number: 1}, srv.URL + "/manga/x/ch-1/"})
+	if err != nil {
+		t.Fatalf("FetchChapter() error: %s", err)
+	}
+	want := []string{"/img/00.jpg", "/img/01.jpg", "/img/02.jpg", "/img/01.jpg"}
+	if len(chapter.Pages) != len(want) {
+		t.Fatalf("got %d pages, want %d: %+v", len(chapter.Pages), len(want), chapter.Pages)
+	}
+	for i, p := range chapter.Pages {
+		if p.URL != srv.URL+want[i] {
+			t.Errorf("page %d = %q, want %q", i, p.URL, srv.URL+want[i])
+		}
+	}
+}
+
 // a trailing " - 💦" marks a members-only chapter: locked, and not part of the title
 func TestTcbFetchChaptersLockedMarker(t *testing.T) {
 	doc, err := goquery.NewDocumentFromReader(strings.NewReader(`<ul>
@@ -729,5 +764,49 @@ func TestTcbTestUnpaginatedChaptersOneRequest(t *testing.T) {
 	}
 	if n := tcb.chaps.Length(); n != 3 || requests.Load() != 1 {
 		t.Errorf("kept %d rows in %d requests, want 3 in 1", n, requests.Load())
+	}
+}
+
+// TestTcbLinkRoundTripAquamanga lands pasted links on the chapter they name. The
+// ajax/chapters hrefs repeat the series slug, which must not hide the match. It
+// must not run in parallel.
+func TestTcbLinkRoundTripAquamanga(t *testing.T) {
+	const (
+		series  = "https://aquamanga.io/manga/legend-of-star-general/"
+		chapter = series + "chapter-1/"
+		id      = "/manga/legend-of-star-general/chapter-1/"
+	)
+	fixtures := map[string]string{
+		series + "ajax/chapters": "aquamanga/chapters.html",
+		series:                   "aquamanga/series.html",
+	}
+	linkRoundTrip(t, func(g *Grabber) Site { return NewTcb(g) }, fixtures, []linkCase{
+		{link: chapter, wantID: id},
+		{link: chapter + "?style=list", wantID: id},
+		{link: chapter + "p/2/", wantID: id},
+		// tcb claims the series URL too, so it names nothing
+		{link: series, wantID: ""},
+	})
+}
+
+func TestTcbUndoubledHref(t *testing.T) {
+	const series = "https://aquamanga.io/manga/x/"
+	for _, c := range []struct {
+		name, series, href, want string
+	}{
+		{"doubled slug", series, "https://aquamanga.io/manga/x/x/chapter-1/", "https://aquamanga.io/manga/x/chapter-1/"},
+		{"normal href", series, "https://aquamanga.io/manga/x/chapter-1/", "https://aquamanga.io/manga/x/chapter-1/"},
+		{"slug with nothing after", series, "https://aquamanga.io/manga/x/x/", "https://aquamanga.io/manga/x/x/"},
+		{"another host", series, "https://other.test/manga/x/x/chapter-1/", "https://other.test/manga/x/x/chapter-1/"},
+		{"relative doubled path", series, "/manga/x/x/chapter-1/", "/manga/x/chapter-1/"},
+		{"www href, series without www", series, "https://www.aquamanga.io/manga/x/x/chapter-1/", "https://www.aquamanga.io/manga/x/chapter-1/"},
+		{"href with a query", series, "https://aquamanga.io/manga/x/x/chapter-1/?style=list", "https://aquamanga.io/manga/x/chapter-1/?style=list"},
+		{"series without trailing slash", "https://aquamanga.io/manga/x", "https://aquamanga.io/manga/x/x/chapter-1/", "https://aquamanga.io/manga/x/chapter-1/"},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			if got := tcbUndoubledHref(c.href, c.series); got != c.want {
+				t.Errorf("tcbUndoubledHref(%q) = %q, want %q", c.href, got, c.want)
+			}
+		})
 	}
 }

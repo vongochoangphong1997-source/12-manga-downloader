@@ -15,16 +15,22 @@ button, *Load* and *Settings*. (To open on the full window instead, turn off
 1. **Paste the series' URL** into the box (or use its *Paste* button). The
    series loads on its own once you paste or stop typing; *Load* or Enter
    loads it at once. The window then turns into the full app, with the URL box
-   at the top and the chapter list below it. On mangafire.to, a volume link
-   opens the list on that volume, already selected:
+   at the top and the chapter list below it. A chapter link opens the list on
+   that chapter, already selected (a volume link on mangafire.to, on that
+   volume), on the sites that can tell which one it names; only that release
+   is selected when several groups or languages released the chapter. The
+   link only selects: *Pack as* packs it as it would any selection. When the
+   linked chapter isn't in the list (another language or group, or locked),
+   the activity log says so and nothing is selected:
 
    <picture>
      <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/02-loaded-dark.webp">
      <img alt="The Manga Downloader desktop app with a series loaded" src="../assets/screenshots/02-loaded-light.webp">
    </picture>
 
-2. **Pick chapters** in the list. Type a range such as `1-10,12` and press
-   Enter (or the + in the box), Shift+click to select a span, or use *All* and
+2. **Pick chapters** in the list. Type a range such as `1-10,12`, or `1000-` for
+   chapter 1000 and up, and press Enter (or the + in the box), Shift+click to
+   select a span, or use *All* and
    *None*. The arrow keys and Space work too. Locked chapters (paid or members-only) show
    a lock and can't be selected.
 3. **Choose a language and a scanlation group** when the site offers them. The
@@ -37,9 +43,10 @@ button, *Load* and *Settings*. (To open on the full window instead, turn off
    </picture>
 
 4. **Set the options** in the *Options* tab: the folder the files go to (the
-   app creates it if it's missing),
-   *Skip existing files* (chapters already in the folder aren't downloaded
-   again), the format (CBZ, CBR, Folder, EPUB or PDF; EPUB and PDF add a *Reading
+   app creates it if it's missing), *Series folders* (each series goes in a
+   folder named after it, inside the folder, the same one each time), *Skip
+   existing files* (chapters already in the folder aren't downloaded again), the
+   format (CBZ, CBR, Folder, EPUB or PDF; EPUB and PDF add a *Reading
    direction*) and *Pack as*: *Chapters* (a file each), *Merged* (a chapter's
    parts in one file), *Volumes* (a file per volume) or *One file* (everything
    together). Under *Pages*, *Convert to JPEG* ticks *AVIF* (on by default,
@@ -48,8 +55,12 @@ button, *Load* and *Settings*. (To open on the full window instead, turn off
    *Compress pages* saves a page as JPEG when that makes it smaller. *Skip
    pages* drops positions from every chapter (`2`, or `-1` for the last page).
    Under *Advanced* are the *Filename template*, the *JPEG quality* of every
-   page saved as JPEG, and *Show the browser window*, which you rarely need: a
-   site that needs the window opens it by itself.
+   page saved as JPEG, *Chapters at once* (1 to 5, default 5), *Pages at once*
+   (1 to 10, default 10) and *Retries* for a failed page (0 to 3, default 3),
+   the CLI's `--concurrency`, `--concurrency-pages` and `--retry`, and *Show
+   the browser window*, which you rarely need: a site that needs the window
+   opens it by itself. A site that caps the concurrency lower still applies its
+   own cap.
 
    <picture>
      <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/06-options-dark.webp">
@@ -59,6 +70,7 @@ button, *Load* and *Settings*. (To open on the full window instead, turn off
    *Pack as → Volumes* adds a *Volumes* box above the chapter list. Left empty,
    it packs the site's own volumes; a line under it offers them as chapter
    ranges when they can be written that way, and the list is grouped by volume.
+   Typing `no` in it packs one file per chapter instead.
 
    <picture>
      <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/07-volumes-dark.webp">
@@ -85,7 +97,8 @@ button, *Load* and *Settings*. (To open on the full window instead, turn off
 5. **Press Download.** The *Activity* tab shows each chapter as it's fetched and
    packed. *Cancel* lets the chapters already downloading finish, and starts no
    new ones. A log is one click away in the status bar, and its *Clear* button
-   empties it without touching a download that's running.
+   empties it without touching a download that's running. The log is always in
+   English, whatever the app's language, so it can be pasted into an issue as it is.
 
    <picture>
      <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/04-downloading-dark.webp">
@@ -101,7 +114,8 @@ button, *Load* and *Settings*. (To open on the full window instead, turn off
    </picture>
 
    If a chapter fails, the summary names it and says why; the other chapters
-   are still saved.
+   are still saved. That includes a chapter whose pages are all one repeated
+   image (a host's placeholder).
 
    <picture>
      <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/11-failed-dark.webp">
@@ -111,6 +125,13 @@ button, *Load* and *Settings*. (To open on the full window instead, turn off
    With *Skip existing files*, a chapter whose file is already in the folder is
    left out before anything is fetched: it shows as skipped in the Activity tab,
    and the summary says how many were there.
+
+   With *Series folders*, each series goes in a folder named after its title as
+   the site gives it, so a site that renames the series, or a title that changes
+   with the language, lands in another folder. Two languages of one series share
+   that folder and the default file names, unless each has its own output folder
+   or filename template. Titles that differ only in characters a file name can't
+   hold, or only in letter case on Windows and macOS, share a folder too.
 
    <picture>
      <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/14-skip-existing-dark.webp">
@@ -123,19 +144,248 @@ on macOS, `%AppData%` on Windows), so they're still there the next time you
 open it. Files go to your Downloads folder (or your home folder, if there isn't
 one) unless you choose another folder.
 
-The app downloads up to five chapters at once, ten pages each, and retries a
-failed page once, the command line's defaults; there's no setting for them.
+By default the app downloads up to five chapters at once, ten pages each, and
+retries a failed page up to three times, the command line's defaults;
+*Chapters at once*, *Pages at once* and *Retries* under *Advanced* change them.
 Sites whose image servers limit the request rate get lower limits on their own.
 
 Downloads go through the proxy in `HTTPS_PROXY` or `HTTP_PROXY` when the app is
 started with one set, as on the [command line](cli.md#environment-variables).
 
+## Library
+
+The Library keeps a list of series and updates them all at once. Each series
+downloads the chapters it doesn't have yet, and skips the files already in its
+folder. It's the same list the command line's [`library`](cli.md#library)
+command reads, so both see the same series.
+
+Switch to it with *Series | Library* at the top of the window, or with the
+*Library · N series* button on the start screen. The app opens on Series, unless
+*Open on the Library* is on under *Settings* → *Start screen*, which makes
+Library the start view of every launch. It opens on Library anyway when an
+update is running, or has finished in this session, which only happens when the
+window is reloaded: a fresh launch has no update yet. Turning *Open on the
+Library* on also turns *Open with the simple view* off, since the simple view
+has no Series | Library switch. The view you leave isn't kept between launches.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/15-library-dark.webp">
+  <img alt="The Library view, with the list of series, each with its title, files and latest chapter, and the Defaults tab beside it" src="../assets/screenshots/15-library-light.webp">
+</picture>
+
+**The file.** The list is `series.yaml` in your config folder: on Linux
+`$XDG_CONFIG_HOME/manga-downloader/series.yaml` (or
+`~/.config/manga-downloader/series.yaml`), on macOS
+`~/Library/Application Support/manga-downloader/series.yaml`, and on Windows
+`%AppData%\manga-downloader\series.yaml`. The file doesn't exist until the first
+series is added. Every change is saved to it at once. The app keeps the file's
+comments, key order and quoting, but it normalises the layout: indentation
+becomes two spaces, lists are indented under their key, and blank lines between
+series can be lost. Removing a series doesn't delete its files.
+
+**Adding a series.** Type or paste a URL in the box at the end of the list, then
+press Enter or leave the box. The app doesn't check the URL before it adds it.
+Paste several URLs, one per line, and each line adds a series. A line the app
+refuses stops the paste: that line stays in the box, and the lines after it
+aren't added. The app refuses a URL the library already has for the same
+language. A URL that doesn't start with `http://` or `https://` is added anyway,
+but its row says "Not a URL: it must start with http:// or https://", and the
+update leaves that series out until its URL is fixed.
+
+A series added by URL is looked up in the background for its title and chapter
+count, and its row says *Checking the URL…* meanwhile. The lookup never opens a
+browser window. A site that needs one isn't looked up, so its row shows only its
+host and "not updated yet" until the first update. A lookup that fails shows
+*Lookup failed* and the reason on its row. The series is still updated at its
+turn.
+
+**Adding from the Series screen.** *Add to library* on the Series screen adds the
+series you have loaded, with its title and chapter count, so nothing is looked up
+again. Its language and scanlation group are written as the series' own options,
+when they differ from the defaults. Once the library has the series, the button
+reads *In the library* and is disabled. The button checks the URL and the
+language together. When the library sets a default language and the loaded
+series' language can't be told, a series already in the library under another
+language also shows *In the library*. To add that other language, use the box in
+the Library list.
+
+**Editing the list.** Change a series' URL in its row's box, then press Enter or
+leave the box. Pressing Enter in an empty box removes the series. Leaving an
+empty box never removes it: the URL comes back. To remove a series without
+typing, use the row's remove button. Drag a row by its handle, or select the
+handle and press ↑ or ↓, to move it. Escape cancels a drag, and so does letting
+go outside the list. There is no undo.
+
+A row the file can't read, such as one with an unknown key or an alias, shows its
+reason. You can remove it or move it, but its URL can only be fixed in the file.
+
+**Defaults and a series' own options.** The *Defaults* tab sets the file's
+`defaults`, the settings every series takes: the folder (*Save · for every
+series*), *Series folders*, *Format*, *Reading direction*, *Pack as*, *Language*,
+*Scanlator*, the pages options and, under *Advanced*, the *Filename template*, the
+*JPEG quality*, *Chapters at once*, *Pages at once*, *Retries* and *Show the
+browser window*. *Skip existing files* is always on in a library, and the tab says
+so.
+
+A series' own options are set from its row: open the row's options button
+(*Uses the defaults* or *N own options*). An option the series sets shows *Set
+here*, with a ↻ button that takes it back to the library default. An option it
+doesn't set shows *Library default*. Changing an option there applies to that
+series only. *Reset all* clears every option the panel shows for the series. The
+one setting the panel has no control for is the series' own folder: it's listed
+under *Also set in the file* and stays in the file. *Show the browser
+window* is a default only, so a series can't set it. If a series has it in the
+file anyway, its row shows the reason and *Fix it in the file*, and the series
+stays out of the update until you delete that line in the file.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/16-library-options-dark.webp">
+  <img alt="A series' own options opened from its row, with options set here and the others taking the library default" src="../assets/screenshots/16-library-options-light.webp">
+</picture>
+
+The first row of a series' options is *Chapters* beside *Skip pages*. *Chapters*
+takes a range such as `1000-` or `1-10,12` for that series only; empty, the
+default, means every chapter. It reads *This series only* until a range is set,
+then *Set here*, with a *Download every chapter* button that clears it. *Reset
+all* clears it too, and there is no library-wide default for it. When the range
+starts past the latest chapter, a hint reads *Nothing listed from chapter N yet
+(latest is L)*. With *Pack as → Volumes*, a hint notes that a volume starting
+before the range holds only its chapters from the range. The series' row in the
+list shows the range as `from ch. 1000` (or `ch. 1-10,12`).
+
+Under the options, *Files on disk* lists the files in the series' folder, newest
+first, with each file's size and date. A folder with more than 200 shows the newest 200 and
+counts the rest ("and N more"), and one that isn't there yet reads "Not downloaded
+yet". It's read when opened and again when an update ends, and *Open folder*
+opens the folder. With *Series folders* off, the files go in the output folder
+itself, shared by every series, so the list says so and shows nothing. The
+command line has no counterpart: [`library status`](cli.md#library-status) prints
+the counts, not the files.
+
+Each setting resolves in one order: the series' own option, then the file's
+default, then the built-in default. The Options you save on the Series screen take
+no part in an update. A volume range in a series' *Volumes* option, such as
+`1-7/8-16`, packs those volumes. `no` packs one file per chapter for that series,
+even when the defaults pack volumes.
+
+**Updating.** The *Update N series* button under the side panel updates every
+series that the file reads correctly, one at a time, in list order. The line above
+it says where the files go. The button stays disabled, with the reason beside it,
+while the file can't be read, the library is empty or nothing can be updated, a
+Series download runs or loads, or an update is already running. A series with a
+problem is left out, and the line says how many.
+
+An update always skips the files already in a folder. It uses the defaults'
+*Show the browser window*, and it runs unattended: a site that needs a person to
+pass a browser check fails with "needs a person to pass a check in the browser
+window", and the update doesn't wait for you. *Retry* on a failed row, or *Retry N
+failed* in the summary, runs those series attended instead. If a site needs a check
+then, the browser window opens in front of you and the browser alert waits for
+you.
+
+While an update runs, the dock shows "N of M series done" with a percentage and a
+bar, and *Cancel*, with the note "Chapters already downloading finish; no new
+chapter or series starts." Cancelling reads "Cancelling…" until the chapters in
+flight have finished. While the library updates, the Series screen can't load or
+download, and the library can't be changed.
+
+Each row shows its state:
+
+- *Waiting*, for a series whose turn hasn't come.
+- *Checking…*, while its listing is read.
+- *Downloading…*, with a progress bar. Once the series' plan is known, it reads
+  *Downloading · 12 of 40 chapters*: the chapters done, out of the ones left to
+  download (files already on disk aren't counted).
+- *Saved N chapters*, or *Saved N volumes* when its *Pack as* is *Volumes*.
+- *Up to date*, when nothing new was saved.
+- *Failed*, with the reason after a dot, such as "1 chapter failed".
+- *Cancelled*, when the update stopped before the series finished.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/17-library-updating-dark.webp">
+  <img alt="A library update running, with series downloading, waiting and done, and the update's progress in the dock" src="../assets/screenshots/17-library-updating-light.webp">
+</picture>
+
+A series that saved files before it failed or was cancelled shows both, as
+"Saved 3 chapters · 1 chapter failed" or "Saved 3 chapters · Cancelled". Each
+failed row has a *Retry* button once the update is over.
+
+The *Activity* tab lists the series of the update as they start, under "This
+update · N of M finished". Series still waiting are counted as "N more series
+waiting". When the update ends, a summary goes on top. It gives how many series
+were updated, were up to date and failed. Then it says how many new files were
+saved and where, or "No new files were saved.", and how many entries had a
+problem and were left out. The failed series follow, with their reasons. The
+summary ends with *Open folder* and *Retry N failed*. Before any update, the tab
+says "No update yet." The summary isn't kept across a restart.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/18-library-finished-dark.webp">
+  <img alt="The Activity tab after an update, with its summary of updated, up-to-date and failed series" src="../assets/screenshots/18-library-finished-light.webp">
+</picture>
+
+While the Library is open, the status bar and its log show the update's own
+lines, such as why a chapter failed, in English as the Series log is. Back on Series they show that screen's log.
+
+The Library tab shows a spinner while an update runs. Afterwards it shows how many
+series failed in the last update, except while the Library is open. The Activity
+tab's summary lists those series.
+
+A row also says when its series was last updated, in words such as "updated 3
+days ago". After an update it names the files, such as "340 files", and the highest
+chapter the site lists, such as "latest ch. 341", in place of the chapter count.
+The files are what the last update found or saved among the chapters it checked,
+a volume counting as one: locked chapters and those the site no longer lists
+aren't counted. A run that opened the series but never checked its files keeps
+the previous count, and a series never checked shows the chapter count. A series
+whose last update failed, and that wasn't updated again since
+the app started, shows *Failed last time: <reason>* in the danger colour.
+
+**Comments.** The app keeps the comments in the file when it removes or moves a
+series. When a series is removed, a plain note written directly above it, with no
+blank line in between, goes with it. A commented-out series or option above it
+stays, and so does a note separated from it by a blank line. A comment on the same
+line as its URL goes with it. Comments under the removed series are handed to the
+series before it, or to the one after it when it was the first. When a series is
+moved, the comments above it move with it, and a comment under it stays in place.
+
+**When the file changes on disk.** The app checks the file when its window gets
+focus, and reads it again when it has changed. A strip then says what changed:
+series added, changed or removed. *Dismiss* hides it.
+
+**When the file can't be read.** A file that doesn't parse, such as one with a
+bad line, locks the Library. The strip names the reason and the line. The list
+still shows the series as they last were, but nothing can be changed until the
+file is fixed. *Open file* opens it in the system's handler, and *Reload* reads it
+again.
+
+**Show.** The *Show* button on the file bar opens the file as it is on disk right
+now, read-only, with its YAML coloured. *Copy* copies the text, and *Open file*
+opens the file itself in the system's editor. The button stays disabled until the
+file exists.
+
+**What the app writes.** Besides the series and the edits you make:
+
+- `output-dir`. The first time the Library is read after the app starts, if the
+  file names no output folder, the app writes the download folder from your
+  Options into the file's `defaults`. Creating the file with its first series
+  does the same. *Browse…* under *Save · for every series* changes it. If you
+  delete the key by hand while the app is open, it isn't written back until the
+  next launch.
+- `series.cache.json`, next to the file. It keeps each series' first name and
+  folder, its chapter count and the result of its last run. Each save merges what
+  is on disk first, so the app and a command-line run can share it. Deleting it is
+  safe, and the next update rebuilds it, but it forgets the names: a series the site
+  has since renamed then takes the new name and downloads into a new folder. The
+  [command line guide](cli.md#library) has the details.
+
 ## Settings and the update check
 
 The gear icon (below the URL box on the start screen, in the header of the full
 app) or Ctrl+, / ⌘, opens Settings: the app's language (English, Español,
-Català or 日本語), whether it opens with the simple start screen, and whether it
-checks for new versions at startup.
+Català or 日本語), whether it opens with the simple start screen or on the
+Library, and whether it checks for new versions at startup. The start screen
+settings are app-only, as the CLI has no views to open on.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/13-settings-dark.webp">

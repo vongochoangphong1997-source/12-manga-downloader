@@ -9,6 +9,10 @@
     "notSet": "Not set",
     "browse": "Browse…"
   },
+  "seriesFolder": {
+    "label": "Series folders",
+    "hint": "Each series goes in a folder named after it inside the output folder, the same one each time."
+  },
   "skipExisting": {
     "label": "Skip existing files",
     "hint": "Files already in the folder aren't downloaded again. To download a broken file again, delete it first."
@@ -66,6 +70,23 @@
   },
   "advanced": {
     "title": "Advanced"
+  },
+  "concurrency": {
+    "chapters": {
+      "label": "Chapters at once",
+      "hint": "From 1 to 5: how many chapters download at the same time."
+    },
+    "pages": {
+      "label": "Pages at once",
+      "hint": "From 1 to 10: how many pages of a chapter download at the same time."
+    }
+  },
+  "retry": {
+    "label": "Retries",
+    "hint": "From 0 to 3: how many times a page that fails is tried again. 0 never retries."
+  },
+  "count": {
+    "invalid": "Enter a whole number from {{min}} to {{max}}."
   },
   "template": {
     "label": "Filename template",

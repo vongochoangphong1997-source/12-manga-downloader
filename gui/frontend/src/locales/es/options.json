@@ -9,6 +9,10 @@
     "notSet": "Sin definir",
     "browse": "Examinar…"
   },
+  "seriesFolder": {
+    "label": "Carpetas por serie",
+    "hint": "Cada serie se guarda en una carpeta con su nombre dentro de la carpeta de salida, siempre la misma."
+  },
   "skipExisting": {
     "label": "Omitir archivos existentes",
     "hint": "Los archivos que ya están en la carpeta no se vuelven a descargar. Si quieres volver a descargar un archivo dañado, bórralo primero."
@@ -66,6 +70,23 @@
   },
   "advanced": {
     "title": "Avanzado"
+  },
+  "concurrency": {
+    "chapters": {
+      "label": "Capítulos a la vez",
+      "hint": "De 1 a 5: cuántos capítulos se descargan al mismo tiempo."
+    },
+    "pages": {
+      "label": "Páginas a la vez",
+      "hint": "De 1 a 10: cuántas páginas de un capítulo se descargan al mismo tiempo."
+    }
+  },
+  "retry": {
+    "label": "Reintentos",
+    "hint": "De 0 a 3: cuántas veces se vuelve a intentar una página que falla. Con 0 no se reintenta."
+  },
+  "count": {
+    "invalid": "Escribe un número entero del {{min}} al {{max}}."
   },
   "template": {
     "label": "Plantilla del nombre de archivo",

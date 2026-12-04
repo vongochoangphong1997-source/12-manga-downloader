@@ -24,8 +24,9 @@ import (
 // The site geo-routes its visitors: mainland-China IPs get simplified-script
 // pages (from www.baozimh.com, via a 301, on cn.bzmgcn.com) while everyone
 // else gets traditional-script pages directly on www.baozimh.com or
-// www.twmanga.com - but the markup, selectors and reader are identical in both
-// scripts. Long chapters are split across several reader pages (each part is
+// www.twmanga.com, whose chapter links (/user/page_direct) redirect to the reader
+// on www.twbzmg.com (every domain is in baozimhDomains) - but the markup,
+// selectors and reader are identical in both scripts. Long chapters are split across several reader pages (each part is
 // "第N話(k/M)" and holds up to ~50 images); parts link each other with a
 // 下一頁/下一页 "next page" link (see FetchChapter).
 //
@@ -91,20 +92,46 @@ func baozimhChapterNumber(text string) (float64, bool) {
 	return number, true
 }
 
-// Test returns true if the URL points at any of the baozimh domains. The site
-// geo-routes visitors across baozimh.com (both scripts), the cn.bzmgcn.com
-// simplified mirror it redirects mainland-China visitors to, and the
-// www.twmanga.com traditional mirror. Matching the hostname (after stripping
-// "www.") rather than a substring keeps a lookalike like "baozimh.com.evil.io"
-// from matching.
-func (m *Baozimh) Test() (bool, error) {
-	u, err := url.Parse(m.URL)
-	if err != nil {
-		return false, err
+// baozimhReaderRe matches the reader a chapter's page_direct link redirects to,
+// /comic/chapter/{comic_id}/{section_slot}_{chapter_slot}.html, a long chapter's
+// later parts with _{part} after it
+var baozimhReaderRe = regexp.MustCompile(`^/comic/chapter/([^/]+)/(\d+)_(\d+)(?:_\d+)?\.html$`)
+
+// LinkedID returns the page_direct link the listing names a chapter by, for a
+// reader link or a page_direct one, "" for any other URL. The slots are the
+// site's own, not chapter numbers.
+func (m *Baozimh) LinkedID() string {
+	u := m.pastedURL()
+	q := url.Values{}
+	switch match := baozimhReaderRe.FindStringSubmatch(u.Path); {
+	case match != nil:
+		q.Set("comic_id", match[1])
+		q.Set("section_slot", match[2])
+		q.Set("chapter_slot", match[3])
+	case u.Path == "/user/page_direct" && u.Query().Get("chapter_slot") != "":
+		for _, k := range []string{"comic_id", "section_slot", "chapter_slot"} {
+			q.Set(k, u.Query().Get(k))
+		}
+	default:
+		return ""
 	}
-	switch strings.TrimPrefix(u.Hostname(), "www.") {
-	case "baozimh.com", "bzmgcn.com", "twmanga.com", "cnbzmg.com":
-		return true, nil
+	return "/user/page_direct?" + q.Encode()
+}
+
+// baozimhDomains are the domains the site serves from: baozimh.com (both
+// scripts), the cn.bzmgcn.com simplified mirror it redirects mainland-China
+// visitors to, the www.twmanga.com traditional mirror, and www.twbzmg.com, where
+// twmanga's chapter links (/user/page_direct) redirect to the reader
+var baozimhDomains = []string{"baozimh.com", "bzmgcn.com", "twmanga.com", "twbzmg.com", "cnbzmg.com"}
+
+// Test returns true if the URL is on one of the baozimh domains or their
+// subdomains (www., cn.). Matching the host rather than a substring keeps a
+// lookalike like "baozimh.com.evil.io" from matching.
+func (m *Baozimh) Test() (bool, error) {
+	for _, d := range baozimhDomains {
+		if hostMatchesDomain(m.URL, d) {
+			return true, nil
+		}
 	}
 	return false, nil
 }
@@ -122,9 +149,7 @@ func (m *Baozimh) FetchTitle() (string, error) {
 		// real one lives in the .comics-detail__title element
 		m.title = sanitizeTitle(doc.Find(".comics-detail__title").Text())
 		if m.title == "" {
-			// don't cache an empty title: root.go calls FetchTitle again per
-			// goroutine (each chapter's PackSingle), and a cached empty string
-			// would silently produce " 123 - ..." filenames
+			// don't cache an empty title: the error fails the open instead of naming files " 123 - …"
 			m.titleErr = errors.New("no series title found (selector drift?)")
 		}
 	})

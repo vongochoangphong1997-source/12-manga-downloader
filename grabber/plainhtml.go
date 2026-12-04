@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"net/url"
+	"path"
 	"regexp"
 	"sort"
 	"strconv"
@@ -99,6 +100,17 @@ var plainHTMLSelectors = []SiteSelector{
 		LockedIsland: func(c map[string]any) bool {
 			return c["isLocked"] == true && c["isShortLinkLocked"] != true
 		},
+	},
+	// yaoiflix.nl (Turkish, Next.js, formerly yaoiflix.fit): server-rendered
+	// rows with "Bölüm N" in a span, and plain <img>s on yaoicdn.xyz. It goes
+	// before mangavault, whose "ul.divide-y a" matches the same list.
+	{
+		Title:             "h1",
+		Rows:              `ul.divide-y li.group > a[href*="/bolum-"]`,
+		Chapter:           "span.font-semibold",
+		ChapterTitle:      "span.font-semibold",
+		ChapterTitleStrip: `^Bölüm\s*\d+(\.\d+)?$`,
+		Image:             `img[src*="yaoicdn.xyz"]`,
 	},
 	// zonatmo.org (TuMangaOnline, former zonatmo.com). A chapter row lists
 	// each upload in its own sub-row, with the uploader's group in a badge
@@ -224,6 +236,17 @@ var plainHTMLSelectors = []SiteSelector{
 		Rows:       "#nt_listchapter .chapter a",
 		Image:      "#image_container .page-chapter img",
 		SeriesLink: `a.home.backward[href*="/manga/"]`,
+	},
+	// dandadanmanga, gutsberserk and sxfmanga (English, single series): the full
+	// list is a grid of cards in li.m-chapter, each linking to its reader. The
+	// Madara list further down the page only shows the latest 8. The card's
+	// subtitle is the title, when it has one.
+	{
+		Title:        "h1",
+		Rows:         ".m-chapter .main-chapter-1 > a:not(.button-rs)",
+		Chapter:      ".font50",
+		ChapterTitle: ".chapter-content > div:not(.font50)",
+		Image:        "div.reading-content img",
 	},
 	// mangaread.org & manhuaplus.com: plain-HTTP Madara wordpress themes
 	// (not cloudflare-walled, unlike the toongod/dragontea/manhuaus group
@@ -372,6 +395,19 @@ var plainHTMLSelectors = []SiteSelector{
 		SeriesLink:       `a.group[href*="/series/"]`,
 		FollowSeriesLink: true,
 		Locked:           ".chapter-lock-badge",
+	},
+	// aquamanga.io: a Madara install whose series page lists its chapters in
+	// its own #aqua-ch-list instead of Madara's ajax/li rows, so the loose
+	// #chapters entry below (meowing.org platform) would claim its #chapters
+	// section and then read none of its pages (the reader is Madara's plain
+	// .reading-content, with no alt text and no lazy-load attributes). Its row
+	// is the <a> itself, the number in a child span, like mistscans/writerscans.
+	{
+		Title:        "h1.aqua-sp-title",
+		Rows:         "#chapters a.aqua-ch-item",
+		Chapter:      ".aqua-ch-item__name",
+		ChapterTitle: ".aqua-ch-item__name",
+		Image:        ".reading-content img",
 	},
 	// writerscans.com & mistscans.com (meowing.org platform): each chapter
 	// row is a plain <a> direct child of #chapters (the number in a child
@@ -565,17 +601,18 @@ var plainHTMLSelectors = []SiteSelector{
 	// attribute, so only the lazy ones are taken. The reader's community banner
 	// is hosted on the site itself and is left out by the host filter.
 	// The reader also renders a short chapter list (.series-chapterlist);
-	// #chapnav holds the link back to the full series page.
-	// oremanga.net (Thai) runs the same series theme: its reader keeps the
-	// pages in .reader-area-main and links the series from the side menu.
+	// #chapnav holds the link back to the full series page. Since Nov 2026
+	// imgbox answers every image with its "Thumbnail Temporarily Unavailable"
+	// placeholder, so older imgbox-hosted chapters can't be downloaded (the
+	// downloader fails those chapters as such).
 	{
 		Title:            ".series-titlex h2",
 		Rows:             ".series-chapterlist li",
 		Link:             "a",
 		Chapter:          "a",
 		ChapterTitle:     "a",
-		Image:            `.reader-area img[data-lazy-src]:not([data-lazy-src*="maid.my.id"]), .reader-area-main img`,
-		SeriesLink:       `#chapnav a[href*="/manga/"], .coverz a[href*="/series/"]`,
+		Image:            `.reader-area img[data-lazy-src]:not([data-lazy-src*="maid.my.id"])`,
+		SeriesLink:       `#chapnav a[href*="/manga/"]`,
 		FollowSeriesLink: true,
 	},
 	// komiku.org (Indonesian): the series page lists every chapter in
@@ -674,6 +711,12 @@ type PlainHTML struct {
 	doc  *goquery.Document
 	rows *goquery.Selection
 	site SiteSelector
+	// linkedID is the ID of the release FetchChapters found at the pasted URL
+	// (pasted, which Test or resolveSeriesURL moved m.URL away from), and
+	// linkShaped is set when a listed release's URL sits in the link's folder,
+	// so a link the listing lacks is a release of it rather than another page
+	linkedID   string
+	linkShaped bool
 }
 
 func NewPlainHTML(g *Grabber) *PlainHTML {
@@ -762,12 +805,26 @@ type SiteSelector struct {
 	// links, in data-index order (PlainHTML only, not PlainHTMLBrowser).
 	PageListPath string
 	PageListIDRe string
+	// NoReferer downloads the pages without the site's Referer, for image hosts
+	// that refuse any request carrying one
+	NoReferer bool
+	// KeepUnnumbered lists rows no number can be read from (specials, annuals)
+	// as unnumbered chapters (Number 0, LabelUnnumbered) instead of dropping them
+	KeepUnnumbered bool
 }
 
 // PlainHTMLChapter represents a PlainHTML Chapter
 type PlainHTMLChapter struct {
 	Chapter
 	URL string
+	// volumeOnly is set for a row that names only its volume (sushiscan's
+	// "Volume 18"): the release is the whole volume, numbered as it
+	volumeOnly bool
+}
+
+// VolumeOnly reports whether the row names only its volume (see WholeVolume)
+func (c *PlainHTMLChapter) VolumeOnly() bool {
+	return c.volumeOnly
 }
 
 // Test returns true if the URL is a valid grabber URL
@@ -1437,9 +1494,24 @@ func rowVolume(text string, number float64) int {
 	return 0
 }
 
+// volumeOnlyRow reports whether a row's text names a volume and nothing else
+// ("Volume 18", "Том 2"): no chapter, and no title or note beside the volume
+// ("Vol. 01 – Pról." is a prologue), so the row releases the whole volume
+func volumeOnlyRow(text string) bool {
+	match := volumeMatch(text)
+	if match == nil || chapterMatch(text) != nil {
+		return false
+	}
+	rest := text[:match[0]] + text[match[1]:]
+	return strings.TrimFunc(rest, func(r rune) bool { return unicode.IsSpace(r) || unicode.IsPunct(r) }) == ""
+}
+
 // FetchChapters returns a slice of chapters, one per release: a row whose
-// upload sub-rows are set (Uploads) gives one chapter for each of them
-func (m PlainHTML) FetchChapters() (chapters Filterables, errs []error) {
+// upload sub-rows are set (Uploads) gives one chapter for each of them. It
+// notes the release the pasted link names, for LinkedID.
+func (m *PlainHTML) FetchChapters() (chapters Filterables, errs []error) {
+	m.linkedID, m.linkShaped = "", false
+	link := m.pasted()
 	seriesTitle := m.pageTitle()
 	var strip *regexp.Regexp
 	if m.site.ChapterTitleStrip != "" {
@@ -1467,7 +1539,8 @@ func (m PlainHTML) FetchChapters() (chapters Filterables, errs []error) {
 			}
 
 			number, ok := m.rowChapterNumber(s)
-			if !ok {
+			unnumbered := !ok && m.site.KeepUnnumbered
+			if !ok && !unnumbered {
 				return
 			}
 
@@ -1485,10 +1558,19 @@ func (m PlainHTML) FetchChapters() (chapters Filterables, errs []error) {
 				title = ""
 			}
 
-			locked := lockedNumbers[number] || (m.site.Locked != "" && (s.Is(m.site.Locked) || s.Find(m.site.Locked).Length() > 0))
-			volume := rowVolume(chapterText, number)
-			if volume == 0 {
-				volume = m.headerRowVolume(s)
+			locked := m.site.Locked != "" && (s.Is(m.site.Locked) || s.Find(m.site.Locked).Length() > 0)
+			var volume int
+			var volumeOnly bool
+			label := Label{Style: LabelNumbered}
+			if unnumbered {
+				label = Label{Style: LabelUnnumbered}
+			} else {
+				locked = locked || lockedNumbers[number]
+				volume = rowVolume(chapterText, number)
+				volumeOnly = volume != 0 && volumeOnlyRow(chapterText)
+				if volume == 0 {
+					volume = m.headerRowVolume(s)
+				}
 			}
 			for _, upload := range m.rowUploads(s) {
 				u := m.resolveURL(upload.href)
@@ -1498,6 +1580,13 @@ func (m PlainHTML) FetchChapters() (chapters Filterables, errs []error) {
 				// the ID is read before ChapterQuery is appended, so it never
 				// carries the query
 				id := releaseID(u, idRe)
+				// a row linking the page itself (href "#") is no release a link names
+				if link != "" && !pageHref(upload.href) {
+					if m.linkedID == "" && sameRelease(link, u, idRe) {
+						m.linkedID = id
+					}
+					m.linkShaped = m.linkShaped || sameFolder(link, u)
+				}
 				if m.site.ChapterQuery != "" {
 					sep := "?"
 					if strings.Contains(u, "?") {
@@ -1512,9 +1601,10 @@ func (m PlainHTML) FetchChapters() (chapters Filterables, errs []error) {
 						Title:  title,
 						ID:     id,
 						Locked: locked,
-						Label:  Label{Style: LabelNumbered},
+						Label:  label,
 					},
 					u,
+					volumeOnly,
 				}
 				chapter.SetGroups(upload.groups...)
 
@@ -1726,6 +1816,73 @@ func releaseID(u string, idRe *regexp.Regexp) string {
 	return chapterURLID(u)
 }
 
+// LinkedID returns the ID of the release a pasted chapter link names: the listed
+// one whose URL it is. A link to a page the listing was read from (a series
+// page, or a reader that lists the chapters) names nothing unless it's listed.
+func (m *PlainHTML) LinkedID() string {
+	link := m.pasted()
+	if m.linkedID != "" || link == "" {
+		return m.linkedID
+	}
+	// a page that isn't one of the listing's releases (the series page, a
+	// reader page of a chapter, another spelling) names nothing, as before
+	if samePath(link, m.URL) || !m.linkShaped {
+		return ""
+	}
+	// a release the listing lacks (another group, or locked), so the front
+	// ends warn
+	var idRe *regexp.Regexp
+	if m.site.IDRe != "" {
+		idRe = regexp.MustCompile(m.site.IDRe)
+	}
+	return releaseID(link, idRe)
+}
+
+// sameRelease reports whether a pasted link is the listed release URL u: the
+// same releaseID, or the same path when u has no query of its own, so the link's
+// www., trailing slash, fragment and added query (?style=list, a share tag)
+// don't matter. A link is never matched by the chapter number it holds.
+func sameRelease(link, u string, idRe *regexp.Regexp) bool {
+	if releaseID(link, idRe) == releaseID(u, idRe) {
+		return true
+	}
+	if !samePath(link, u) {
+		return false
+	}
+	// both parse, or samePath would have said no
+	l, _ := url.Parse(link)
+	r, _ := url.Parse(u)
+	return r.RawQuery == "" || l.Query().Encode() == r.Query().Encode()
+}
+
+// pageHref reports whether a row's href links the page it's on: empty, or a
+// fragment only ("#")
+func pageHref(href string) bool {
+	href = strings.TrimSpace(href)
+	return href == "" || strings.HasPrefix(href, "#")
+}
+
+// sameFolder reports whether two URLs' paths sit in the same folder, a trailing
+// slash aside: /manga/x/chapter-9 and /manga/x/chapter-5/ do, /manga/x/chapter-5/3 doesn't
+func sameFolder(a, b string) bool {
+	ua, aerr := url.Parse(a)
+	ub, berr := url.Parse(b)
+	if aerr != nil || berr != nil {
+		return false
+	}
+	return path.Dir(strings.TrimRight(ua.Path, "/")) == path.Dir(strings.TrimRight(ub.Path, "/"))
+}
+
+// samePath reports whether two URLs have the same path, a trailing slash aside
+func samePath(a, b string) bool {
+	ua, aerr := url.Parse(a)
+	ub, berr := url.Parse(b)
+	if aerr != nil || berr != nil {
+		return false
+	}
+	return strings.TrimRight(ua.Path, "/") == strings.TrimRight(ub.Path, "/")
+}
+
 // chapterOnlyTitleRe matches a chapter title that is just its number ("12",
 // "#12", "12.5."), which says nothing once it's a filename
 var chapterOnlyTitleRe = regexp.MustCompile(`^#?\s*\d+(\.\d+)?\.?$`)
@@ -1889,9 +2046,9 @@ func (m PlainHTML) chapterFromImages(f Filterable, pimages []string) *Chapter {
 		}
 
 		page := Page{
-			Number:     int64(i),
-			URL:        img,
-			RetryFlaky: m.retryFlaky(),
+			Number:    int64(i),
+			URL:       img,
+			NoReferer: m.site.NoReferer,
 		}
 		chapter.Pages = append(chapter.Pages, page)
 	}

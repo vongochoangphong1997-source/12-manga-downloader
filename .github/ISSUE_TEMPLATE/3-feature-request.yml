@@ -1,0 +1,62 @@
+name: Feature request
+description: Suggest new behaviour, a new option or an improvement (not a new site, and not something that's broken)
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!IMPORTANT]
+        > This form is for **something the programs don't do yet**.
+        >
+        > - **Something is broken**, or a supported site stopped working? That's a
+        >   [Bug report](https://github.com/elboletaire/manga-downloader/issues/new?template=1-bug-report.yml).
+        > - **Want a new site supported?** Use the
+        >   [New site request](https://github.com/elboletaire/manga-downloader/issues/new?template=2-site-request.yml)
+        >   form: it asks for the series link we need to add it.
+
+        Thanks for the idea!
+  - type: checkboxes
+    id: not-a-site
+    attributes:
+      label: Not a bug or a site request
+      options:
+        - label: This is new behaviour, not something broken (Bug report form) or a new site (New site request form).
+          required: true
+  - type: dropdown
+    id: program
+    attributes:
+      label: Which program is this for?
+      options:
+        - Desktop app
+        - Command line
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve?
+      description: >-
+        What are you trying to do, and what gets in the way today? A concrete
+        example helps more than a general wish.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+      description: >-
+        How should it work? Describe what you would see or type, and any
+        option it needs (its name and default, if you have an idea).
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else? (optional)
+      description: >-
+        Alternatives you considered, similar features in other tools, or
+        screenshots.
+    validations:
+      required: false

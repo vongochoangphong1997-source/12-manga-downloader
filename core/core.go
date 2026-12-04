@@ -19,8 +19,8 @@ import (
 
 // SettingError reports a setting that failed validation. Setting is the flag
 // name ("format", "reading-direction", "convert-images", "jpeg-quality",
-// "volumes", "skip-pages", "output-dir" or, for a volume file's name,
-// "filename-template") and Value the raw input.
+// "volumes", "skip-pages", "output-dir", "series-folder" or, for a volume
+// file's name, "filename-template") and Value the raw input.
 type SettingError struct {
 	Setting string
 	Value   string
@@ -35,8 +35,8 @@ func (e *SettingError) Unwrap() error { return e.Err }
 
 // Validate checks the settings that can fail before anything is fetched, in
 // the order they're reported, and returns the parsed --skip-pages ranges (nil
-// when none were given). It also normalises the format and the reading
-// direction in s.
+// when none were given). It also normalises the format, the reading direction
+// and the one-file-per-chapter spellings of Volumes (see IsNoVolumes) in s.
 func Validate(s *grabber.Settings) ([]ranges.Range, error) {
 	s.Format = strings.ToLower(strings.TrimSpace(s.Format))
 	if s.Format != packer.FormatCBZ && s.Format != packer.FormatCBR && s.Format != packer.FormatRaw && s.Format != packer.FormatEPUB && s.Format != packer.FormatPDF {
@@ -66,6 +66,10 @@ func Validate(s *grabber.Settings) ([]ranges.Range, error) {
 		return nil, &SettingError{Setting: "jpeg-quality", Value: strconv.Itoa(s.JPEGQuality), Err: errors.New("must be between 1 and 100")}
 	}
 
+	// the one-file-per-chapter spellings are the empty value from here on
+	if IsNoVolumes(s.Volumes) {
+		s.Volumes = ""
+	}
 	if _, err := ParseVolumes(s.Volumes); err != nil {
 		return nil, &SettingError{Setting: "volumes", Value: s.Volumes, Err: err}
 	}
@@ -143,12 +147,17 @@ type Series struct {
 	// doesn't list them (see FilterOptionsOf)
 	Languages  *grabber.FilterOptions
 	Scanlators *grabber.FilterOptions
-	// Linked is the position in Chapters of the volume a volume link names
-	// (grabber.Linker), -1 when there's none; LinkMissing is set when the link
-	// names one that Chapters lacks or that is locked
+	// Linked is the position in Chapters of the release (a chapter or volume)
+	// a pasted link names (grabber.Linker), -1 when there's none; LinkMissing is
+	// set when the link names one that Chapters lacks or that is locked
 	Linked      int
 	LinkMissing bool
+	// SiteTitle is the title the site gives the series. It differs from Title
+	// only when a library pinned another title (LibraryEntry.Title)
+	SiteTitle string
 
+	// folder is the series folder name a library pinned (LibraryEntry.Folder)
+	folder   string
 	settings *grabber.Settings
 }
 

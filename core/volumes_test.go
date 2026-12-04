@@ -314,6 +314,101 @@ func TestValidateVolumes(t *testing.T) {
 	}
 }
 
+// The one-file-per-chapter spellings are the empty value after Validate, which
+// refuses true, on and yes with a message pointing at auto
+func TestValidateNoVolumes(t *testing.T) {
+	tests := []struct {
+		volumes string
+		want    string
+	}{
+		{"no", ""},
+		{" No ", ""},
+		{"NONE", ""},
+		{"off", ""},
+		{"False", ""},
+		{"", ""},
+		{"auto", "auto"},
+		{"parts", "parts"},
+		{"1-7/8-16", "1-7/8-16"},
+		{"16:112-114", "16:112-114"},
+	}
+	for _, tt := range tests {
+		s := &grabber.Settings{Format: packer.FormatCBZ, ConvertImages: grabber.ConvertImagesDefault, JPEGQuality: grabber.JPEGQualityDefault, Volumes: tt.volumes}
+		if _, err := Validate(s); err != nil {
+			t.Errorf("Validate(volumes %q): %v", tt.volumes, err)
+		}
+		if s.Volumes != tt.want {
+			t.Errorf("Validate(volumes %q) left %q, want %q", tt.volumes, s.Volumes, tt.want)
+		}
+	}
+
+	// bundling refuses a volume spec, not one of the no spellings
+	bundle := &grabber.Settings{Format: packer.FormatCBZ, ConvertImages: grabber.ConvertImagesDefault, JPEGQuality: grabber.JPEGQualityDefault, Volumes: "No", Bundle: true}
+	if _, err := Validate(bundle); err != nil {
+		t.Errorf("Validate(volumes no, bundle) = %v", err)
+	}
+
+	for _, value := range []string{"true", "on", "yes"} {
+		s := &grabber.Settings{Format: packer.FormatCBZ, ConvertImages: grabber.ConvertImagesDefault, JPEGQuality: grabber.JPEGQualityDefault, Volumes: value}
+		_, err := Validate(s)
+		var se *SettingError
+		if !errors.As(err, &se) || se.Setting != "volumes" {
+			t.Fatalf("Validate(volumes %q) = %v, want a volumes SettingError", value, err)
+		}
+		if !strings.Contains(err.Error(), `use "auto" for the site's volumes`) {
+			t.Errorf("Validate(volumes %q) = %q, want it to point at auto", value, err)
+		}
+	}
+}
+
+// The auto hint only follows a lone word; a range error keeps its own text
+func TestParseVolumesHint(t *testing.T) {
+	for _, value := range []string{"yes", "atuo"} {
+		if _, err := ParseVolumes(value); err == nil || !strings.Contains(err.Error(), `(use "auto" for the site's volumes)`) {
+			t.Errorf("ParseVolumes(%q) = %v, want the auto hint", value, err)
+		}
+	}
+	for _, value := range []string{"1-x", "1-7/1-9"} {
+		if _, err := ParseVolumes(value); err == nil || strings.Contains(err.Error(), "auto") {
+			t.Errorf("ParseVolumes(%q) = %v, want no auto hint", value, err)
+		}
+	}
+	if _, err := ParseVolumes("1-5/5-9"); err == nil || err.Error() != "volumes 1 and 2 overlap (1-5 and 5-9)" {
+		t.Errorf("ParseVolumes(overlap) = %v", err)
+	}
+}
+
+// --volumes no packs one file per chapter, exactly as the empty value does
+func TestDownloadVolumesNo(t *testing.T) {
+	var written [][]string
+	for _, volumes := range []string{"", "no", " None ", "off", "FALSE"} {
+		site := newFakeSite(t,
+			fakeChapter{number: 1, pages: 2},
+			fakeChapter{number: 2, pages: 1},
+			fakeChapter{number: 3, pages: 1},
+		)
+		series, dir := newSeries(t, site, false)
+		site.Settings.Volumes = volumes
+		if _, err := Validate(site.Settings); err != nil {
+			t.Fatalf("Validate(volumes %q): %v", volumes, err)
+		}
+		rec := &recorder{}
+		if _, err := series.Download(context.Background(), listed(site), nil, "", rec); err != nil {
+			t.Fatalf("Download(volumes %q): %v", volumes, err)
+		}
+		if rec.count("volume-") != 0 {
+			t.Errorf("volume events for volumes %q: %q", volumes, rec.events)
+		}
+		written = append(written, basenames(cbzFiles(t, dir)))
+	}
+	want := []string{"Test Series 1 - Chapter 1.cbz", "Test Series 2 - Chapter 2.cbz", "Test Series 3 - Chapter 3.cbz"}
+	for i, files := range written {
+		if !reflect.DeepEqual(files, want) {
+			t.Errorf("spelling %d wrote %q, want %q", i, files, want)
+		}
+	}
+}
+
 // basenames returns the sorted file names of paths
 func basenames(paths []string) []string {
 	out := []string{}
@@ -561,6 +656,79 @@ func TestDownloadVolumesCancelled(t *testing.T) {
 	}
 	if len(cbzFiles(t, dir)) != 0 {
 		t.Error("a cancelled volume was written")
+	}
+}
+
+// cancelOnDownloaded cancels the run once a chapter is downloaded
+type cancelOnDownloaded struct {
+	*recorder
+	cancel context.CancelFunc
+}
+
+func (r *cancelOnDownloaded) Downloaded(c *grabber.Chapter) {
+	r.recorder.Downloaded(c)
+	r.cancel()
+}
+
+// A run cancelled while one of a volume's chapters is still going packs no
+// part of the volume: the other chapter fails with the cancel, which would
+// otherwise complete the volume with a gap
+func TestDownloadVolumesCancelledMidRunPacksNothing(t *testing.T) {
+	site := newFakeSite(t,
+		fakeChapter{number: 1, pages: 1},
+		// a 429 waits out its Retry-After, which only the cancel ends
+		fakeChapter{number: 2, pages: 1, limited: map[int]bool{0: true}})
+	site.Settings.MaxConcurrency = grabber.MaxConcurrency{Chapters: 2, Pages: 1}
+	site.Settings.Volumes = "1-2"
+	site.Settings.Retry = 1
+	series, dir := newSeries(t, site, false)
+
+	ctx, cancel := context.WithCancel(context.Background())
+	rec := &cancelOnDownloaded{recorder: &recorder{}, cancel: cancel}
+	if _, err := series.Download(ctx, listed(site), nil, "", rec); !errors.Is(err, context.Canceled) {
+		t.Fatalf("got %v, want context.Canceled", err)
+	}
+	if rec.count("volume-packing 1") != 0 {
+		t.Errorf("cancelled volume was packed: %q", rec.events)
+	}
+	if len(cbzFiles(t, dir)) != 0 {
+		t.Errorf("a cancelled run wrote a volume with a gap: %q", rec.events)
+	}
+}
+
+// cancelOnStarted cancels the run once want chapters have started
+type cancelOnStarted struct {
+	*recorder
+	cancel  context.CancelFunc
+	want    int32
+	started atomic.Int32
+}
+
+func (r *cancelOnStarted) Started(c *grabber.Chapter) {
+	r.recorder.Started(c)
+	if r.started.Add(1) == r.want {
+		r.cancel()
+	}
+}
+
+// A cancel after both chapters of a volume have started doesn't cost it: they
+// finish, so the volume is packed, and the run still reports the cancel
+func TestDownloadVolumesCancelledAfterChaptersStartedPacksCompleteVolume(t *testing.T) {
+	site := newFakeSite(t, fakeChapter{number: 1, pages: 1}, fakeChapter{number: 2, pages: 1})
+	site.Settings.MaxConcurrency = grabber.MaxConcurrency{Chapters: 2, Pages: 1}
+	site.Settings.Volumes = "1-2"
+	series, dir := newSeries(t, site, false)
+
+	ctx, cancel := context.WithCancel(context.Background())
+	rec := &cancelOnStarted{recorder: &recorder{}, cancel: cancel, want: 2}
+	if _, err := series.Download(ctx, listed(site), nil, "", rec); !errors.Is(err, context.Canceled) {
+		t.Fatalf("got %v, want context.Canceled", err)
+	}
+	if rec.count("volume-packed 1 Test Series Vol. 01 (1-2).cbz") != 1 {
+		t.Errorf("complete volume not packed: %q", rec.events)
+	}
+	if files := basenames(cbzFiles(t, dir)); !reflect.DeepEqual(files, []string{"Test Series Vol. 01 (1-2).cbz"}) {
+		t.Errorf("wrote %q, want the complete volume", files)
 	}
 }
 
