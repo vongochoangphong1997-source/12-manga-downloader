@@ -39,6 +39,8 @@
     "locked": "chương bị khóa",
     "emptyVolume": "không tải được chương nào của tập này",
     "exists": "{{name}} đã tồn tại",
-    "noPages": "không tìm thấy trang nào"
+    "noPages": "không tìm thấy trang nào",
+    "placeholderAll": "cả {{pages}} trang là cùng một ảnh, có thể là ảnh giữ chỗ của máy chủ",
+    "placeholderMost": "{{same}} trong {{pages}} trang là cùng một ảnh, có thể là ảnh giữ chỗ của máy chủ"
   }
 }

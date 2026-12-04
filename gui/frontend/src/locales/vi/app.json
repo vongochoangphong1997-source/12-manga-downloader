@@ -8,5 +8,14 @@
   },
   "download": "Tải xuống",
   "running": "đang chạy",
-  "finished": "đã xong"
+  "finished": "đã xong",
+  "view": {
+    "label": "Chế độ xem",
+    "series": "Bộ truyện",
+    "library": "Thư viện",
+    "updating": "Đang cập nhật thư viện"
+  },
+  "startLibrary": "Thư viện",
+  "startLibraryCount_one": "Thư viện · {{count}} bộ truyện",
+  "startLibraryCount_other": "Thư viện · {{count}} bộ truyện"
 }

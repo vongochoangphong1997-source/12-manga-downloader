@@ -7,6 +7,7 @@
     "own_one": "{{count}} tập{{outside}}",
     "own_other": "{{count}} tập{{outside}}",
     "none": "Không có chương nào thuộc các tập này.",
+    "perChapter": "Mỗi chương một file.",
     "site": "Tập của trang: {{volumes}}{{outside}}",
     "listed_one": "{{count}} tập, theo cách trang sắp xếp (không viết được dưới dạng khoảng chương){{outside}}",
     "listed_other": "{{count}} tập, theo cách trang sắp xếp (không viết được dưới dạng khoảng chương){{outside}}",

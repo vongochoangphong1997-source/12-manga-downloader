@@ -21,5 +21,17 @@
   "noVolumes": "trang không cho biết các chương này thuộc tập nào; hãy nhập tập dưới dạng khoảng chương, ví dụ \"1-7/8-16\"",
   "loadTitle": "Không lấy được tên bộ truyện: {{reason}}",
   "loadChapters": "Không lấy được danh sách chương: {{reason}}",
-  "noChapterDownloaded": "không tải được chương nào"
+  "noChapterDownloaded": "không tải được chương nào",
+  "libraryMissing": "file series.yaml tại {{path}} không tồn tại",
+  "libraryNoFolder": "thư viện chưa có thư mục nào",
+  "librarySeriesNoFolder": "bộ truyện này chưa có thư mục riêng",
+  "libraryNoConfig": "thư viện cần một thư mục cấu hình, mà hệ thống này không có",
+  "libraryUnreadable": "không đọc được series.yaml, nên chưa thể thay đổi gì trong thư viện cho tới khi file hợp lệ",
+  "libraryNoURL": "hãy nhập link trước",
+  "libraryDuplicate": "{{url}} đã có trong thư viện",
+  "libraryNoEntry": "bộ truyện đó không còn trong thư viện",
+  "libraryChangedAgain": "series.yaml lại thay đổi trong lúc đang lưu, nên chưa ghi gì. Hãy thử lại",
+  "librarySaveFailed": "không lưu được series.yaml: {{reason}}",
+  "libraryNothing": "không có bộ truyện nào trong thư viện có thể cập nhật",
+  "libraryUpdating": "thư viện đang được cập nhật"
 }

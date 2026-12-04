@@ -4,7 +4,8 @@
     "notLoaded": "Tải một bộ truyện để chọn chương.",
     "stale": "Bộ lọc đã thay đổi: hãy tải lại bộ truyện trước.",
     "noChapters": "Hãy chọn ít nhất một chương.",
-    "noVolumes": "Trang này không liệt kê tập: hãy nhập tập dưới dạng khoảng chương, ví dụ {{example}}."
+    "noVolumes": "Trang này không liệt kê tập: hãy nhập tập dưới dạng khoảng chương, ví dụ {{example}}.",
+    "libraryUpdating": "Thư viện đang cập nhật. Hãy đợi cho xong."
   },
   "label": {
     "download": "Tải xuống",

@@ -9,7 +9,9 @@
   "start": {
     "heading": "Màn hình khởi đầu",
     "simple": "Mở bằng giao diện đơn giản",
-    "hint": "Chỉ hiện logo và ô nhập link cho tới khi bắt đầu tải một bộ truyện."
+    "hint": "Chỉ hiện logo và ô nhập link cho tới khi bắt đầu tải một bộ truyện.",
+    "library": "Mở bằng Thư viện",
+    "libraryHint": "Mở ở chế độ Thư viện thay vì Bộ truyện."
   },
   "updates": {
     "heading": "Cập nhật",

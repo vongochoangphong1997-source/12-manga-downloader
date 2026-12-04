@@ -9,6 +9,10 @@
     "notSet": "Chưa đặt",
     "browse": "Chọn…"
   },
+  "seriesFolder": {
+    "label": "Thư mục theo bộ truyện",
+    "hint": "Mỗi bộ truyện nằm trong một thư mục mang tên nó bên trong thư mục lưu, lần nào cũng vậy."
+  },
   "skipExisting": {
     "label": "Bỏ qua file đã có",
     "hint": "File đã có trong thư mục sẽ không bị tải lại. Muốn tải lại một file hỏng thì xóa nó trước."
@@ -66,6 +70,23 @@
   },
   "advanced": {
     "title": "Nâng cao"
+  },
+  "concurrency": {
+    "chapters": {
+      "label": "Số chương cùng lúc",
+      "hint": "Từ 1 đến 5: số chương được tải cùng một lúc."
+    },
+    "pages": {
+      "label": "Số trang cùng lúc",
+      "hint": "Từ 1 đến 10: số trang của một chương được tải cùng một lúc."
+    }
+  },
+  "retry": {
+    "label": "Số lần thử lại",
+    "hint": "Từ 0 đến 3: số lần thử lại một trang bị lỗi. 0 là không thử lại."
+  },
+  "count": {
+    "invalid": "Nhập một số nguyên từ {{min}} đến {{max}}."
   },
   "template": {
     "label": "Mẫu tên file",
