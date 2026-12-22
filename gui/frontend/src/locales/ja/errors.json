@@ -33,5 +33,6 @@
   "libraryChangedAgain": "保存中にseries.yamlがまた変更されたため、何も書き込みませんでした。もう一度お試しください",
   "librarySaveFailed": "series.yamlを保存できませんでした: {{reason}}",
   "libraryNothing": "ライブラリで更新できる作品がありません",
+  "libraryNothingToCheck": "確認できる作品がライブラリにありません",
   "libraryUpdating": "ライブラリを更新中です"
 }

@@ -106,12 +106,19 @@ type LibraryEntryDTO struct {
 	Last     *LibraryResultDTO `json:"last"`
 	// Files, Existing, Locked, Latest and LastSaved are library.CacheEntry's,
 	// with the same meanings (Files is null before a checked update)
-	Files     *int       `json:"files"`
-	Existing  int        `json:"existing"`
-	Locked    int        `json:"locked"`
-	Latest    float64    `json:"latest"`
-	LastSaved string     `json:"lastSaved"`
-	Values    OptionsDTO `json:"values"`
+	Files     *int    `json:"files"`
+	Existing  int     `json:"existing"`
+	Locked    int     `json:"locked"`
+	Latest    float64 `json:"latest"`
+	LastSaved string  `json:"lastSaved"`
+	// Checked is the chapters the last check for new chapters counted, null
+	// before one and after the update that follows it; CheckedAt is when it ran
+	// and NewChapters how many more it counted than the baseline the last update
+	// left (never below zero, and zero while there is no baseline to compare with)
+	Checked     *int       `json:"checked"`
+	CheckedAt   string     `json:"checkedAt"`
+	NewChapters int        `json:"newChapters"`
+	Values      OptionsDTO `json:"values"`
 	// Volumes is the range text of the entry's volumes, "" for auto, parts or none
 	Volumes string `json:"volumes"`
 	// ChapterRange is the entry's chapters setting as written, so an invalid one shows
@@ -119,6 +126,9 @@ type LibraryEntryDTO struct {
 	Own          []string           `json:"own"`
 	Invalid      *LibraryInvalidDTO `json:"invalid"`
 	Probing      bool               `json:"probing"`
+	// Checking is set while the probe in flight is a check for new chapters
+	// (CheckLibraryChapters), rather than the lookup of a series just added
+	Checking bool `json:"checking"`
 	// ProbeError is the probe's error text. The window shows ProbeErrorMsg, translated,
 	// when it's set, and ProbeError otherwise.
 	ProbeError    string   `json:"probeError"`
@@ -706,7 +716,7 @@ func (l *libraryState) entryDTO(row libraryRow, cache *library.Cache) LibraryEnt
 		FileTag:      l.tags[row.ID],
 		Invalid:      invalidOf(row.Res),
 	}
-	dto.Probing, dto.ProbeError, dto.ProbeErrorMsg = l.probes.stateOf(row)
+	dto.Probing, dto.Checking, dto.ProbeError, dto.ProbeErrorMsg = l.probes.stateOf(row)
 	if c, ok := cache.Get(e.URL, row.lang); ok {
 		dto.Title, dto.Chapters, dto.Updated = c.Title, c.Chapters, libraryTime(c.Updated)
 		if dto.Title == "" {
@@ -718,6 +728,15 @@ func (l *libraryState) entryDTO(row libraryRow, cache *library.Cache) LibraryEnt
 		}
 		dto.Files = c.Files
 		dto.Existing, dto.Locked, dto.Latest, dto.LastSaved = c.Existing, c.Locked, c.Latest, c.LastSaved
+		dto.Checked = c.Checked
+		if c.CheckedAt != nil {
+			dto.CheckedAt = libraryTime(*c.CheckedAt)
+		}
+		// without a baseline (a series no update has listed yet) nothing is new:
+		// the check's own count is all there is to go by
+		if c.Checked != nil && c.Chapters > 0 {
+			dto.NewChapters = max(0, *c.Checked-c.Chapters)
+		}
 	}
 
 	return dto

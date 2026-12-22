@@ -169,7 +169,7 @@ func UpdateSeries(ctx context.Context, e LibraryEntry, i, n int, ev LibraryEvent
 	// the whole listing, as the CLI's "all" takes it; the entry's range narrows what's downloaded
 	chapters := series.Chapters.FilterRanges([]ranges.Range{AllChaptersRange(series.Chapters)})
 	r.Chapters = len(chapters)
-	r.Latest = latestOf(chapters)
+	r.Latest = LatestOf(chapters)
 	wanted, unnumbered := chapters, grabber.Filterables(nil)
 	if len(e.Chapters) > 0 {
 		wanted, unnumbered = splitByRanges(chapters, e.Chapters)
@@ -215,10 +215,10 @@ func splitByRanges(chapters grabber.Filterables, rngs []ranges.Range) (in, unnum
 	return in, unnumbered
 }
 
-// latestOf is the highest chapter number of a listing, 0 for an empty one. A
+// LatestOf is the highest chapter number of a listing, 0 for an empty one. A
 // volume's number is the volume's, and an unnumbered release's is its place in
 // the list, so neither counts.
-func latestOf(chapters grabber.Filterables) float64 {
+func LatestOf(chapters grabber.Filterables) float64 {
 	var latest float64
 	for _, c := range chapters {
 		if grabber.IsVolume(c) || grabber.Unnumbered(c) {

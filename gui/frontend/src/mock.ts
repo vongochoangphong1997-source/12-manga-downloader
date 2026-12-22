@@ -1530,6 +1530,30 @@ export function createMockApi(setup: Scenario | Partial<MockSetup> = 'empty'): A
       startRunTimer();
       pushRun();
     },
+    // like the backend's: refused while anything runs, and each listing is opened in the background
+    // (nothing is downloaded). The mock finds two chapters more than the baseline, so the badge shows.
+    async checkLibraryChapters(ids: number[]) {
+      if (busy()) throw busyRefusal();
+      if (lib.error !== null) throw reject('errors.libraryUnreadable');
+      const picked = lib.entries.filter((e) => (ids.length === 0 || ids.includes(e.id)) && e.invalid === null);
+      if (picked.length === 0) throw reject('errors.libraryNothingToCheck');
+      const checking = new Set(picked.map((e) => e.id));
+      setLibrary({ ...lib, entries: lib.entries.map((e) => (checking.has(e.id) ? { ...e, probing: true, checking: true, probeError: '', probeErrorMsg: undefined } : e)) });
+      push();
+      if (freeze) return;
+      setTimeout(() => {
+        if (lib.error !== null) return;
+        setLibrary({
+          ...lib,
+          entries: lib.entries.map((e) => {
+            if (!checking.has(e.id)) return e;
+            const checked = e.chapters + 2;
+            return { ...e, probing: false, checking: false, checked, checkedAt: new Date().toISOString(), newChapters: e.chapters > 0 ? checked - e.chapters : 0 };
+          }),
+        });
+        push();
+      }, PROBE_MS);
+    },
     // the series in progress ends, and no series after it starts
     async cancelLibrary() {
       if (libRun === null || !libRun.running || libRun.cancelling) return;

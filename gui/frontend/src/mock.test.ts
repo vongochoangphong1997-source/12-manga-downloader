@@ -875,8 +875,9 @@ describe('mock messages', () => {
 
 describe('the mock library', () => {
   const ENTRY_KEYS = [
-    'chapterRange', 'chapters', 'existing', 'fileTag', 'files', 'host', 'id', 'invalid', 'last', 'lastSaved', 'latest',
-    'line', 'locked', 'own', 'probeError', 'probing', 'title', 'updated', 'url', 'values', 'volumes',
+    'chapterRange', 'chapters', 'checked', 'checkedAt', 'checking', 'existing', 'fileTag', 'files', 'host', 'id', 'invalid', 'last',
+    'lastSaved', 'latest', 'line', 'locked', 'newChapters', 'own', 'probeError', 'probing', 'title', 'updated', 'url',
+    'values', 'volumes',
   ];
   const OPTION_KEYS = [
     'browserVisible', 'compress', 'concurrency', 'concurrencyPages', 'convertImages', 'filenameTemplate', 'format', 'jpegQuality',

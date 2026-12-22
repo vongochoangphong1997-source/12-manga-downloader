@@ -69,6 +69,8 @@ interface Props {
   run: LibraryRun | null;
   /** Runs an update of every series, unattended */
   onUpdate: () => void;
+  /** Checks every series for new chapters, downloading nothing */
+  onCheck: () => void;
   /** Stops the update from starting its next series */
   onCancel: () => void;
   /** Retries the series whose ids are given, attended */
@@ -106,6 +108,7 @@ export function LibraryView({
   seriesBusy,
   run,
   onUpdate,
+  onCheck,
   onCancel,
   onRetry,
   onOpenFolder,
@@ -289,6 +292,7 @@ export function LibraryView({
               start={updateStart}
               seriesBusy={seriesBusy}
               onUpdate={onUpdate}
+              onCheck={onCheck}
               onCancel={onCancel}
             />
           )}

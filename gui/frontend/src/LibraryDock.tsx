@@ -1,11 +1,13 @@
-// The foot of the Library's side panel: Update library, where the update writes,
-// and why it can't run yet. While an update runs it shows the overall progress and
-// Cancel, which stops the update from starting its next series.
+// The foot of the Library's side panel: Check for new chapters and Download, where
+// the update writes, and why it can't run yet. Check only reads each listing and
+// names the chapters it found over the last download's; Download is what saves them.
+// While an update runs it shows the overall progress and Cancel, which stops the
+// update from starting its next series.
 
 import { useEffect, useRef } from 'react';
 import type { T as Translator } from './i18n';
 import { richText, useI18n } from './i18n/react';
-import { RefreshIcon, Spinner, XIcon } from './icons';
+import { DownloadIcon, RefreshIcon, Spinner, XIcon } from './icons';
 import { lockedAttrs, unlessLocked } from './library';
 import { formatName } from './libraryOptions';
 import type { Library, LibraryEntry, LibraryRun, Options } from './types';
@@ -52,8 +54,21 @@ interface Props {
   /** A Series download runs or loads: an update waits for it */
   seriesBusy: boolean;
   onUpdate: () => void;
+  /** Checks every series for new chapters, downloading nothing */
+  onCheck: () => void;
   onCancel: () => void;
 }
+
+/** The entries a check is running for: each listing is opened on its own */
+export function checkingCount(entries: Pick<LibraryEntry, 'checking'>[]): number {
+  return entries.filter((e) => e.checking).length;
+}
+
+/** The chapters the last check found over what the last download of each series listed */
+export function newChaptersTotal(entries: Pick<LibraryEntry, 'newChapters'>[]): number {
+  return entries.reduce((sum, e) => sum + e.newChapters, 0);
+}
+
 
 /** The entries an update runs: those whose line the file reads as a series */
 export function updatableCount(entries: Pick<LibraryEntry, 'invalid'>[]): number {
@@ -107,7 +122,7 @@ export function destinationText(o: Pick<Options, 'format' | 'seriesFolder'>, dir
     : t('library.dock.destFlat', { format, dir: folder });
 }
 
-export function LibraryDock({ library, running, run, start, seriesBusy, onUpdate, onCancel }: Props) {
+export function LibraryDock({ library, running, run, start, seriesBusy, onUpdate, onCheck, onCancel }: Props) {
   const { t } = useI18n();
   // Update and Cancel are different buttons, so the focus moves to the other one when the run
   // starts or ends, rather than falling to the body (as DownloadDock does)
@@ -176,12 +191,32 @@ export function LibraryDock({ library, running, run, start, seriesBusy, onUpdate
   // a problem a series has is said, and only it is left out: the update goes on without it
   const note = blocker !== '' ? blocker : leftOut > 0 ? t('library.dock.whyLeftOut', { count: leftOut }) : '';
   const locked = blocker !== '' || startLocked(start, running);
+  // a check waits for the same work an update does, and one already running locks it too
+  const checking = checkingCount(library.entries);
+  const checkLocked = locked || checking > 0;
+  const found = newChaptersTotal(library.entries);
+  const checkNote = checking > 0 || found === 0 ? '' : t('library.dock.found', { count: found });
 
   return (
     <div className="dock">
       <p className="dock-dest" title={library.outputDir}>
         {richText(dest, { dir: (children) => <span className="mono"><bdi>{children}</bdi></span> })}
       </p>
+      <button
+        type="button"
+        className="btn block"
+        {...lockedAttrs(checkLocked)}
+        aria-describedby={checkNote !== '' ? 'library-dock-checked' : undefined}
+        onClick={unlessLocked(checkLocked, onCheck)}
+      >
+        {checking > 0 ? <Spinner /> : <RefreshIcon size={17} />}{' '}
+        {checking > 0 ? t('library.dock.checking', { count: checking }) : t('library.dock.check')}
+      </button>
+      {checkNote !== '' && (
+        <p className="hint center" id="library-dock-checked">
+          {checkNote}
+        </p>
+      )}
       <button
         type="button"
         ref={updateButton}
@@ -192,7 +227,7 @@ export function LibraryDock({ library, running, run, start, seriesBusy, onUpdate
         onBlur={() => (focused.current = null)}
         onClick={unlessLocked(locked, onUpdate)}
       >
-        <RefreshIcon size={17} />{' '}
+        <DownloadIcon size={17} />{' '}
         {count > 0 ? t('library.dock.update', { count: count }) : t('library.dock.updateEmpty')}
       </button>
       {note !== '' && (

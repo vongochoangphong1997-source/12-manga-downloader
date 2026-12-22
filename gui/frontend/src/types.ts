@@ -298,12 +298,20 @@ export interface LibraryEntry {
   latest: number;
   /** The newest file the last update saved, "" when it saved none */
   lastSaved: string;
+  /** The chapters the last check for new chapters counted, null before one and after the update that follows it */
+  checked: number | null;
+  /** RFC 3339 of that check, "" when there was none */
+  checkedAt: string;
+  /** How many chapters that check found over the baseline the last update left; 0 with no baseline to compare with */
+  newChapters: number;
   values: Options;
   /** The range text of the entry's volumes, "" for auto, parts or none */
   volumes: string;
   own: string[];
   invalid: LibraryInvalid | null;
   probing: boolean;
+  /** the probe in flight is a check for new chapters, not the lookup of a series just added */
+  checking: boolean;
   probeError: string;
   /** probeError as a message the window translates, when it has one */
   probeErrorMsg?: Message;

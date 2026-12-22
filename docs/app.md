@@ -268,7 +268,27 @@ no part in an update. A volume range in a series' *Volumes* option, such as
 `1-7/8-16`, packs those volumes. `no` packs one file per chapter for that series,
 even when the defaults pack volumes.
 
-**Updating.** The *Update N series* button under the side panel updates every
+**Checking for new chapters.** *Check for new chapters*, above the download
+button, reads each series' listing and counts its chapters, without downloading
+anything. A series that has more chapters than the last download of it listed
+shows "N new" on its row, and the line under the button adds them up: "N new
+chapters since the last download". A series the check found nothing new of reads
+"no new chapters".
+
+The count a check finds is kept apart from the one a download leaves, so checking
+twice says the same thing: what a row calls new is what the site has published
+since you last downloaded that series, not what is missing from the folder. The
+next download of that series lists those chapters itself and clears the badge. A
+series no download has reached yet has nothing to compare against, so a check of
+it says neither.
+
+A check reads each listing in turn, in the background, and the rows it is working
+on read *Checking the URL…*. It opens no browser window, so a site that needs a
+person to pass a browser check can't be checked: its row says "needs a person to
+pass a check in the browser window", and you download that series to find out.
+The button is disabled while a check, a download, an update or a Series load runs.
+
+**Updating.** The *Download N series* button under the side panel updates every
 series that the file reads correctly, one at a time, in list order. The line above
 it says where the files go. The button stays disabled, with the reason beside it,
 while the file can't be read, the library is empty or nothing can be updated, a

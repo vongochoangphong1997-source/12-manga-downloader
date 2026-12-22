@@ -4,6 +4,7 @@ package library
 
 import (
 	"errors"
+	"path/filepath"
 	"testing"
 	"time"
 
@@ -76,5 +77,50 @@ func TestRecordKeepsTheUpdateCounts(t *testing.T) {
 func TestSeriesReasonNamesAnUnrecognisedSite(t *testing.T) {
 	if got := SeriesReason(core.ErrSiteNotRecognised); got != "site not recognised" {
 		t.Errorf("SeriesReason = %q", got)
+	}
+}
+
+// A check keeps its own count, leaving the baseline the last update wrote alone,
+// so checking twice still names the same new chapters; the next update clears it
+func TestRecordCheckKeepsTheUpdatesBaseline(t *testing.T) {
+	at := time.Date(2026, 3, 1, 12, 0, 0, 0, time.UTC)
+	c := LoadCache(filepath.Join(t.TempDir(), "series.cache.json"))
+	c.Record("u", "en", core.SeriesResult{Title: "T", SiteTitle: "T", Folder: "T", Chapters: 10, Latest: 10, Saved: 10, Checked: true}, at)
+
+	c.RecordCheck("u", "en", 13, 13, at.Add(time.Hour))
+	e, _ := c.Get("u", "en")
+	if e.Chapters != 10 || e.Latest != 10 {
+		t.Errorf("baseline after a check = %d chapters, latest %g; want the update's 10 and 10", e.Chapters, e.Latest)
+	}
+	if e.Checked == nil || *e.Checked != 13 || e.CheckedLatest != 13 || e.CheckedAt == nil || !e.CheckedAt.Equal(at.Add(time.Hour)) {
+		t.Errorf("check of entry = %+v, want 13 chapters counted at %v", e, at.Add(time.Hour))
+	}
+
+	// a second check with nothing new between them says the same, as the baseline didn't move
+	c.RecordCheck("u", "en", 13, 13, at.Add(2*time.Hour))
+	if e, _ = c.Get("u", "en"); e.Chapters != 10 || e.Checked == nil || *e.Checked != 13 {
+		t.Errorf("entry after a second check = %+v, want the baseline 10 and 13 counted", e)
+	}
+
+	// the update that follows lists those chapters itself, so the check has nothing left to say
+	c.Record("u", "en", core.SeriesResult{Title: "T", SiteTitle: "T", Folder: "T", Chapters: 13, Latest: 13, Saved: 3, Checked: true}, at.Add(3*time.Hour))
+	if e, _ = c.Get("u", "en"); e.Chapters != 13 || e.Checked != nil || e.CheckedAt != nil || e.CheckedLatest != 0 {
+		t.Errorf("entry after the update = %+v, want the baseline 13 and no check left", e)
+	}
+}
+
+// A check of a series the cache has nothing for is kept all the same, so a check
+// can name one no update has reached yet
+func TestRecordCheckRecordsAnUnknownSeries(t *testing.T) {
+	at := time.Date(2026, 3, 1, 12, 0, 0, 0, time.UTC)
+	path := filepath.Join(t.TempDir(), "series.cache.json")
+	c := LoadCache(path)
+	c.RecordCheck("u", "", 7, 7, at)
+	if err := c.Save(path); err != nil {
+		t.Fatalf("Save() = %v", err)
+	}
+	e, ok := LoadCache(path).Get("u", "")
+	if !ok || e.Checked == nil || *e.Checked != 7 || e.Chapters != 0 {
+		t.Errorf("entry read back = %+v (%t), want 7 counted and no baseline", e, ok)
 	}
 }

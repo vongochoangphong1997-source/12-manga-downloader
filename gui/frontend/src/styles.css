@@ -2839,6 +2839,18 @@ a.version:hover {
   flex: none;
 }
 
+/* what a check found: an accent pill, so new chapters read at a glance down the list */
+.entry-what .entry-new {
+  flex: none;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .st {
   display: inline-flex;
   align-items: center;

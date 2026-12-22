@@ -62,6 +62,8 @@ interface Seed {
   existing?: number;
   latest?: number;
   lastSaved?: string;
+  /** the chapters a check for new chapters counted, over seed.chapters as the baseline */
+  checked?: number;
   invalid?: LibraryInvalid;
   probing?: boolean;
 }
@@ -145,11 +147,15 @@ function entryOf(id: number, seed: Seed, defaults: Options): LibraryEntry {
     locked: 0,
     latest: seed.latest ?? 0,
     lastSaved: seed.lastSaved ?? '',
+    checked: seed.checked ?? null,
+    checkedAt: seed.checked === undefined ? '' : UPDATED,
+    newChapters: seed.checked === undefined || seed.chapters === 0 ? 0 : Math.max(0, seed.checked - seed.chapters),
     values: { ...defaults, ...own },
     volumes: ranges,
     own: [...Object.keys(own), ...(ranges === '' ? [] : ['volumes']), ...(seed.chapterRange ? ['chapters'] : [])],
     invalid: seed.invalid ?? null,
     probing: seed.probing ?? false,
+    checking: false,
     probeError: '',
     fileTag: '',
   };
@@ -621,11 +627,15 @@ function entryFor(id: number, url: string, defaults: Options): LibraryEntry {
     locked: 0,
     latest: 0,
     lastSaved: '',
+    checked: null,
+    checkedAt: '',
+    newChapters: 0,
     values: { ...defaults },
     volumes: '',
     own: [],
     invalid: host === '' ? NOT_URL_INVALID : null,
     probing: host !== '',
+    checking: false,
     probeError: '',
     fileTag: '',
   };
@@ -643,8 +653,12 @@ function withURL(entry: LibraryEntry, url: string): LibraryEntry {
     chapters: 0,
     updated: '',
     last: null,
+    checked: null,
+    checkedAt: '',
+    newChapters: 0,
     invalid: host === '' ? NOT_URL_INVALID : null,
     probing: host !== '',
+    checking: false,
     probeError: '',
     probeErrorMsg: undefined,
   };

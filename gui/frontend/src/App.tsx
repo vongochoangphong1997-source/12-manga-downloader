@@ -429,6 +429,7 @@ export function App({ api, initial }: { api: Api; initial?: State }) {
             seriesBusy={state.running || state.loading}
             run={library.run}
             onUpdate={() => startUpdate()}
+            onCheck={() => runLibrary(() => api.checkLibraryChapters([]))}
             onCancel={() => runLibrary(() => api.cancelLibrary())}
             onRetry={(ids) => startUpdate(ids, true)}
             onOpenFolder={() => runLibrary(() => api.openLibraryFolder())}

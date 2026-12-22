@@ -26,6 +26,10 @@ export function CheckLibrary() {
   return window['go']['main']['App']['CheckLibrary']();
 }
 
+export function CheckLibraryChapters(arg1) {
+  return window['go']['main']['App']['CheckLibraryChapters'](arg1);
+}
+
 export function ChooseFolder(arg1) {
   return window['go']['main']['App']['ChooseFolder'](arg1);
 }

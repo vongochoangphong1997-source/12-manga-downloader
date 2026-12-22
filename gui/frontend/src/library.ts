@@ -27,6 +27,10 @@ export interface EntryMeta {
   files?: number;
   /** the highest chapter listed, undefined before an update or when the listing had none */
   latest?: number;
+  /** the chapters the last check found over the last download's listing, undefined when it found none */
+  newChapters?: number;
+  /** a check found no chapter the last download hadn't listed */
+  upToDate?: boolean;
 }
 
 export function metaOf(entry: LibraryEntry): EntryMeta {
@@ -43,6 +47,15 @@ export function metaOf(entry: LibraryEntry): EntryMeta {
     }
   } else if (entry.chapters > 0) {
     meta.chapters = entry.chapters;
+  }
+  // a check says what it found only once there is a baseline to compare with: on a
+  // series no update has listed, its own count is the only number there is
+  if (entry.checked !== null && entry.chapters > 0) {
+    if (entry.newChapters > 0) {
+      meta.newChapters = entry.newChapters;
+    } else {
+      meta.upToDate = true;
+    }
   }
 
   return meta;

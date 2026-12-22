@@ -710,7 +710,7 @@ func TestUpdateSeriesFillsLatestAndLastSaved(t *testing.T) {
 	}
 }
 
-// latestOf leaves out a volume's number and an unnumbered release's, not a locked chapter
+// LatestOf leaves out a volume's number and an unnumbered release's, not a locked chapter
 func TestLatestOfLeavesOutVolumesAndUnnumbered(t *testing.T) {
 	listing := grabber.Filterables{
 		grabber.Chapter{Number: 340.5},
@@ -718,11 +718,11 @@ func TestLatestOfLeavesOutVolumesAndUnnumbered(t *testing.T) {
 		grabber.Chapter{Number: 3, Label: grabber.Label{Style: grabber.LabelVolume}},
 		grabber.Chapter{Number: 900, Label: grabber.Label{Style: grabber.LabelUnnumbered}},
 	}
-	if got := latestOf(listing); got != 341 {
-		t.Errorf("latestOf = %v, want 341", got)
+	if got := LatestOf(listing); got != 341 {
+		t.Errorf("LatestOf = %v, want 341", got)
 	}
-	if got := latestOf(grabber.Filterables{grabber.Chapter{Number: 4, Label: grabber.Label{Style: grabber.LabelVolume}}}); got != 0 {
-		t.Errorf("latestOf of only a volume = %v, want 0", got)
+	if got := LatestOf(grabber.Filterables{grabber.Chapter{Number: 4, Label: grabber.Label{Style: grabber.LabelVolume}}}); got != 0 {
+		t.Errorf("LatestOf of only a volume = %v, want 0", got)
 	}
 }
 

@@ -266,6 +266,10 @@ export function LibraryEntry({
             {meta.latest !== undefined && (
               <span className="rest">· {t('library.entry.latest', { number: meta.latest })}</span>
             )}
+            {meta.newChapters !== undefined && (
+              <span className="entry-new">{t('library.entry.newChapters', { count: meta.newChapters })}</span>
+            )}
+            {meta.upToDate === true && <span className="rest">· {t('library.entry.upToDate')}</span>}
           </>
         )}
         <span className="rest">· {updatedLine(entry.updated, now, t, lang)}</span>

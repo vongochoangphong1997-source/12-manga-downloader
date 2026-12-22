@@ -97,6 +97,24 @@ describe('metaOf', () => {
       chapters: 381,
     });
   });
+
+  it('names the chapters a check found over the last download, and says so when it found none', async () => {
+    const blackClover = (await entries('library')).find((e) => e.title === 'Black Clover')!;
+    const checked = { ...blackClover, checked: blackClover.chapters + 4, checkedAt: '2026-03-01T12:00:00Z', newChapters: 4 };
+    expect(metaOf(checked).newChapters).toBe(4);
+    expect(metaOf(checked).upToDate).toBeUndefined();
+
+    const same = { ...checked, checked: blackClover.chapters, newChapters: 0 };
+    expect(metaOf(same).upToDate).toBe(true);
+    expect(metaOf(same).newChapters).toBeUndefined();
+  });
+
+  it('says nothing of a check with no baseline to compare it with', async () => {
+    const [onePiece] = await entries('library');
+    const meta = metaOf({ ...onePiece, chapters: 0, checked: 12, checkedAt: '2026-03-01T12:00:00Z', newChapters: 0 });
+    expect(meta.newChapters).toBeUndefined();
+    expect(meta.upToDate).toBeUndefined();
+  });
 });
 
 describe('countsOf', () => {

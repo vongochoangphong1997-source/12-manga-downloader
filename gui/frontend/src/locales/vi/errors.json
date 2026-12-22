@@ -33,5 +33,6 @@
   "libraryChangedAgain": "series.yaml lại thay đổi trong lúc đang lưu, nên chưa ghi gì. Hãy thử lại",
   "librarySaveFailed": "không lưu được series.yaml: {{reason}}",
   "libraryNothing": "không có bộ truyện nào trong thư viện có thể cập nhật",
+  "libraryNothingToCheck": "không có bộ truyện nào trong thư viện để kiểm tra",
   "libraryUpdating": "thư viện đang được cập nhật"
 }

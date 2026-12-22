@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"time"
 
 	"github.com/elboletaire/manga-downloader/browser"
 	"github.com/elboletaire/manga-downloader/core"
@@ -37,6 +38,9 @@ type probeJob struct {
 	settings grabber.Settings
 	// retried is set once a browser closed under the probe made it run again
 	retried bool
+	// check marks a job queued by CheckLibraryChapters: its result is kept as
+	// the check's own count (keepChecked), never as the baseline keepLoaded writes
+	check bool
 }
 
 // probeFailure is why a probe failed: its text, and its message when the window translates it
@@ -71,17 +75,21 @@ func (p *probeQueue) remove(id int) {
 }
 
 // stateOf is the entry row's probe as the window shows it: whether one is queued or
-// running for it, and the error its last probe failed with
-func (p *probeQueue) stateOf(row libraryRow) (probing bool, text string, msg *Message) {
-	probing = p.running != nil && p.running.matches(row)
-	for _, j := range p.queue {
-		probing = probing || j.matches(row)
+// running for it, whether that one is a check for new chapters rather than the
+// lookup of a series just added, and the error its last probe failed with
+func (p *probeQueue) stateOf(row libraryRow) (probing, checking bool, text string, msg *Message) {
+	for _, j := range append([]*probeJob{p.running}, p.queue...) {
+		if j == nil || !j.matches(row) {
+			continue
+		}
+		probing = true
+		checking = checking || j.check
 	}
 	if f, ok := p.failed[row.ID]; ok && f.url == row.Res.Entry.URL && f.lang == row.lang {
-		return probing, f.text, f.msg
+		return probing, checking, f.text, f.msg
 	}
 
-	return probing, "", nil
+	return probing, checking, "", nil
 }
 
 // rowByID is the listing's row with id
@@ -239,7 +247,12 @@ func (l *libraryState) recordProbeLocked(job *probeJob, series *core.Series, err
 		if !l.keyOnDisk(job) {
 			return
 		}
-		err = keepLoaded(library.CachePath(l.path), job.url, job.lang, series.Title, chapterCount(series))
+		if job.check {
+			count, latest := listingCounts(series)
+			err = keepChecked(library.CachePath(l.path), job.url, job.lang, series.Title, count, latest)
+		} else {
+			err = keepLoaded(library.CachePath(l.path), job.url, job.lang, series.Title, chapterCount(series))
+		}
 	}
 	if err != nil {
 		text, m := probeFailureOf(err)
@@ -468,10 +481,39 @@ func keepLoaded(path, url, lang, title string, chapters int) error {
 // chapterCount is the chapters a library update of the listing counts: the whole
 // series, locked ones included (see core.UpdateSeries)
 func chapterCount(s *core.Series) int {
-	chapters := s.Chapters.FilterRanges([]ranges.Range{core.AllChaptersRange(s.Chapters)})
-	open, locked := core.SplitLocked(chapters)
+	count, _ := listingCounts(s)
 
-	return len(open) + len(locked)
+	return count
+}
+
+// listingCounts is what an update would record of the listing: its chapter count
+// (core.SeriesResult.Chapters) and its highest chapter number (Latest). Both are
+// taken the way core.UpdateSeries takes them, so a check's numbers can be compared
+// with the ones an update left in the cache.
+func listingCounts(s *core.Series) (chapters int, latest float64) {
+	listing := s.Chapters.FilterRanges([]ranges.Range{core.AllChaptersRange(s.Chapters)})
+	open, locked := core.SplitLocked(listing)
+
+	return len(open) + len(locked), core.LatestOf(listing)
+}
+
+// keepChecked writes what a check of url in lang found into the cache at path,
+// apart from the baseline the last update left (see library.Cache.RecordCheck).
+// It titles a series the cache has no title for, as keepLoaded does: a check takes
+// the place of the title lookup of a series just added, and recording it without a
+// title would leave wantsProbe seeing a cached entry and never looking one up.
+func keepChecked(path, url, lang, title string, chapters int, latest float64) error {
+	cache := library.LoadCache(path)
+	cache.RecordCheck(url, lang, chapters, latest, time.Now())
+	if e, _ := cache.Get(url, lang); e.Title == "" || e.SiteTitle == "" {
+		if e.Title == "" {
+			e.Title = title
+		}
+		e.SiteTitle = title
+		cache.Set(url, lang, e)
+	}
+
+	return cache.Save(path)
 }
 
 // probeFailureOf is why a probe failed, as the window shows it
@@ -506,4 +548,68 @@ func (a *App) AddLoadedToLibrary() (LibraryDTO, error) {
 	a.ctrl.queueProbe(id)
 
 	return a.ctrl.lib.snapshot(), nil
+}
+
+// CheckLibraryChapters queues a check for new chapters of every valid series of
+// the library, or of those whose id is in ids. A check opens each listing the way
+// a probe does, downloading nothing, and keeps the count it finds apart from the
+// baseline the last update left (keepChecked), so the new chapters the window
+// shows stay named until that series is downloaded. Entries already queued or
+// failed are queued again, so a second check starts from a clean state.
+//
+// It is refused while a load, a download or an update goes, since no probe would
+// start until that ended. A site that needs a browser window can't be checked
+// unattended (nextProbe passes over it), so its entry is marked rather than left
+// looking checked.
+func (c *Controller) CheckLibraryChapters(ids []int) error {
+	c.mu.Lock()
+	if c.busyLocked() {
+		err := c.busyError()
+		c.mu.Unlock()
+		return err
+	}
+	c.mu.Unlock()
+
+	l := c.lib
+	if _, err := l.refresh(false); err != nil {
+		return err
+	}
+	wanted := make(map[int]bool, len(ids))
+	for _, id := range ids {
+		wanted[id] = true
+	}
+
+	l.mu.Lock()
+	queued := 0
+	if l.path != "" {
+		for _, row := range l.rows {
+			if (len(wanted) > 0 && !wanted[row.ID]) || invalidOf(row.Res) != nil {
+				continue
+			}
+			delete(l.probes.failed, row.ID)
+			l.probes.remove(row.ID)
+			if c.needsVisible(row.Res.Entry.URL) {
+				m := msg("library.reason.needsPerson", nil)
+				l.probes.failed[row.ID] = probeFailure{url: row.Res.Entry.URL, lang: row.lang, text: m.Text, msg: &m}
+				continue
+			}
+			l.probes.enqueue(&probeJob{id: row.ID, url: row.Res.Entry.URL, lang: row.lang, settings: row.values, check: true})
+			queued++
+		}
+	}
+	c.startProbesLocked()
+	l.mu.Unlock()
+
+	_, _ = l.refresh(false)
+	if queued == 0 {
+		return uiErr("errors.libraryNothingToCheck", nil, nil)
+	}
+
+	return nil
+}
+
+// CheckLibraryChapters checks the library's series for new chapters, in the
+// background: those whose id is in ids, or all of them when ids is empty
+func (a *App) CheckLibraryChapters(ids []int) error {
+	return a.ctrl.CheckLibraryChapters(ids)
 }

@@ -14,6 +14,8 @@ export function Chapters():Promise<Array<main.ChapterDTO>>;
 
 export function CheckLibrary():Promise<main.LibraryDTO>;
 
+export function CheckLibraryChapters(arg1:Array<number>):Promise<void>;
+
 export function ChooseFolder(arg1:string):Promise<string>;
 
 export function ChooseLibraryFolder(arg1:string):Promise<main.LibraryDTO>;

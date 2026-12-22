@@ -77,6 +77,8 @@ export interface Api {
   openLibrarySeriesFolder(id: number): Promise<void>;
   /** Updates the series whose id is in ids (every one when empty), one after another, in the background. attended is for a retry: a person can then pass a check in the browser window */
   updateLibrary(ids: number[], attended: boolean): Promise<void>;
+  /** Checks the series whose id is in ids (every one when empty) for new chapters, in the background: each listing is opened, nothing is downloaded */
+  checkLibraryChapters(ids: number[]): Promise<void>;
   /** Stops the update from starting its next series; the chapters already downloading finish */
   cancelLibrary(): Promise<void>;
   /** The log of the last update, apart from the window's */
@@ -191,6 +193,7 @@ export function createWailsApi(): Api {
     libraryFiles: (id) => app.LibraryFiles(id) as unknown as Promise<LibraryFiles>,
     openLibrarySeriesFolder: (id) => app.OpenLibrarySeriesFolder(id),
     updateLibrary: (ids, attended) => app.UpdateLibrary(ids, attended),
+    checkLibraryChapters: (ids) => app.CheckLibraryChapters(ids),
     cancelLibrary: () => app.CancelLibrary(),
     libraryLog: () => app.LibraryLog() as unknown as Promise<LogLine[]>,
 

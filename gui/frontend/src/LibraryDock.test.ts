@@ -5,12 +5,14 @@ import { createT } from './i18n';
 import { I18nProvider } from './i18n/react';
 import {
   askStart,
+  checkingCount,
   destinationText,
   LibraryDock,
   libraryBlocker,
   pushedStart,
   refusedStart,
   retryBlocker,
+  newChaptersTotal,
   sentStart,
   startLocked,
   updatableCount,
@@ -27,7 +29,7 @@ function dock(library: Library, running = false, seriesBusy = false, start: Upda
     createElement(
       I18nProvider,
       { pref: 'en', persist: async () => {}, systemLanguages: ['en-US'] },
-      createElement(LibraryDock, { library, running, run, start, seriesBusy, onUpdate: noop, onCancel: noop }),
+      createElement(LibraryDock, { library, running, run, start, seriesBusy, onUpdate: noop, onCheck: noop, onCancel: noop }),
     ),
   );
 }
@@ -94,6 +96,35 @@ describe('the dock markup', () => {
     expect(html).not.toContain('aria-disabled="true"');
     const count = l.entries.filter((e) => e.invalid !== null).length;
     expect(html).toContain(en('library.dock.whyLeftOut', { count }));
+  });
+
+  it('offers the check beside the download, and names what the last one found', async () => {
+    const l = await library('library');
+    expect(dock(l)).toContain(en('library.dock.check'));
+    expect(dock(l)).toContain(en('library.dock.update', { count: updatableCount(l.entries) }));
+
+    const found = {
+      ...l,
+      entries: l.entries.map((e, i) => (i === 0 ? { ...e, checked: e.chapters + 3, checkedAt: '2026-03-01T12:00:00Z', newChapters: 3 } : e)),
+    };
+    expect(dock(found)).toContain(en('library.dock.found', { count: 3 }));
+  });
+
+  it('locks the check while one runs, and not for a series being looked up', async () => {
+    const l = await library('library');
+    const checking = { ...l, entries: l.entries.map((e, i) => (i === 0 ? { ...e, probing: true, checking: true } : e)) };
+    expect(checkingCount(checking.entries)).toBe(1);
+    expect(dock(checking)).toContain(en('library.dock.checking', { count: 1 }));
+
+    // a series added by URL is looked up the same way, but that is no check: the button stays open
+    const lookingUp = { ...l, entries: l.entries.map((e, i) => (i === 0 ? { ...e, probing: true } : e)) };
+    expect(checkingCount(lookingUp.entries)).toBe(0);
+    expect(dock(lookingUp)).not.toContain(en('library.dock.checking', { count: 1 }));
+  });
+
+  it('adds up the new chapters of every series', () => {
+    expect(newChaptersTotal([{ newChapters: 3 }, { newChapters: 0 }, { newChapters: 5 }])).toBe(8);
+    expect(newChaptersTotal([])).toBe(0);
   });
 
   it('shows where the update writes', () => {

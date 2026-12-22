@@ -76,6 +76,15 @@ type CacheEntry struct {
 	// Files is the files the last checked update found or saved, nil before one
 	// (a run that never checked keeps the previous one)
 	Files *int `json:"files,omitempty"`
+	// Checked, CheckedLatest and CheckedAt are what the last check for new
+	// chapters found: the listing's chapter count, its highest chapter number
+	// and when it ran. A check never writes Chapters or Latest, so the baseline
+	// it is compared against stays the one the last update left; Record clears
+	// all three, as an update makes the check's count the baseline itself.
+	// Checked is nil before a check, and after an update that listed.
+	Checked       *int       `json:"checked,omitempty"`
+	CheckedLatest float64    `json:"checkedLatest,omitempty"`
+	CheckedAt     *time.Time `json:"checkedAt,omitempty"`
 }
 
 // cacheFile is the file's layout: the entries by URL, then by language
@@ -182,6 +191,9 @@ func (c *Cache) Record(url, language string, res core.SeriesResult, at time.Time
 		}
 		e.Chapters = res.Chapters
 		e.Locked, e.Latest = res.Locked, res.Latest
+		// the listing it just counted is the new baseline, so a check before it
+		// has nothing left to say
+		e.Checked, e.CheckedLatest, e.CheckedAt = nil, 0, nil
 	}
 	// a run that never reached the existing-files check counted nothing, so both keep theirs
 	if res.Checked {
@@ -199,6 +211,20 @@ func (c *Cache) Record(url, language string, res core.SeriesResult, at time.Time
 	}
 	e.Saved, e.Failed = res.Saved, res.Failed
 	e.Error = cacheError(res)
+	c.Set(url, language, e)
+}
+
+// RecordCheck keeps what a check for new chapters found of a series: the
+// listing's chapter count, its highest chapter number and when it ran. It
+// leaves Chapters and Latest alone on purpose, so repeated checks keep
+// comparing against the last update's listing rather than against each other.
+// A series the cache has nothing for is recorded all the same, so a check can
+// name a series no update has reached yet.
+func (c *Cache) RecordCheck(url, language string, chapters int, latest float64, at time.Time) {
+	e, _ := c.Get(url, language)
+	count := chapters
+	when := at.UTC().Truncate(time.Second)
+	e.Checked, e.CheckedLatest, e.CheckedAt = &count, latest, &when
 	c.Set(url, language, e)
 }
 
