@@ -1505,6 +1505,18 @@ export function createMockApi(setup: Scenario | Partial<MockSetup> = 'empty'): A
       if (on) prefs.simpleStart = false;
       push();
     },
+    async setLibraryLayout(layout) {
+      prefs.libraryLayout = layout;
+      push();
+    },
+    async chooseLibraryLocation(_title) {
+      // the mock has no folder picker, so the library stays where it is
+      return '';
+    },
+    async resetLibraryLocation() {
+      prefs.libraryDir = '';
+      push();
+    },
     async library(): Promise<Library> {
       return structuredClone(lib);
     },

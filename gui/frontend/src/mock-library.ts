@@ -66,6 +66,32 @@ interface Seed {
   checked?: number;
   invalid?: LibraryInvalid;
   probing?: boolean;
+  /** No cover: the card shows its placeholder. A titled series has one otherwise */
+  noCover?: boolean;
+}
+
+// The mock runs in a plain browser, where the app's /covers/<name> route (the
+// asset middleware) doesn't exist, so a mock cover is drawn here: a data URL
+// with the series' initial over one of a few hues. It keeps the grid, and the
+// screenshots taken from the mock, looking like real covers.
+const COVER_HUES = [12, 211, 268, 150, 38, 330];
+
+/** A drawn cover for the series titled title, as a 2:3 data URL */
+function mockCover(title: string, id: number): string {
+  if (title === '') return '';
+  const hue = COVER_HUES[id % COVER_HUES.length];
+  const initial = title.trim().charAt(0).toUpperCase();
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">` +
+    `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">` +
+    `<stop offset="0" stop-color="hsl(${hue} 62% 58%)"/>` +
+    `<stop offset="1" stop-color="hsl(${hue} 54% 34%)"/>` +
+    `</linearGradient></defs>` +
+    `<rect width="200" height="300" fill="url(#g)"/>` +
+    `<text x="100" y="178" font-family="Georgia, serif" font-size="110" fill="rgba(255,255,255,.92)" text-anchor="middle">${initial}</text>` +
+    `</svg>`;
+
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
 const SERIES = {
@@ -141,6 +167,7 @@ function entryOf(id: number, seed: Seed, defaults: Options): LibraryEntry {
     chapters: seed.chapters,
     chapterRange: seed.chapterRange ?? '',
     updated: seed.title === '' ? '' : UPDATED,
+    cover: seed.noCover === true ? '' : mockCover(seed.title, id),
     last: seed.last ?? null,
     files: seed.last ? seed.last.saved + (seed.existing ?? 0) : null,
     existing: seed.existing ?? 0,
@@ -621,6 +648,7 @@ function entryFor(id: number, url: string, defaults: Options): LibraryEntry {
     chapters: 0,
     chapterRange: '',
     updated: '',
+    cover: '',
     last: null,
     files: null,
     existing: 0,

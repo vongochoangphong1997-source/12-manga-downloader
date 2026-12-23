@@ -419,6 +419,10 @@ export function App({ api, initial }: { api: Api; initial?: State }) {
             settingsOpen={settingsOpen}
             settingsRef={libraryGear}
             onOpenSettings={() => setSettingsOpen(true)}
+            layout={state.prefs.libraryLayout ?? ''}
+            onLayout={(mode) => {
+              api.setLibraryLayout(mode).catch((e: unknown) => setLibraryError(errorMessage(e, t)));
+            }}
             onReload={() => runLibrary(library.reload)}
             onDismiss={() => runLibrary(library.dismissNotice)}
             onOpenFile={() => runLibrary(() => api.openLibraryFile())}
@@ -457,6 +461,15 @@ export function App({ api, initial }: { api: Api; initial?: State }) {
           }}
           onStartOnLibrary={(on) => {
             api.setStartOnLibrary(on).catch((e: unknown) => setOptionError(errorMessage(e, t)));
+          }}
+          libraryFile={library.library?.path ?? ''}
+          onChooseLibraryLocation={() => {
+            api
+              .chooseLibraryLocation(t('settings.library.pick'))
+              .catch((e: unknown) => setOptionError(errorMessage(e, t)));
+          }}
+          onResetLibraryLocation={() => {
+            api.resetLibraryLocation().catch((e: unknown) => setOptionError(errorMessage(e, t)));
           }}
           onOpenURL={(url) => api.openURL(url)}
           onError={setOptionError}

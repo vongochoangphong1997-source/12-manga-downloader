@@ -90,87 +90,14 @@ export function RowIcon({ state }: { state: LibraryRowState }) {
   }
 }
 
-/** One series: its URL box, the handle and remove beside it, and under them what the cache knows, or why it can't run. */
-export function LibraryEntry({
-  entry,
-  position,
-  count,
-  locked,
-  busy,
-  saving,
-  dropEdge,
-  onSetURL,
-  onRemove,
-  onGripDown,
-  onGripMove,
-  onGripUp,
-  onGripCancel,
-  onGripLost,
-  onGripKey,
-  open,
-  onToggle,
-  options,
-  row,
-  onRetry,
-  retryWhy = '',
-}: EntryProps) {
+/** What a series' meta line says: its title and host, or the state of the update that planned it. Shared by the list's rows and the grid's cards. */
+export function EntryWhat({ entry, row }: { entry: Entry; row: LibraryRow | null }) {
   const { t, lang } = useI18n();
   const now = Date.now();
-  const name = seriesName(entry);
-  const [text, setText] = useState(entry.url);
-  const [failure, setFailure] = useState('');
-  // a same-tick second commit (Enter, then the blur it causes) finds this set
-  const inFlight = useRef(false);
-  useEffect(() => {
-    setText(entry.url);
-  }, [entry.url]);
-
-  const editable = isEditable(entry);
-  const inputLocked = locked || busy || !editable;
-  const refuse = (error: string) => {
-    setText(entry.url);
-    setFailure(error);
-  };
-
-  /** Commits the box as the trigger leaves it: Enter may remove, leaving the box never does */
-  const commit = async (trigger: CommitTrigger) => {
-    if (inputLocked || inFlight.current) return;
-    const change = urlCommit(entry.url, text, trigger);
-    if (change.do === 'none') {
-      if (change.restore) setText(entry.url);
-      return;
-    }
-    inFlight.current = true;
-    setFailure('');
-    const error = change.do === 'remove' ? await onRemove() : await onSetURL(change.url);
-    inFlight.current = false;
-    if (error !== '') refuse(error);
-  };
-
-  const removeNow = async () => {
-    if (locked || busy || inFlight.current) return;
-    inFlight.current = true;
-    setFailure('');
-    const error = await onRemove();
-    inFlight.current = false;
-    if (error !== '') refuse(error);
-  };
-
-  const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      void commit('enter');
-    } else if (e.key === 'Escape') {
-      setText(entry.url);
-      setFailure('');
-    }
-  };
-
   // a run's row says what the update did; without one, the cache's last result says it
   const failed = row === null ? failedLastLine(entry.last, t) : '';
   // a lookup's failure is shown only while no update has the row: the run's status wins
   const lookupFailed = row === null ? probeReason(entry, t) : '';
-  const invalid = entry.invalid !== null;
   // the series' own chapter range, worded as the row shows it; its whole text goes in title
   const range = entry.chapterRange === '' ? null : chaptersSummary(entry.chapterRange);
   const rangeText =
@@ -278,6 +205,87 @@ export function LibraryEntry({
     );
   }
 
+  return what;
+}
+
+/** One series: its URL box, the handle and remove beside it, and under them what the cache knows, or why it can't run. */
+export function LibraryEntry({
+  entry,
+  position,
+  count,
+  locked,
+  busy,
+  saving,
+  dropEdge,
+  onSetURL,
+  onRemove,
+  onGripDown,
+  onGripMove,
+  onGripUp,
+  onGripCancel,
+  onGripLost,
+  onGripKey,
+  open,
+  onToggle,
+  options,
+  row,
+  onRetry,
+  retryWhy = '',
+}: EntryProps) {
+  const { t, lang } = useI18n();
+  const now = Date.now();
+  const name = seriesName(entry);
+  const [text, setText] = useState(entry.url);
+  const [failure, setFailure] = useState('');
+  // a same-tick second commit (Enter, then the blur it causes) finds this set
+  const inFlight = useRef(false);
+  useEffect(() => {
+    setText(entry.url);
+  }, [entry.url]);
+
+  const editable = isEditable(entry);
+  const inputLocked = locked || busy || !editable;
+  const refuse = (error: string) => {
+    setText(entry.url);
+    setFailure(error);
+  };
+
+  /** Commits the box as the trigger leaves it: Enter may remove, leaving the box never does */
+  const commit = async (trigger: CommitTrigger) => {
+    if (inputLocked || inFlight.current) return;
+    const change = urlCommit(entry.url, text, trigger);
+    if (change.do === 'none') {
+      if (change.restore) setText(entry.url);
+      return;
+    }
+    inFlight.current = true;
+    setFailure('');
+    const error = change.do === 'remove' ? await onRemove() : await onSetURL(change.url);
+    inFlight.current = false;
+    if (error !== '') refuse(error);
+  };
+
+  const removeNow = async () => {
+    if (locked || busy || inFlight.current) return;
+    inFlight.current = true;
+    setFailure('');
+    const error = await onRemove();
+    inFlight.current = false;
+    if (error !== '') refuse(error);
+  };
+
+  const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      void commit('enter');
+    } else if (e.key === 'Escape') {
+      setText(entry.url);
+      setFailure('');
+    }
+  };
+
+
+  const invalid = entry.invalid !== null;
   const own = entry.own.length;
   const optsText =
     own > 0 ? (
@@ -351,7 +359,7 @@ export function LibraryEntry({
           <TrashIcon size={14} />
         </button>
         <div className="entry-meta">
-          {what}
+          <EntryWhat entry={entry} row={row} />
           {entry.invalid !== null && !entry.invalid.editable && (
             <span className="entry-fix">{t('library.entry.fixInFile')}</span>
           )}

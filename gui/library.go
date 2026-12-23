@@ -115,10 +115,14 @@ type LibraryEntryDTO struct {
 	// before one and after the update that follows it; CheckedAt is when it ran
 	// and NewChapters how many more it counted than the baseline the last update
 	// left (never below zero, and zero while there is no baseline to compare with)
-	Checked     *int       `json:"checked"`
-	CheckedAt   string     `json:"checkedAt"`
-	NewChapters int        `json:"newChapters"`
-	Values      OptionsDTO `json:"values"`
+	Checked     *int   `json:"checked"`
+	CheckedAt   string `json:"checkedAt"`
+	NewChapters int    `json:"newChapters"`
+	// Cover is the path the window loads the series' cover image from
+	// ("/covers/<name>"), "" when none was found. The app serves the file
+	// itself: cover CDNs commonly refuse a request without a Referer.
+	Cover  string     `json:"cover"`
+	Values OptionsDTO `json:"values"`
 	// Volumes is the range text of the entry's volumes, "" for auto, parts or none
 	Volumes string `json:"volumes"`
 	// ChapterRange is the entry's chapters setting as written, so an invalid one shows
@@ -222,6 +226,10 @@ type libraryState struct {
 	mu sync.Mutex
 	// path is the series.yaml, "" when there's no config folder, so no library
 	path string
+	// defaultPath is the series.yaml of the config folder, which the CLI reads
+	// and which a reset goes back to (library.DefaultPath). It is a field, not
+	// a call, so a test never reaches the real config folder.
+	defaultPath string
 	// running is set while a library update runs (see updating). Atomic, as the
 	// controller reads it under its own mu, which comes after this one.
 	running atomic.Bool
@@ -253,6 +261,8 @@ type libraryState struct {
 	gen  uint64
 	// probes is the background probe of the entries (see probeQueue)
 	probes probeQueue
+	// covers is the background lookup of the entries' cover images (see coverQueue)
+	covers coverQueue
 }
 
 // libraryRow is an entry of a listing: its ID, what the file resolves it to and
@@ -275,7 +285,13 @@ func baselineDefaults() grabber.Settings {
 
 // newLibraryState returns an empty library that tells the window through notify
 func newLibraryState(notify func()) *libraryState {
-	return &libraryState{notify: notify, defaults: baselineDefaults(), tags: map[int]string{}, probes: probeQueue{failed: map[int]probeFailure{}}}
+	return &libraryState{
+		notify:   notify,
+		defaults: baselineDefaults(),
+		tags:     map[int]string{},
+		probes:   probeQueue{failed: map[int]probeFailure{}},
+		covers:   coverQueue{tried: map[coverKey]bool{}},
+	}
 }
 
 // refresh reads the file again when reread is set or it changed on disk, then
@@ -303,6 +319,8 @@ func (l *libraryState) refresh(reread bool) (LibraryDTO, error) {
 	if changed {
 		l.notify()
 	}
+	// buildLocked queued what wants a cover; the loop runs outside the lock
+	l.kickCovers()
 
 	return view, err
 }
@@ -697,6 +715,7 @@ func (l *libraryState) buildLocked() LibraryDTO {
 	for _, row := range l.rows {
 		dto.Entries = append(dto.Entries, l.entryDTO(row, cache))
 	}
+	l.queueCoversLocked(cache)
 
 	return dto
 }
@@ -719,6 +738,11 @@ func (l *libraryState) entryDTO(row libraryRow, cache *library.Cache) LibraryEnt
 	dto.Probing, dto.Checking, dto.ProbeError, dto.ProbeErrorMsg = l.probes.stateOf(row)
 	if c, ok := cache.Get(e.URL, row.lang); ok {
 		dto.Title, dto.Chapters, dto.Updated = c.Title, c.Chapters, libraryTime(c.Updated)
+		// a cover the cache names whose file is gone shows as none, and
+		// queueCoversLocked looks it up again
+		if hasCover(l.coverDirLocked(), c.Cover) {
+			dto.Cover = coverURL(c.Cover)
+		}
 		if dto.Title == "" {
 			dto.Title = c.SiteTitle
 		}
@@ -1226,6 +1250,8 @@ func (l *libraryState) edit(op libraryOp, check libraryCheck) (LibraryDTO, error
 	if changed {
 		l.notify()
 	}
+	// buildLocked queued what wants a cover; the loop runs outside the lock
+	l.kickCovers()
 
 	return view, err
 }

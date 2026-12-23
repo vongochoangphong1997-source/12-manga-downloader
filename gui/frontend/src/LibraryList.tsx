@@ -15,12 +15,13 @@ import {
   type ReactNode,
 } from 'react';
 import { AddEntry, LibraryEntry } from './LibraryEntry';
+import { LibraryGrid } from './LibraryGrid';
 import { EntryOptions } from './EntryOptions';
 import type { EntryFiles } from './FilesOnDisk';
 import { Mascot } from './Mascot';
 import { T, useI18n } from './i18n/react';
 import { errorMessage } from './format';
-import { ErrorIcon, FileIcon, RefreshIcon } from './icons';
+import { ErrorIcon, FileIcon, GridIcon, ListIcon, RefreshIcon } from './icons';
 import {
   addPasted,
   addedText,
@@ -39,7 +40,7 @@ import {
 } from './library';
 import { dropEdge, insideBox, keyTarget, movedText, targetIndex } from './reorder';
 import type { EntryWrites, LibraryWrites } from './useLibrary';
-import type { Library, LibraryEntry as Entry, LibraryKey, LibraryRun } from './types';
+import type { Library, LibraryEntry as Entry, LibraryKey, LibraryLayout, LibraryRun } from './types';
 
 interface Props {
   library: Library;
@@ -67,6 +68,10 @@ interface Props {
   onRetry: (ids: number[]) => void;
   /** Why a Retry can't start now (a Series load or download runs), '' when it can */
   retryWhy?: string;
+  /** How the series are shown: the rows, or the cards with their covers */
+  layout: LibraryLayout;
+  /** Saves the layout; the switch sets it */
+  onLayout: (layout: LibraryLayout) => void;
 }
 
 /** What is being written: a row's id, the add box, or a move */
@@ -110,6 +115,8 @@ export function LibraryList({
   writing: sharedWriting,
   onRetry,
   retryWhy,
+  layout,
+  onLayout,
 }: Props) {
   const { t, lang } = useI18n();
   const counts = countsOf(library);
@@ -140,7 +147,8 @@ export function LibraryList({
     const el =
       next === 'add'
         ? addInput.current
-        : list.current?.querySelector<HTMLButtonElement>(`li[data-entry="${next}"] .grip`);
+        : // the rows give focus back to the handle, the cards to the number that moves them
+          list.current?.querySelector<HTMLButtonElement>(`li[data-entry="${next}"] .grip, li[data-entry="${next}"] .card-move`);
     el?.focus();
   }, [library, writing]);
 
@@ -348,6 +356,28 @@ export function LibraryList({
               )}
             </p>
           </div>
+          <div className="layout-switch" role="group" aria-label={t('library.layout.label')}>
+            <button
+              type="button"
+              className={`btn small ghost icon-only${layout === '' ? ' on' : ''}`}
+              aria-pressed={layout === ''}
+              title={t('library.layout.list')}
+              aria-label={t('library.layout.list')}
+              onClick={() => onLayout('')}
+            >
+              <ListIcon size={14} />
+            </button>
+            <button
+              type="button"
+              className={`btn small ghost icon-only${layout === 'grid' ? ' on' : ''}`}
+              aria-pressed={layout === 'grid'}
+              title={t('library.layout.grid')}
+              aria-label={t('library.layout.grid')}
+              onClick={() => onLayout('grid')}
+            >
+              <GridIcon size={14} />
+            </button>
+          </div>
         </div>
       )}
 
@@ -398,6 +428,35 @@ export function LibraryList({
       ) : (
         <>
           <div className="list">
+            {layout === 'grid' ? (
+              <LibraryGrid
+                entries={entries}
+                locked={locked}
+                busy={writing !== null || sharedWriting}
+                saving={typeof writing === 'number' ? writing : null}
+                rows={rows}
+                open={open}
+                onToggle={onToggle}
+                onRemove={removeRow}
+                onMoveKey={gripKey}
+                onRetry={(id) => onRetry([id])}
+                retryWhy={retryWhy}
+                options={(entry) => (
+                  <EntryOptions
+                    library={library}
+                    entry={entry}
+                    keys={keys}
+                    updating={running}
+                    writing={writing !== null || sharedWriting}
+                    writes={writes}
+                    files={files}
+                    onError={onError}
+                  />
+                )}
+                add={addBox(false)}
+                listRef={list}
+              />
+            ) : (
             <ol className={`lib-list${locked ? ' locked' : ''}`} aria-label={t('library.list.label')} ref={list}>
               {entries.map((entry, index) => (
                 <LibraryEntry
@@ -440,9 +499,11 @@ export function LibraryList({
               ))}
               {addBox(false)}
             </ol>
+            )}
           </div>
+          {/* each key is written out, so the catalog's scan sees both */}
           <div className="list-foot">
-            <T k="library.list.foot" />
+            {layout === 'grid' ? <T k="library.grid.foot" /> : <T k="library.list.foot" />}
           </div>
         </>
       )}

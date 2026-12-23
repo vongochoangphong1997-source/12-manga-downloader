@@ -177,7 +177,14 @@ export interface Prefs {
   simpleStart: boolean;
   /** Open on the Library view on a fresh launch; on, the simple view is off */
   startOnLibrary: boolean;
+  /** How the Library lists its series: 'grid' for the cards with their covers, '' for the rows. Go omits it when empty */
+  libraryLayout?: LibraryLayout;
+  /** The folder holding series.yaml, its cache and the covers; '' is the config folder. Go omits it when empty */
+  libraryDir?: string;
 }
+
+/** How the Library lists its series */
+export type LibraryLayout = '' | 'grid';
 
 /** The Volumes box, used when the options pack as volumes */
 export interface Volumes {
@@ -288,6 +295,8 @@ export interface LibraryEntry {
   chapterRange: string;
   /** RFC 3339, "" when the cache has none */
   updated: string;
+  /** Where the window loads the series' cover from ('/covers/<name>'), '' when it has none */
+  cover: string;
   /** The cache is read under values.language */
   last: LibraryResult | null;
   /** The files the last checked update found or saved among the chapters it checked, null before one */

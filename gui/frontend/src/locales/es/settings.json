@@ -13,6 +13,14 @@
     "library": "Abrir en la Biblioteca",
     "libraryHint": "Abre la vista de Biblioteca en lugar de Series."
   },
+  "library": {
+    "heading": "Biblioteca",
+    "folder": "Carpeta de la biblioteca",
+    "hint": "Contiene series.yaml, su caché y las portadas. La línea de comandos lee series.yaml de la carpeta de configuración, así que apúntala a este archivo para compartir la biblioteca.",
+    "change": "Cambiar…",
+    "reset": "Predeterminada",
+    "pick": "Elige la carpeta de la biblioteca"
+  },
   "updates": {
     "heading": "Actualizaciones",
     "check": "Buscar actualizaciones al abrir la app",

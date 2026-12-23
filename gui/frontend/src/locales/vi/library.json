@@ -27,6 +27,17 @@
     "cantUpdate_other": "{{count}} bộ không cập nhật được",
     "foot": "<kbd>Enter</kbd> lưu link · <kbd>↑</kbd> <kbd>↓</kbd> trên tay cầm để di chuyển bộ truyện · điền vào ô cuối cùng để thêm bộ mới"
   },
+  "layout": {
+    "label": "Cách hiển thị truyện",
+    "list": "Xem dạng danh sách",
+    "grid": "Xem dạng lưới"
+  },
+  "grid": {
+    "coverAlt": "Ảnh bìa của {{name}}",
+    "moveLabel": "Di chuyển {{name}}, vị trí {{position}} trên {{count}}. Nhấn Lên hoặc Xuống.",
+    "moveTitle": "Nhấn ↑ ↓ để sắp xếp lại",
+    "foot": "<kbd>↑</kbd> <kbd>↓</kbd> trên số của thẻ để di chuyển bộ truyện · chuyển sang danh sách để sửa link hoặc kéo thả · điền vào ô cuối cùng để thêm bộ mới"
+  },
   "empty": {
     "title": "Thư viện của bạn đang trống",
     "note": "Danh sách được lưu trong <code>series.yaml</code>, file mà lệnh <code>manga-downloader library</code> trên dòng lệnh cũng đọc.",

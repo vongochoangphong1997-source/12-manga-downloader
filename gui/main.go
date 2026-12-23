@@ -61,7 +61,7 @@ func main() {
 		MinWidth:         900,
 		MinHeight:        600,
 		BackgroundColour: startupBackground(),
-		AssetServer:      &assetserver.Options{Assets: assets},
+		AssetServer:      &assetserver.Options{Assets: assets, Middleware: coverMiddleware(ctrl.lib.coverDir)},
 		OnStartup: func(ctx context.Context) {
 			app.startup(ctx, rt)
 		},
@@ -87,7 +87,7 @@ func newSession(notify func()) (*Controller, string) {
 	ctrl := NewController(settings, notify)
 	// the library is the series.yaml the CLI reads, in the same config folder
 	if libPath, err := library.DefaultPath(); err == nil {
-		ctrl.lib.path = libPath
+		ctrl.lib.path, ctrl.lib.defaultPath = libPath, libPath
 	}
 
 	prefsPath, err := guiConfigPath()
@@ -101,6 +101,13 @@ func newSession(notify func()) (*Controller, string) {
 	}
 	// nothing else holds the controller yet, so it's set without the lock
 	ctrl.prefs = loadPrefs(prefsPath)
+	// the preferences may put the library somewhere else, so the path is settled
+	// only once they are read (gui.json itself always stays in the config folder)
+	if dir := ctrl.prefs.LibraryDir; dir != "" {
+		if libPath, err := ctrl.lib.fileIn(dir); err == nil {
+			ctrl.lib.path = libPath
+		}
+	}
 
 	return ctrl, prefsPath
 }

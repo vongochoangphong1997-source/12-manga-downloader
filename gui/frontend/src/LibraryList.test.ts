@@ -28,6 +28,8 @@ function render(library: Awaited<ReturnType<ReturnType<typeof createMockApi>['li
       createElement(LibraryList, {
         library,
         keys: [],
+        layout: '',
+        onLayout: () => {},
         running: false,
         writing: false,
         run: null,

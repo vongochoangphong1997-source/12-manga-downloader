@@ -20,6 +20,8 @@ export function ChooseFolder(arg1:string):Promise<string>;
 
 export function ChooseLibraryFolder(arg1:string):Promise<main.LibraryDTO>;
 
+export function ChooseLibraryLocation(arg1:string):Promise<string>;
+
 export function Clear():Promise<void>;
 
 export function ClearLibraryDefault(arg1:string):Promise<main.LibraryDTO>;
@@ -64,6 +66,8 @@ export function ReloadLibrary():Promise<main.LibraryDTO>;
 
 export function RemoveLibraryEntry(arg1:number):Promise<main.LibraryDTO>;
 
+export function ResetLibraryLocation():Promise<void>;
+
 export function SelectRange(arg1:string):Promise<number>;
 
 export function Selection():Promise<Array<number>>;
@@ -75,6 +79,10 @@ export function SetCheckUpdates(arg1:boolean):Promise<void>;
 export function SetLibraryDefault(arg1:string,arg2:string):Promise<main.LibraryDTO>;
 
 export function SetLibraryEntryURL(arg1:number,arg2:string):Promise<main.LibraryDTO>;
+
+export function SetLibraryLayout(arg1:string):Promise<void>;
+
+export function SetLibraryLocation(arg1:string):Promise<void>;
 
 export function SetLibraryOption(arg1:number,arg2:string,arg3:string):Promise<main.LibraryDTO>;
 

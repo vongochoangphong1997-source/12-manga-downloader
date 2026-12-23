@@ -222,3 +222,31 @@ export const FileIcon = icon(
     <path d="M9 17h4" />
   </>,
 );
+
+// The cover placeholder of a Library card, for a series whose site states none
+export const ImageIcon = icon(
+  <>
+    <rect x="3" y="4" width="18" height="16" rx="2" />
+    <circle cx="8.5" cy="9.5" r="1.5" />
+    <path d="m4 17 4.5-4.5a2 2 0 0 1 2.8 0L16 17" />
+    <path d="m14 15 1.5-1.5a2 2 0 0 1 2.8 0L20 15.5" />
+  </>,
+);
+
+// The Library's layout switch: the rows, and the cards with their covers
+export const ListIcon = icon(
+  <>
+    <path d="M4 6h16" />
+    <path d="M4 12h16" />
+    <path d="M4 18h16" />
+  </>,
+);
+
+export const GridIcon = icon(
+  <>
+    <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+    <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+    <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+    <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+  </>,
+);

@@ -178,7 +178,8 @@ has no Series | Library switch. The view you leave isn't kept between launches.
 `~/.config/manga-downloader/series.yaml`), on macOS
 `~/Library/Application Support/manga-downloader/series.yaml`, and on Windows
 `%AppData%\manga-downloader\series.yaml`. The file doesn't exist until the first
-series is added. Every change is saved to it at once. The app keeps the file's
+series is added. *Settings* → *Library* → *Library folder* puts it somewhere
+else, such as a synced folder; see **The library folder** below. Every change is saved to it at once. The app keeps the file's
 comments, key order and quoting, but it normalises the layout: indentation
 becomes two spaces, lists are indented under their key, and blank lines between
 series can be lost. Removing a series doesn't delete its files.
@@ -218,6 +219,44 @@ go outside the list. There is no undo.
 
 A row the file can't read, such as one with an unknown key or an alias, shows its
 reason. You can remove it or move it, but its URL can only be fixed in the file.
+
+**List or grid.** The two buttons at the top right of the list switch between
+them, and the app remembers which you chose. The grid shows each series as a
+card with its cover image; the list shows the rows with their URL boxes. Both
+show the same series, the same status while an update runs, the same Retry and
+the same options button. What only the list has is the URL box and dragging to
+reorder, which is a vertical gesture: in the grid, move a series by selecting
+the number on its cover and pressing ↑ or ↓.
+
+**Cover images.** The app looks up each series' cover in the background, from
+the cover the series page states for sharing links (`og:image`), and saves the
+image in a `covers` folder beside `series.yaml`. It is one plain request per
+series, never a browser window, so a site that needs one has no cover; neither
+has a site that states none. A series with no cover shows a placeholder in its
+card, and the lookup is tried again after a week. A cover whose file is no
+longer there is fetched again at the next start. Nothing waits for a cover: it
+has no part in an update, and a cover that can't be fetched is never an error.
+Covers are the desktop app's alone — the command line's `library status`
+doesn't show them.
+
+**The library folder.** *Settings* → *Library* → *Library folder* says where the
+library lives: `series.yaml`, the `series.cache.json` beside it and the `covers`
+folder, all three together. *Change…* picks another folder and *Default* puts it
+back in the config folder. The app's own `gui.json` always stays in the config
+folder, since the pointer can't live inside the folder it points to.
+
+Moving the library copies `series.yaml` and its cache into the folder you pick,
+and leaves the originals where they were. A folder that already holds a
+`series.yaml` is adopted as it is and never written over, so a file another
+machine put there through a synced folder is safe. Covers aren't copied: they
+are fetched again, one request per series. The folder can't be changed while a
+load, a download or a library update runs.
+
+The command line is the one thing this doesn't move: `manga-downloader library`
+with no argument still reads `series.yaml` from the config folder. To share a
+library you moved, give the CLI its path —
+`manga-downloader library "<folder>/series.yaml"`, and the same for
+`library status`.
 
 **Defaults and a series' own options.** The *Defaults* tab sets the file's
 `defaults`, the settings every series takes: the folder (*Save · for every

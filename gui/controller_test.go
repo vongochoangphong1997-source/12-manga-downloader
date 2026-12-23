@@ -167,6 +167,12 @@ func newTestController(t *testing.T, bundle bool, gate chan struct{}, chapters .
 	c := NewController(settings, nil)
 	// the library is kept apart from the user's config folder
 	c.lib.path = filepath.Join(t.TempDir(), "series.yaml")
+	// a reset must land in a temp folder too, never in the real config one,
+	// where it would write over the library of whoever runs the tests
+	c.lib.defaultPath = filepath.Join(t.TempDir(), "default", "series.yaml")
+	// a test's series are made-up URLs: the cover lookups are queued as usual,
+	// but no loop runs for them unless the test drives it (see coverQueue.paused)
+	c.lib.covers.paused = true
 	// like core.Identify, the site reads the settings it's given
 	c.identify = func(_ string, s *grabber.Settings) (grabber.Site, []error) {
 		site.Settings = s

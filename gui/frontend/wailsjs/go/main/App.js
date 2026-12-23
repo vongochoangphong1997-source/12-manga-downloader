@@ -38,6 +38,10 @@ export function ChooseLibraryFolder(arg1) {
   return window['go']['main']['App']['ChooseLibraryFolder'](arg1);
 }
 
+export function ChooseLibraryLocation(arg1) {
+  return window['go']['main']['App']['ChooseLibraryLocation'](arg1);
+}
+
 export function Clear() {
   return window['go']['main']['App']['Clear']();
 }
@@ -126,6 +130,10 @@ export function RemoveLibraryEntry(arg1) {
   return window['go']['main']['App']['RemoveLibraryEntry'](arg1);
 }
 
+export function ResetLibraryLocation() {
+  return window['go']['main']['App']['ResetLibraryLocation']();
+}
+
 export function SelectRange(arg1) {
   return window['go']['main']['App']['SelectRange'](arg1);
 }
@@ -148,6 +156,14 @@ export function SetLibraryDefault(arg1, arg2) {
 
 export function SetLibraryEntryURL(arg1, arg2) {
   return window['go']['main']['App']['SetLibraryEntryURL'](arg1, arg2);
+}
+
+export function SetLibraryLayout(arg1) {
+  return window['go']['main']['App']['SetLibraryLayout'](arg1);
+}
+
+export function SetLibraryLocation(arg1) {
+  return window['go']['main']['App']['SetLibraryLocation'](arg1);
 }
 
 export function SetLibraryOption(arg1, arg2, arg3) {

@@ -13,7 +13,7 @@ import { ActivityIcon, SlidersIcon, Spinner } from './icons';
 import { keepOpen } from './library';
 import type { EntryFiles } from './FilesOnDisk';
 import type { DefaultWrites, EntryWrites, LibraryWrites } from './useLibrary';
-import type { Library, LibraryKey, LibraryRun, LibraryState } from './types';
+import type { Library, LibraryKey, LibraryLayout, LibraryRun, LibraryState } from './types';
 import { LibraryBadge } from './ViewSwitch';
 
 type SideTab = 'defaults' | 'activity';
@@ -86,6 +86,10 @@ interface Props {
   yamlOpen: boolean;
   onToggleYaml: () => void;
   yamlRef?: Ref<HTMLButtonElement>;
+  /** How the series are listed: the rows, or the cards with their covers */
+  layout: LibraryLayout;
+  /** Saves the layout the switch picked */
+  onLayout: (layout: LibraryLayout) => void;
 }
 
 export function LibraryView({
@@ -117,6 +121,8 @@ export function LibraryView({
   yamlOpen,
   onToggleYaml,
   yamlRef,
+  layout,
+  onLayout,
 }: Props) {
   const { t } = useI18n();
   const [tab, setTab] = useState<SideTab>(initialTab);
@@ -210,6 +216,8 @@ export function LibraryView({
             files={files}
             open={shownOpen}
             onToggle={toggleOwn}
+            layout={layout}
+            onLayout={onLayout}
             writing={writing}
             onReload={onReload}
             onDismiss={onDismiss}

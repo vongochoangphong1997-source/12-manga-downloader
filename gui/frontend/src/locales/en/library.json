@@ -27,6 +27,17 @@
     "cantUpdate_other": "{{count}} can't be updated",
     "foot": "<kbd>Enter</kbd> saves a URL · <kbd>↑</kbd> <kbd>↓</kbd> on a handle moves its series · filling the last box adds a new one"
   },
+  "layout": {
+    "label": "How the series are shown",
+    "list": "Show as a list",
+    "grid": "Show as a grid"
+  },
+  "grid": {
+    "coverAlt": "Cover of {{name}}",
+    "moveLabel": "Move {{name}}, {{position}} of {{count}}. Press Up or Down.",
+    "moveTitle": "Press ↑ ↓ to reorder",
+    "foot": "<kbd>↑</kbd> <kbd>↓</kbd> on a card’s number moves its series · switch to the list to edit a URL or drag · filling the last box adds a new one"
+  },
   "empty": {
     "title": "Your library is empty",
     "note": "The list is saved to <code>series.yaml</code>, which the command line's <code>manga-downloader library</code> reads too.",

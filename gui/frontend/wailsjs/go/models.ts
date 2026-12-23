@@ -221,6 +221,7 @@ export namespace main {
 	    checked?: number;
 	    checkedAt: string;
 	    newChapters: number;
+	    cover: string;
 	    values: OptionsDTO;
 	    volumes: string;
 	    chapterRange: string;
@@ -254,6 +255,7 @@ export namespace main {
 	        this.checked = source["checked"];
 	        this.checkedAt = source["checkedAt"];
 	        this.newChapters = source["newChapters"];
+	        this.cover = source["cover"];
 	        this.values = this.convertValues(source["values"], OptionsDTO);
 	        this.volumes = source["volumes"];
 	        this.chapterRange = source["chapterRange"];
@@ -702,6 +704,8 @@ export namespace main {
 	    checkUpdates: boolean;
 	    simpleStart: boolean;
 	    startOnLibrary: boolean;
+	    libraryLayout?: string;
+	    libraryDir?: string;
 	
 	    static createFrom(source: any = {}) {
 	        return new PrefsDTO(source);
@@ -713,6 +717,8 @@ export namespace main {
 	        this.checkUpdates = source["checkUpdates"];
 	        this.simpleStart = source["simpleStart"];
 	        this.startOnLibrary = source["startOnLibrary"];
+	        this.libraryLayout = source["libraryLayout"];
+	        this.libraryDir = source["libraryDir"];
 	    }
 	}
 	export class RunDTO {

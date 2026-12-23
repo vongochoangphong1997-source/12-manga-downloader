@@ -27,6 +27,17 @@
     "cantUpdate_other": "{{count}} no es poden actualitzar",
     "foot": "<kbd>Intro</kbd> desa una URL · <kbd>↑</kbd> <kbd>↓</kbd> en un tirador mou la seva sèrie · omplir l'últim quadre n'afegeix un de nou"
   },
+  "layout": {
+    "label": "Com es mostren les sèries",
+    "list": "Mostra com a llista",
+    "grid": "Mostra com a graella"
+  },
+  "grid": {
+    "coverAlt": "Portada de {{name}}",
+    "moveLabel": "Mou {{name}}, {{position}} de {{count}}. Prem Amunt o Avall.",
+    "moveTitle": "Prem ↑ ↓ per reordenar",
+    "foot": "<kbd>↑</kbd> <kbd>↓</kbd> al número d’una targeta mou la seva sèrie · canvia a la llista per editar un URL o arrossegar · omplir l’última casella n’afegeix una de nova"
+  },
   "empty": {
     "title": "La biblioteca és buida",
     "note": "La llista es desa a <code>series.yaml</code>, que també llegeix <code>manga-downloader library</code> des de la línia d'ordres.",

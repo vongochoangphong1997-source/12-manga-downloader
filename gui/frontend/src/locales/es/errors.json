@@ -32,6 +32,7 @@
   "libraryNoEntry": "esa serie ya no está en la biblioteca",
   "libraryChangedAgain": "el series.yaml cambió de nuevo mientras se guardaba, así que no se escribió nada. Inténtalo de nuevo",
   "librarySaveFailed": "no se pudo guardar el series.yaml: {{reason}}",
+  "libraryFolderFailed": "no se pudo mover la carpeta de la biblioteca: {{reason}}",
   "libraryNothing": "ninguna serie de la biblioteca se puede actualizar",
   "libraryNothingToCheck": "ninguna serie de la biblioteca se puede comprobar",
   "libraryUpdating": "la biblioteca se está actualizando"

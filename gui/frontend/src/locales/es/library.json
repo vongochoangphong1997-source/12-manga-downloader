@@ -27,6 +27,17 @@
     "cantUpdate_other": "{{count}} no se pueden actualizar",
     "foot": "<kbd>Intro</kbd> guarda una URL · <kbd>↑</kbd> <kbd>↓</kbd> en un tirador mueve su serie · rellenar la última caja añade una nueva"
   },
+  "layout": {
+    "label": "Cómo se muestran las series",
+    "list": "Ver como lista",
+    "grid": "Ver como cuadrícula"
+  },
+  "grid": {
+    "coverAlt": "Portada de {{name}}",
+    "moveLabel": "Mover {{name}}, {{position}} de {{count}}. Pulsa Arriba o Abajo.",
+    "moveTitle": "Pulsa ↑ ↓ para reordenar",
+    "foot": "<kbd>↑</kbd> <kbd>↓</kbd> en el número de una tarjeta mueve su serie · cambia a la lista para editar una URL o arrastrar · rellenar la última casilla añade una nueva"
+  },
   "empty": {
     "title": "Tu biblioteca está vacía",
     "note": "La lista se guarda en <code>series.yaml</code>, que también lee <code>manga-downloader library</code> desde la línea de comandos.",

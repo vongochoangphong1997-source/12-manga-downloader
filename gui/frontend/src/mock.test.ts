@@ -875,7 +875,8 @@ describe('mock messages', () => {
 
 describe('the mock library', () => {
   const ENTRY_KEYS = [
-    'chapterRange', 'chapters', 'checked', 'checkedAt', 'checking', 'existing', 'fileTag', 'files', 'host', 'id', 'invalid', 'last',
+    'chapterRange', 'chapters', 'checked', 'checkedAt', 'checking', 'cover', 'existing', 'fileTag', 'files', 'host', 'id', 'invalid',
+    'last',
     'lastSaved', 'latest', 'line', 'locked', 'newChapters', 'own', 'probeError', 'probing', 'title', 'updated', 'url',
     'values', 'volumes',
   ];

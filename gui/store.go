@@ -50,6 +50,28 @@ type PrefsDTO struct {
 	// StartOnLibrary is whether a fresh launch opens on the Library view; it turns
 	// SimpleStart off, as the simple view hides the Series | Library switch
 	StartOnLibrary bool `json:"startOnLibrary"`
+	// LibraryLayout is how the Library lists its series: "" (the rows, which is
+	// the default) or "grid" (the cards with their cover images)
+	LibraryLayout string `json:"libraryLayout,omitempty"`
+	// LibraryDir is the folder holding the library: its series.yaml, that file's
+	// series.cache.json and the covers folder. "" is the config folder, where
+	// the CLI reads series.yaml from (library.DefaultPath). gui.json itself
+	// always stays in the config folder, as the pointer can't live inside the
+	// folder it points to.
+	LibraryDir string `json:"libraryDir,omitempty"`
+}
+
+// LibraryLayoutGrid is the LibraryLayout pref's one set value; "" is the rows
+const LibraryLayoutGrid = "grid"
+
+// libraryLayoutOf is layout as the pref keeps it: an unknown value is the rows,
+// so a hand-edited gui.json can't leave the window without a layout
+func libraryLayoutOf(layout string) string {
+	if layout == LibraryLayoutGrid {
+		return LibraryLayoutGrid
+	}
+
+	return ""
 }
 
 // guiFile is what gui.json holds: the options and the preferences, flat

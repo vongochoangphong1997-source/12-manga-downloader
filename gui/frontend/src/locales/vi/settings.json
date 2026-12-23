@@ -13,6 +13,14 @@
     "library": "Mở bằng Thư viện",
     "libraryHint": "Mở ở chế độ Thư viện thay vì Bộ truyện."
   },
+  "library": {
+    "heading": "Thư viện",
+    "folder": "Thư mục thư viện",
+    "hint": "Chứa series.yaml, cache của nó và ảnh bìa. Bản dòng lệnh đọc series.yaml trong thư mục cấu hình, nên hãy trỏ nó tới file này nếu muốn dùng chung thư viện.",
+    "change": "Đổi…",
+    "reset": "Mặc định",
+    "pick": "Chọn thư mục thư viện"
+  },
   "updates": {
     "heading": "Cập nhật",
     "check": "Kiểm tra phiên bản mới khi khởi động",

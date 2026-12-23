@@ -1655,6 +1655,7 @@ const shutdownWait = 3 * time.Second
 // than once.
 func (c *Controller) Shutdown() {
 	c.stopProbes()
+	c.lib.stopCovers()
 	c.Cancel()
 	c.CancelLibrary()
 	deadline := time.Now().Add(shutdownWait)

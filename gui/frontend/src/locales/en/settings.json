@@ -13,6 +13,14 @@
     "library": "Open on the Library",
     "libraryHint": "Opens on the Library view instead of Series."
   },
+  "library": {
+    "heading": "Library",
+    "folder": "Library folder",
+    "hint": "Holds series.yaml, its cache and the cover images. The command line reads series.yaml from the config folder, so point it at this file to share the library.",
+    "change": "Change…",
+    "reset": "Default",
+    "pick": "Choose the library folder"
+  },
   "updates": {
     "heading": "Updates",
     "check": "Check for new versions at startup",

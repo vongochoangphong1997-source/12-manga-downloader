@@ -100,6 +100,15 @@ The file is `series.yaml` in the config folder, unless you name another:
 - Windows: `%AppData%\manga-downloader\series.yaml`.
 - Docker: `/home/manga/.config/manga-downloader/series.yaml`.
 
+The desktop app can keep its library in another folder (*Settings* → *Library*).
+That setting is the app's own: `library` here still reads the config folder
+unless you name the file, so pass its path to share one library between the two:
+
+~~~bash
+manga-downloader library "/path/to/your/folder/series.yaml"
+manga-downloader library status "/path/to/your/folder/series.yaml"
+~~~
+
 The file holds a `defaults` map and a `series` list. The defaults are the settings
 every series takes, written with the long names of the [options](#options)
 table. Each series is a URL, or a map with a `url` and its own settings:

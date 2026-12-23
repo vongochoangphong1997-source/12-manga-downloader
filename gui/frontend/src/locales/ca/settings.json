@@ -13,6 +13,14 @@
     "library": "Obre a la Biblioteca",
     "libraryHint": "Obre la vista de Biblioteca en lloc de Sèries."
   },
+  "library": {
+    "heading": "Biblioteca",
+    "folder": "Carpeta de la biblioteca",
+    "hint": "Conté series.yaml, la seva memòria cau i les portades. La línia d'ordres llegeix series.yaml de la carpeta de configuració: apunta-la a aquest fitxer per compartir la biblioteca.",
+    "change": "Canvia…",
+    "reset": "Predeterminada",
+    "pick": "Tria la carpeta de la biblioteca"
+  },
   "updates": {
     "heading": "Actualitzacions",
     "check": "Cerca actualitzacions en obrir l'app",

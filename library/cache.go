@@ -76,6 +76,12 @@ type CacheEntry struct {
 	// Files is the files the last checked update found or saved, nil before one
 	// (a run that never checked keeps the previous one)
 	Files *int `json:"files,omitempty"`
+	// Cover is the file name of the series' cover image in the covers folder
+	// (library.CoverName), "" before one was looked up. CoverTried is when the
+	// last lookup ran, set whether it found one or not, so a series whose site
+	// states no cover isn't scraped again at every start.
+	Cover      string     `json:"cover,omitempty"`
+	CoverTried *time.Time `json:"coverTried,omitempty"`
 	// Checked, CheckedLatest and CheckedAt are what the last check for new
 	// chapters found: the listing's chapter count, its highest chapter number
 	// and when it ran. A check never writes Chapters or Latest, so the baseline
@@ -226,6 +232,36 @@ func (c *Cache) RecordCheck(url, language string, chapters int, latest float64, 
 	when := at.UTC().Truncate(time.Second)
 	e.Checked, e.CheckedLatest, e.CheckedAt = &count, latest, &when
 	c.Set(url, language, e)
+}
+
+// coverRetry is how long a cover lookup that found nothing is left alone. A
+// series whose site states no cover would otherwise be scraped at every start.
+const coverRetry = 7 * 24 * time.Hour
+
+// RecordCover keeps the cover file name a lookup saved for the series at url in
+// language, "" when it found none. The time is kept either way, so a fruitless
+// lookup isn't repeated until coverRetry has passed.
+func (c *Cache) RecordCover(url, language, cover string, at time.Time) {
+	e, _ := c.Get(url, language)
+	when := at.UTC().Truncate(time.Second)
+	e.Cover, e.CoverTried = cover, &when
+	c.Set(url, language, e)
+}
+
+// WantsCover reports whether the series at url in language should have its
+// cover looked up now: one it has no cover for, and whose last lookup either
+// never ran or is older than coverRetry. A series the cache has no entry for
+// wants one too, so a cover is found even before the first update.
+func (c *Cache) WantsCover(url, language string, now time.Time) bool {
+	e, ok := c.Get(url, language)
+	if !ok {
+		return true
+	}
+	if e.Cover != "" {
+		return false
+	}
+
+	return e.CoverTried == nil || now.Sub(*e.CoverTried) >= coverRetry
 }
 
 // cacheError is the one-line failure a cache entry keeps: the series' error, or

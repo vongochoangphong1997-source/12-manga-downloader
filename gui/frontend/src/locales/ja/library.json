@@ -27,6 +27,17 @@
     "cantUpdate_other": "{{count}}件は更新できません",
     "foot": "<kbd>Enter</kbd> でURLを保存 · ハンドルで <kbd>↑</kbd> <kbd>↓</kbd> を押すと作品を移動 · 最後の欄を埋めると新しい欄が増えます"
   },
+  "layout": {
+    "label": "シリーズの表示方法",
+    "list": "リスト表示",
+    "grid": "グリッド表示"
+  },
+  "grid": {
+    "coverAlt": "{{name}} の表紙",
+    "moveLabel": "{{name}} を移動（{{count}} 件中 {{position}} 件目）。↑ または ↓ キーを押してください。",
+    "moveTitle": "↑ ↓ キーで並べ替え",
+    "foot": "カードの番号で <kbd>↑</kbd> <kbd>↓</kbd> を押すとシリーズを移動 · URL の編集やドラッグはリスト表示で · 最後の入力欄に書くと新しいシリーズを追加"
+  },
   "empty": {
     "title": "ライブラリは空です",
     "note": "一覧は <code>series.yaml</code> に保存されます。コマンドラインの <code>manga-downloader library</code> も同じファイルを読みます。",

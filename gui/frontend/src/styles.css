@@ -3361,3 +3361,214 @@ a.version:hover {
 .y-n {
   color: var(--warning);
 }
+
+/* ---------- library: the grid of covers ---------- */
+
+/* the switch between the rows and the cards, in the library's head */
+.layout-switch {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.layout-switch .btn.on {
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+}
+
+.lib-grid {
+  list-style: none;
+  margin: 0;
+  padding: 14px 16px 16px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  /* the cards keep a cover's proportions; the count follows the window's width */
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 16px 14px;
+  align-items: start;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.card-art {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--sunken);
+  box-shadow: var(--shadow-sm);
+}
+
+.card .cover {
+  display: block;
+  width: 100%;
+  /* every cover shows at the same shape, whatever the site served */
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: var(--sunken);
+}
+
+.cover-none {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-3);
+  opacity: 0.55;
+}
+
+/* the remove button and the position sit over the cover, and stay out of the
+   way until the card is hovered or something in it has the focus */
+.card-del,
+.card-move {
+  position: absolute;
+  top: 5px;
+  opacity: 0;
+  transition: opacity 0.15s var(--ease);
+}
+
+.card-del {
+  right: 5px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: blur(3px);
+}
+
+.card-move {
+  left: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: blur(3px);
+  cursor: default;
+}
+
+.card:hover .card-del,
+.card:hover .card-move {
+  opacity: 1;
+}
+
+/* the scope keeps the shot mode's cards clean, as it does every focus style */
+:where(:root:not([data-shot])) .card:focus-within .card-del,
+:where(:root:not([data-shot])) .card:focus-within .card-move {
+  opacity: 1;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* a card has the height a row hasn't: its meta reads over as many lines as it needs */
+.card-meta .entry-what {
+  display: block;
+  white-space: normal;
+  overflow: visible;
+  line-height: 1.35;
+}
+
+.card-meta .entry-title {
+  /* two lines at most, so the cards of one line stay level */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-weight: 620;
+  color: var(--text);
+  white-space: normal;
+}
+
+.card-meta .host,
+.card-meta .rest,
+.card-meta .st {
+  display: inline;
+}
+
+.card-url {
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-3);
+  opacity: 0.75;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.card-bar {
+  margin-top: 2px;
+}
+
+.card.invalid .card-art {
+  outline: 1px solid var(--danger);
+  outline-offset: -1px;
+}
+
+/* the add box is the grid's last cell, the height of a card's cover */
+.lib-grid .entry.new {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 2 / 3;
+  padding: 10px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.lib-grid .entry.new .entry-main {
+  display: block;
+  width: 100%;
+}
+
+.lib-grid .entry.new .entry-main > span {
+  display: none;
+}
+
+/* an open own-options panel is a cell of its own, across every column */
+.card-options {
+  grid-column: 1 / -1;
+}
+
+/* the library folder row of the settings dialog: the path under its hint, with
+   the two buttons beside them */
+.lib-path {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.lib-path-actions {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: 6px;
+}

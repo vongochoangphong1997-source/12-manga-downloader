@@ -16,6 +16,7 @@ import { LibraryDefaults } from '../LibraryDefaults';
 import { LibraryDock } from '../LibraryDock';
 import { LibraryEntry } from '../LibraryEntry';
 import { LibraryList } from '../LibraryList';
+import { LibraryGrid } from '../LibraryGrid';
 import { LibraryView } from '../LibraryView';
 import { YamlDrawer } from '../YamlDrawer';
 import { LogDrawer, StatusBar } from '../LogPanel';
@@ -184,6 +185,8 @@ function components({ state, chapters, selected, log, library, keys, run }: Snap
       name: 'LibraryView',
       element: createElement(LibraryView, {
         library,
+        layout: '',
+        onLayout: noop,
         failure: null,
         state: state.library,
         error: '',
@@ -284,6 +287,8 @@ function components({ state, chapters, selected, log, library, keys, run }: Snap
       element: createElement(LibraryList, {
         library,
         keys,
+        layout: 'grid',
+        onLayout: noop,
         running: state.library.running,
         writing: false,
         run,
@@ -297,6 +302,26 @@ function components({ state, chapters, selected, log, library, keys, run }: Snap
         onError: noop,
         onAnnounce: noop,
         onRetry: noop,
+      }),
+    },
+    {
+      // the cards on their own: the list above renders them too, but the file
+      // coverage below goes by the name declared here
+      file: 'LibraryGrid.tsx',
+      name: 'LibraryGrid',
+      element: createElement(LibraryGrid, {
+        entries: library.entries,
+        locked: false,
+        busy: false,
+        saving: null,
+        rows: new Map((run?.rows ?? []).map((row) => [row.id, row])),
+        open: [],
+        onToggle: noop,
+        onRemove: async () => '',
+        onMoveKey: noop,
+        onRetry: noop,
+        options: () => null,
+        add: null,
       }),
     },
     {
@@ -379,6 +404,9 @@ function components({ state, chapters, selected, log, library, keys, run }: Snap
         onCheckUpdates: noop,
         onSimpleStart: noop,
         onStartOnLibrary: noop,
+        libraryFile: '/home/reader/.config/manga-downloader/series.yaml',
+        onChooseLibraryLocation: noop,
+        onResetLibraryLocation: noop,
         onOpenURL: noop,
         onError: noop,
       }),
@@ -392,6 +420,9 @@ function components({ state, chapters, selected, log, library, keys, run }: Snap
         onCheckUpdates: noop,
         onSimpleStart: noop,
         onStartOnLibrary: noop,
+        libraryFile: '/home/reader/.config/manga-downloader/series.yaml',
+        onChooseLibraryLocation: noop,
+        onResetLibraryLocation: noop,
         onOpenURL: noop,
         onError: noop,
       }),
@@ -501,6 +532,8 @@ describe('the Library view in each mock scenario', () => {
         { pref: 'en', persist: async () => {}, systemLanguages: ['en-US'] },
         createElement(LibraryView, {
           library,
+          layout: '',
+          onLayout: noop,
           failure: null,
           state: state.library,
           error: '',

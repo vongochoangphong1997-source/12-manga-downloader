@@ -634,6 +634,15 @@ func (a *App) SetSimpleStart(on bool) error {
 	return nil
 }
 
+// SetLibraryLayout sets how the Library lists its series: "grid" for the cards
+// with their covers, anything else for the rows.
+func (a *App) SetLibraryLayout(layout string) error {
+	a.ctrl.SetPrefs(func(p *PrefsDTO) { p.LibraryLayout = libraryLayoutOf(layout) })
+	a.save()
+
+	return nil
+}
+
 // SetStartOnLibrary sets whether a fresh launch opens on the Library view. Turning
 // it on turns the simple view off, as that view hides the Library switch. It's
 // never refused while busy.

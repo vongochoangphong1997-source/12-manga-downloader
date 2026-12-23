@@ -5,7 +5,17 @@
 import * as app from '../wailsjs/go/main/App';
 import { BrowserOpenURL, ClipboardGetText, EventsOn } from '../wailsjs/runtime/runtime';
 import type { LangPref } from './i18n';
-import type { Chapter, Library, LibraryFiles, LibraryKey, LibraryRun, LogLine, Options, State } from './types';
+import type {
+  Chapter,
+  Library,
+  LibraryFiles,
+  LibraryKey,
+  LibraryLayout,
+  LibraryRun,
+  LogLine,
+  Options,
+  State,
+} from './types';
 
 export type Unsubscribe = () => void;
 
@@ -57,6 +67,12 @@ export interface Api {
   setSimpleStart(on: boolean): Promise<void>;
   /** Saves whether a fresh launch opens on the Library; on, it turns the simple view off */
   setStartOnLibrary(on: boolean): Promise<void>;
+  /** Saves how the Library lists its series: 'grid' for the cards with their covers, '' for the rows */
+  setLibraryLayout(layout: LibraryLayout): Promise<void>;
+  /** Picks the folder the library lives in (series.yaml, its cache and the covers); resolves '' when cancelled */
+  chooseLibraryLocation(title: string): Promise<string>;
+  /** Puts the library back in the config folder, where the command line reads it */
+  resetLibraryLocation(): Promise<void>;
 
   // The library, read side: the file and its entries, as the backend reads them
   library(): Promise<Library>;
@@ -181,6 +197,9 @@ export function createWailsApi(): Api {
     setCheckUpdates: (on) => app.SetCheckUpdates(on),
     setSimpleStart: (on) => app.SetSimpleStart(on),
     setStartOnLibrary: (on) => app.SetStartOnLibrary(on),
+    setLibraryLayout: (layout) => app.SetLibraryLayout(layout),
+    chooseLibraryLocation: (title) => app.ChooseLibraryLocation(title),
+    resetLibraryLocation: () => app.ResetLibraryLocation(),
 
     library: () => app.Library() as unknown as Promise<Library>,
     libraryRun: () => app.LibraryRun() as unknown as Promise<LibraryRun>,

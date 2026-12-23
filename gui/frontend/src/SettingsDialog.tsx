@@ -6,6 +6,7 @@ import { errorMessage } from './format';
 import { LANG_INFO, LANGS, type Lang, type LangPref } from './i18n';
 import { T, useI18n } from './i18n/react';
 import { SelectField, Switch } from './fields';
+import { shortPath } from './library';
 import { KofiIcon, XIcon } from './icons';
 import { ISSUES_URL, KOFI_URL, LICENSE_URL, linkClick } from './links';
 import type { State } from './types';
@@ -16,6 +17,12 @@ interface Props {
   onCheckUpdates: (on: boolean) => void;
   onSimpleStart: (on: boolean) => void;
   onStartOnLibrary: (on: boolean) => void;
+  /** The series.yaml the library is open on, '' before it has been read */
+  libraryFile: string;
+  /** Picks another folder for the library, and moves it there */
+  onChooseLibraryLocation: () => void;
+  /** Puts the library back in the config folder */
+  onResetLibraryLocation: () => void;
   onOpenURL: (url: string) => void;
   onError: (msg: string) => void;
 }
@@ -40,6 +47,9 @@ export function SettingsDialog({
   onCheckUpdates,
   onSimpleStart,
   onStartOnLibrary,
+  libraryFile,
+  onChooseLibraryLocation,
+  onResetLibraryLocation,
   onOpenURL,
   onError,
 }: Props) {
@@ -124,6 +134,32 @@ export function SettingsDialog({
               checked={state.prefs.startOnLibrary}
               onChange={onStartOnLibrary}
             />
+          </section>
+
+          <section className="opt-group">
+            <h3>{t('settings.library.heading')}</h3>
+            <div className="switch-row">
+              <div className="switch-text">
+                <label>{t('settings.library.folder')}</label>
+                <p className="hint">{t('settings.library.hint')}</p>
+                <p className="mono lib-path" title={libraryFile}>
+                  <bdi>{shortPath(libraryFile)}</bdi>
+                </p>
+              </div>
+              <div className="lib-path-actions">
+                <button type="button" className="btn small" onClick={onChooseLibraryLocation}>
+                  {t('settings.library.change')}
+                </button>
+                <button
+                  type="button"
+                  className="btn small ghost"
+                  disabled={(state.prefs.libraryDir ?? '') === ''}
+                  onClick={onResetLibraryLocation}
+                >
+                  {t('settings.library.reset')}
+                </button>
+              </div>
+            </div>
           </section>
 
           <section className="opt-group">
