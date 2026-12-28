@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "takenAt": "2026-12-28T23:30:29.386Z",
+  "repo": {
+    "stars": 0,
+    "forks": 0,
+    "watchers": 0,
+    "openIssues": 0
+  },
+  "docker": {
+    "image": "elboletaire/manga-downloader",
+    "pulls": 66877
+  },
+  "releases": []
+}
