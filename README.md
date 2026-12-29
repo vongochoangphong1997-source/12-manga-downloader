@@ -358,11 +358,11 @@ environment variables and the [library](docs/cli.md#library), with its
 | [afroditscans.com](https://afroditscans.com) | Turkish | 2026-10-18 |
 | [akanebanashimanga.website](https://akanebanashimanga.website) | English, single series | 2026-12-22 |
 | [akazascans.org](https://akazascans.org) | English | 2026-12-22 |
-| [allporncomic.com](https://allporncomic.com) | English, mostly NSFW | 2026-12-16 |
+| [allporncomic.com](https://allporncomic.com) | English, mostly NSFW | 2026-12-29 |
 | [allporncomic.io](https://allporncomic.io) | English, mostly NSFW | 2026-12-22 |
 | [amangaplanet.com.tr](https://www.amangaplanet.com.tr) | Turkish | 2026-12-22 |
 | [anikiga.com](https://anikiga.com) | Turkish | 2026-12-22 |
-| [anime-sama.to](https://anime-sama.to) | French, also English editions; each scan edition (specials, colour) has its own URL | ❌ failing since 2026-12-16 (checked 2026-12-16) |
+| [anime-sama.to](https://anime-sama.to) | French, also English editions; each scan edition (specials, colour) has its own URL | ❌ failing since 2026-12-16 (checked 2026-12-29) |
 | [animeallstar1.com](https://www.animeallstar1.com) | AnimeAllStar, Spanish | 2026-11-30 |
 | [animeallstar30.com](https://animeallstar30.com) | AnimeAllStar, Spanish | 2026-12-22 |
 | [animeshinigami.com](https://www.animeshinigami.com) | Italian | 2026-12-22 |
@@ -372,26 +372,26 @@ environment variables and the [library](docs/cli.md#library), with its
 | [apenasuma-fa.blogspot.com](https://apenasuma-fa.blogspot.com) | Portuguese | 2026-11-30 |
 | [apollcomics.es](https://apollcomics.es) | Spanish | 2026-12-22 |
 | [aquamanga.io](https://aquamanga.io) | English, manhua | 2026-12-22 |
-| [aquareader.org](https://aquareader.org) | English | ❌ failing since 2026-11-29 (checked 2026-12-16) |
+| [aquareader.org](https://aquareader.org) | English | ❌ failing since 2026-11-29 (checked 2026-12-29) |
 | [arbxcomix.com](https://arbxcomix.com) | Arabic, mostly NSFW | 2026-12-22 |
 | [archiviumbar.com](https://archiviumbar.com) | Spanish | 2026-12-22 |
 | [arcurafansub.com](https://arcurafansub.com) \* | Turkish | 2026-11-11 |
 | [arenascan.com](https://arenascan.com) |  | 2026-12-22 |
 | [arhentai.net](https://arhentai.net) | Arabic, mostly NSFW | 2026-12-22 |
-| [arlas.online](https://www.arlas.online) | Indonesian | 2026-12-16 |
+| [arlas.online](https://www.arlas.online) | Indonesian | 2026-12-29 |
 | [arthurscan.xyz](https://arthurscan.xyz) | Portuguese | 2026-12-22 |
-| [artlapsa.com](https://artlapsa.com) | English, locked chapters skipped | 2026-12-16 |
+| [artlapsa.com](https://artlapsa.com) | English, locked chapters skipped | 2026-12-29 |
 | [asacomi.jp](https://asacomi.jp) | Japanese (Comici), locked chapters skipped | 2026-11-30 |
 | [asialotuss.com](https://asialotuss.com) | Spanish | 2026-10-19 |
 | [asmotoon.com](https://asmotoon.com) \* | Asmodeus Scans | 2026-10-15 |
 | [asterscans.com](https://asterscans.com) | English | 2026-12-22 |
 | [asurascans.com](https://asurascans.com) | Asura Scans, former asuratoon.com | 2026-12-22 |
-| [athreascans.com](https://athreascans.com) | English | 2026-12-16 |
+| [athreascans.com](https://athreascans.com) | English | 2026-12-29 |
 | [atsu.moe](https://atsu.moe) | Atsumaru | 2026-12-22 |
-| [auntmanhwa.com](https://auntmanhwa.com) | English, mostly NSFW | ❌ failing since 2026-11-09 (checked 2026-12-16) |
+| [auntmanhwa.com](https://auntmanhwa.com) | English, mostly NSFW | ❌ failing since 2026-11-09 (checked 2026-12-29) |
 | [aurorascans.com](https://aurorascans.com) | redirects to qimanga.com | 2026-12-22 |
 | [azorafly.com](https://azorafly.com) | Azorafly, Arabic | 2026-12-22 |
-| [bacakomik.my](https://bacakomik.my) | Indonesian | 2026-12-16 |
+| [bacakomik.my](https://bacakomik.my) | Indonesian | 2026-12-29 |
 | [bananascans.com](https://bananascans.com) | English | ❌ failing since 2026-12-08 (checked 2026-12-22) |
 | [batcave.biz](https://batcave.biz) | English, western comics | ❌ failing since 2026-12-22 (checked 2026-12-22) |
 | [berserkkmanga.com](https://berserkkmanga.com) | English, single series, use a chapter URL | 2026-12-22 |
@@ -411,7 +411,7 @@ environment variables and the [library](docs/cli.md#library), with its
 | [chainsawmannmanga.com](https://chainsawmannmanga.com) | Chainsaw Man | 2026-12-22 |
 | [championcross.jp](https://championcross.jp) | Japanese, Champion Cross (Comici) | 2026-11-30 |
 | [chikari.moe](https://chikari.moe) | English | ❌ failing since 2026-12-22 (checked 2026-12-22) |
-| [cocomic.co](https://cocomic.co) | English, mostly NSFW | ❌ failing since 2026-11-23 (checked 2026-12-16) |
+| [cocomic.co](https://cocomic.co) | English, mostly NSFW | ❌ failing since 2026-11-23 (checked 2026-12-29) |
 | [coffeemanga.net](https://coffeemanga.net) \* | English | 2026-11-02 |
 | [comic-action.com](https://comic-action.com) | Japanese, Web Action (GigaViewer) | 2026-12-22 |
 | [comic-days.com](https://comic-days.com) | Japanese, Comic DAYS (GigaViewer) | 2026-12-22 |
@@ -422,7 +422,7 @@ environment variables and the [library](docs/cli.md#library), with its
 | [comic-room-base.com](https://comic-room-base.com) | Japanese (Comici) | 2026-11-30 |
 | [comic-ryu.jp](https://comic-ryu.jp) | Japanese, Comic Ryu (Comici) | 2026-11-30 |
 | [comic-seasons.com](https://comic-seasons.com) | Japanese, Seasons (GigaViewer) | 2026-12-22 |
-| [comic-trail.com](https://comic-trail.com) | Japanese, Comic Trail (GigaViewer) | 2026-12-16 |
+| [comic-trail.com](https://comic-trail.com) | Japanese, Comic Trail (GigaViewer) | 2026-12-29 |
 | [comic-walker.com](https://comic-walker.com) | Japanese, KadoComi (KADOKAWA) | 2026-12-22 |
 | [comic-y-ours.com](https://comic-y-ours.com) | Japanese, Comic Y-Ours (GigaViewer) | 2026-12-22 |
 | [comic-zenon.com](https://comic-zenon.com) | Japanese, Comic Zenon (GigaViewer) | ❌ failing since 2026-12-08 (checked 2026-12-22) |
@@ -448,15 +448,15 @@ environment variables and the [library](docs/cli.md#library), with its
 | [desirescans.com](https://desirescans.com) | English | ❌ failing since 2026-12-22 (checked 2026-12-22) |
 | [diamondfansub.com](https://diamondfansub.com) | Turkish | 2026-12-22 |
 | [divascans.org](https://divascans.org) | English, locked chapters skipped | 2026-12-22 |
-| [dojing.net](https://dojing.net) | Indonesian, mostly NSFW | 2026-12-16 |
-| [doodmanga.com](https://www.doodmanga.com) | Thai | 2026-12-16 |
+| [dojing.net](https://dojing.net) | Indonesian, mostly NSFW | 2026-12-29 |
+| [doodmanga.com](https://www.doodmanga.com) | Thai | 2026-12-29 |
 | [doujin-lc.net](https://doujin-lc.net) | Thai, mostly NSFW | 2026-12-22 |
 | [doujin.desu.xxx](https://doujin.desu.xxx) | Indonesian, mostly NSFW, works against downloaders and may break without warning | 2026-11-29 |
 | [doujin69.com](https://doujin69.com) | Thai, mostly NSFW | 2026-12-22 |
 | [doujindistrict.com](https://doujindistrict.com) | English, mostly NSFW | 2026-12-22 |
-| [doujinmoon.com](https://doujinmoon.com) | Thai, mostly NSFW | 2026-12-16 |
+| [doujinmoon.com](https://doujinmoon.com) | Thai, mostly NSFW | 2026-12-29 |
 | [doujinx-h.com](https://doujinx-h.com) | Thai, mostly NSFW | 2026-12-22 |
-| [dragonballmangaa.com](https://dragonballmangaa.com) | Dragon Ball Super | ❌ failing since 2026-11-09 (checked 2026-12-16) |
+| [dragonballmangaa.com](https://dragonballmangaa.com) | Dragon Ball Super | ❌ failing since 2026-11-09 (checked 2026-12-29) |
 | [dragonballsupermanga.com](https://dragonballsupermanga.com) | English, single series, use a chapter URL | 2026-12-22 |
 | [dragontea.ink](https://dragontea.ink) \* |  | 2026-10-15 |
 | [dragontranslation.org](https://dragontranslation.org) | Spanish, mostly NSFW | 2026-12-22 |
@@ -466,17 +466,17 @@ environment variables and the [library](docs/cli.md#library), with its
 | [ecchi-doujin.com](https://ecchi-doujin.com) | Thai, mostly NSFW | 2026-12-22 |
 | [eldermanga.com](https://eldermanga.com) |  | 2026-10-18 |
 | [elftoon.net](https://elftoon.net) | Elf Toon, former elftoon.com | 2026-12-22 |
-| [en-hijala.com](https://en-hijala.com) | Hijala Translations | ❌ failing since 2026-12-16 (checked 2026-12-16) |
+| [en-hijala.com](https://en-hijala.com) | Hijala Translations | ❌ failing since 2026-12-16 (checked 2026-12-29) |
 | [en-thunderscans.com](https://en-thunderscans.com) | Thunderscans | 2026-12-22 |
 | [erisscans.com](https://erisscans.com) | English, locked chapters skipped | 2026-12-22 |
 | [eskimangalar.com](https://eskimangalar.com) |  | 2026-10-18 |
 | [euphoriascan.com](https://euphoriascan.com) | Portuguese | 2026-12-22 |
 | [evascans.net](https://evascans.net) | former evascans.org | 2026-12-22 |
-| [fanfox.net](https://fanfox.net) | Manga Fox | 2026-12-16 |
-| [fbsquadx.com](https://fbsquadx.com) | Fleur Blanche Scan, Spanish | ❌ failing since 2026-11-16 (checked 2026-12-16) |
+| [fanfox.net](https://fanfox.net) | Manga Fox | ❌ failing since 2026-12-29 (checked 2026-12-29) |
+| [fbsquadx.com](https://fbsquadx.com) | Fleur Blanche Scan, Spanish | ❌ failing since 2026-11-16 (checked 2026-12-29) |
 | [feelweb.jp](https://feelweb.jp) | Japanese, Feel Web (GigaViewer) | 2026-12-22 |
 | [fenixproject.website](https://fenixproject.website) | Portuguese | 2026-12-22 |
-| [fin-manga.com](https://www.fin-manga.com) | Thai, some NSFW | 2026-12-16 |
+| [fin-manga.com](https://www.fin-manga.com) | Thai, some NSFW | 2026-12-29 |
 | [flamecomics.xyz](https://flamecomics.xyz) | Flame Comics, former Flame Scans | 2026-12-22 |
 | [flash-manga.net](https://www.flash-manga.net) | Thai | ❌ failing since 2026-12-22 (checked 2026-12-22) |
 | [fmteam.fr](https://fmteam.fr) |  | 2026-12-22 |
@@ -485,236 +485,236 @@ environment variables and the [library](docs/cli.md#library), with its
 | [g-comi.jp](https://g-comi.jp) | Japanese (Comici), comic-medu.com redirects here | 2026-11-30 |
 | [gaiatoon.com](https://gaiatoon.com) \* | Turkish | 2026-11-11 |
 | [gakamangas.com](https://gakamangas.com) | English | 2026-12-22 |
-| [galaxscanlator.blogspot.com](https://galaxscanlator.blogspot.com) | Portuguese | 2026-12-16 |
-| [garciamanga.com](https://garciamanga.com) | Turkish | ❌ failing since 2026-11-16 (checked 2026-12-16) |
-| [gdscans.com](https://gdscans.com) | GalaxyDegenScans | 2026-12-16 |
+| [galaxscanlator.blogspot.com](https://galaxscanlator.blogspot.com) | Portuguese | 2026-12-29 |
+| [garciamanga.com](https://garciamanga.com) | Turkish | ❌ failing since 2026-11-16 (checked 2026-12-29) |
+| [gdscans.com](https://gdscans.com) | GalaxyDegenScans | ❌ failing since 2026-12-29 (checked 2026-12-29) |
 | [genztoons.org](https://genztoons.org) | Genz Toon, former genzupdates.com | ❌ failing since 2026-12-08 (checked 2026-12-22) |
 | [ghostoon.com](https://ghostoon.com) | Turkish, mostly NSFW | 2026-12-22 |
 | [globalcomix.com](https://globalcomix.com) | Western comics, free issues only | 2026-12-22 |
 | [go-manga.com](https://www.go-manga.com) | Thai, some NSFW | ❌ failing since 2026-12-08 (checked 2026-12-22) |
 | [god-doujin.com](https://god-doujin.com) | Thai, mostly NSFW | ❌ failing since 2026-12-22 (checked 2026-12-22) |
 | [godhman.net](https://www.godhman.net) | Thai | 2026-12-22 |
-| [gourmetsupremacy.com](https://gourmetsupremacy.com) | Gourmet Scans, free chapters only | 2026-12-16 |
-| [grabber.zone](https://grabber.zone) | Spanish | 2026-12-16 |
-| [grimscans.com](https://grimscans.com) | English, locked chapters skipped | ❌ failing since 2026-11-23 (checked 2026-12-16) |
+| [gourmetsupremacy.com](https://gourmetsupremacy.com) | Gourmet Scans, free chapters only | 2026-12-29 |
+| [grabber.zone](https://grabber.zone) | Spanish | 2026-12-29 |
+| [grimscans.com](https://grimscans.com) | English, locked chapters skipped | ❌ failing since 2026-11-23 (checked 2026-12-29) |
 | [gutsberserk.com](https://www.gutsberserk.com) | English, single series | 2026-11-29 |
-| [guya.moe](https://guya.moe) | Guya, Kaguya-sama | 2026-12-16 |
+| [guya.moe](https://guya.moe) | Guya, Kaguya-sama | 2026-12-29 |
 | [hachirumi.com](https://hachirumi.com) | Hachirumi, Guya instance, has an NSFW section | 2026-12-22 |
 | [hanamiheaven.org](https://hanamiheaven.org) | Portuguese, mostly NSFW | 2026-10-22 |
 | [hanayume.com](https://hanayume.com) | Japanese (Comici), free episodes only | 2026-11-30 |
 | [hanmokkuscan.blogspot.com](https://hanmokkuscan.blogspot.com) | Portuguese | 2026-11-30 |
-| [harmony-scan.fr](https://harmony-scan.fr) | French | ❌ failing since 2026-11-16 (checked 2026-12-16) |
+| [harmony-scan.fr](https://harmony-scan.fr) | French | ❌ failing since 2026-11-16 (checked 2026-12-29) |
 | [hayacomic.jp](https://hayacomic.jp) | Japanese (Comici) | 2026-11-30 |
-| [heavenly-delusion.com](https://heavenly-delusion.com) | Heavenly Delusion | 2026-12-16 |
-| [heavenmanga.com](https://heavenmanga.com) | Spanish | 2026-12-16 |
+| [heavenly-delusion.com](https://heavenly-delusion.com) | Heavenly Delusion | 2026-12-29 |
+| [heavenmanga.com](https://heavenmanga.com) | Spanish | 2026-12-29 |
 | [heckscans.blogspot.com](https://heckscans.blogspot.com) | Portuguese | 2026-11-30 |
-| [hentai-origines.com](https://hentai-origines.com) | French, mostly NSFW | 2026-12-16 |
-| [hentai-scantrad.org](https://hentai-scantrad.org) | French, mostly NSFW | 2026-12-16 |
-| [hentai1.io](https://hentai1.io) | English, mostly NSFW | 2026-12-16 |
-| [hentai20.io](https://hentai20.io) | English, mostly NSFW | 2026-12-16 |
+| [hentai-origines.com](https://hentai-origines.com) | French, mostly NSFW | 2026-12-29 |
+| [hentai-scantrad.org](https://hentai-scantrad.org) | French, mostly NSFW | 2026-12-29 |
+| [hentai1.io](https://hentai1.io) | English, mostly NSFW | 2026-12-29 |
+| [hentai20.io](https://hentai20.io) | English, mostly NSFW | 2026-12-29 |
 | [hentai20.lol](https://hentai20.lol) | English, mostly NSFW | 2026-12-22 |
-| [hentaidesi.com](https://hentaidesi.com) | English, mostly NSFW | 2026-12-16 |
+| [hentaidesi.com](https://hentaidesi.com) | English, mostly NSFW | 2026-12-29 |
 | [hentaimanga.me](https://hentaimanga.me) | English, mostly NSFW | 2026-12-22 |
-| [hentaiteca.online](https://hentaiteca.online) | Portuguese, mostly NSFW | 2026-12-16 |
-| [hentaivn.show](https://hentaivn.show) | Vietnamese, mostly NSFW | ❌ failing since 2026-11-16 (checked 2026-12-16) |
-| [hentaixcomic.com](https://hentaixcomic.com) | English, mostly NSFW | 2026-12-16 |
-| [hentaixdickgirl.com](https://hentaixdickgirl.com) | English, mostly NSFW | 2026-12-16 |
-| [hentaixyuri.com](https://hentaixyuri.com) | English, mostly NSFW | 2026-12-16 |
+| [hentaiteca.online](https://hentaiteca.online) | Portuguese, mostly NSFW | 2026-12-29 |
+| [hentaivn.show](https://hentaivn.show) | Vietnamese, mostly NSFW | ❌ failing since 2026-11-16 (checked 2026-12-29) |
+| [hentaixcomic.com](https://hentaixcomic.com) | English, mostly NSFW | 2026-12-29 |
+| [hentaixdickgirl.com](https://hentaixdickgirl.com) | English, mostly NSFW | 2026-12-29 |
+| [hentaixyuri.com](https://hentaixyuri.com) | English, mostly NSFW | 2026-12-29 |
 | [heros-web.com](https://heros-web.com) | Japanese, Hero's Web (Comici) | 2026-11-30 |
-| [hhentai.fr](https://hhentai.fr) | French, mostly NSFW | ❌ failing since 2026-11-29 (checked 2026-12-16) |
+| [hhentai.fr](https://hhentai.fr) | French, mostly NSFW | ❌ failing since 2026-11-29 (checked 2026-12-29) |
 | [hirayareads.com](https://hirayareads.com) | English | ❌ failing since 2026-12-22 (checked 2026-12-22) |
 | [hivetoons.org](https://hivetoons.org) | HiveToons, VoidScans | 2026-10-15 |
 | [hni-scantrad.net](https://hni-scantrad.net) | HNI-scantrad, French and English | 2026-12-22 |
-| [hotcabaretscan.com](https://hotcabaretscan.com) | Portuguese | 2026-12-16 |
-| [houseofotakusv2.xyz](https://houseofotakusv2.xyz) | Spanish | 2026-12-16 |
-| [hunlightcomics.com](https://hunlightcomics.com) | English | 2026-12-16 |
-| [ichi-the-witch.com](https://ichi-the-witch.com) | English, single series | ❌ failing since 2026-11-30 (checked 2026-12-16) |
+| [hotcabaretscan.com](https://hotcabaretscan.com) | Portuguese | 2026-12-29 |
+| [houseofotakusv2.xyz](https://houseofotakusv2.xyz) | Spanish | ❌ failing since 2026-12-29 (checked 2026-12-29) |
+| [hunlightcomics.com](https://hunlightcomics.com) | English | 2026-12-29 |
+| [ichi-the-witch.com](https://ichi-the-witch.com) | English, single series | ❌ failing since 2026-11-30 (checked 2026-12-29) |
 | [ichicomi.com](https://ichicomi.com) | Japanese, Ichi Comic (GigaViewer) | 2026-12-22 |
-| [ikuhentai.net](https://ikuhentai.net) | Spanish, NSFW | ❌ failing since 2026-12-16 (checked 2026-12-16) |
+| [ikuhentai.net](https://ikuhentai.net) | Spanish, NSFW | ❌ failing since 2026-12-16 (checked 2026-12-29) |
 | [imanevilgod.com](https://imanevilgod.com) | English, single series | ❌ failing since 2026-12-22 (checked 2026-12-22) |
-| [infrafandub.com](https://infrafandub.com) | Spanish | ❌ failing since 2026-12-16 (checked 2026-12-16) |
-| [inkapk.net](https://inkapk.net) | Portuguese | 2026-12-16 |
+| [infrafandub.com](https://infrafandub.com) | Spanish | ❌ failing since 2026-12-16 (checked 2026-12-29) |
+| [inkapk.net](https://inkapk.net) | Portuguese | 2026-12-29 |
 | [inmanga.com](https://inmanga.com) |  | 2026-12-22 |
-| [inu-manga.net](https://www.inu-manga.net) | Thai | 2026-12-16 |
-| [inventariooculto.com](https://inventariooculto.com) | Spanish | 2026-12-16 |
-| [izanamiscans.my.id](https://izanamiscans.my.id) | Indonesian | 2026-12-16 |
+| [inu-manga.net](https://www.inu-manga.net) | Thai | ❌ failing since 2026-12-29 (checked 2026-12-29) |
+| [inventariooculto.com](https://inventariooculto.com) | Spanish | 2026-12-29 |
+| [izanamiscans.my.id](https://izanamiscans.my.id) | Indonesian | ❌ failing since 2026-12-29 (checked 2026-12-29) |
 | [japscan.foo](https://www.japscan.foo) \* | French; solve a puzzle in the browser window about every second chapter | 2026-11-28 |
-| [jellycomics.online](https://jellycomics.online) | Vietnamese, mostly NSFW, use a series URL | 2026-12-16 |
-| [jestful.net](https://jestful.net) |  | 2026-12-16 |
+| [jellycomics.online](https://jellycomics.online) | Vietnamese, mostly NSFW, use a series URL | 2026-12-29 |
+| [jestful.net](https://jestful.net) |  | 2026-12-29 |
 | [joilmang.com](https://joilmang.com) \* | Russian | 2026-11-29 |
-| [jojolandsmanga.com](https://jojolandsmanga.com) | The JoJoLands | 2026-12-16 |
-| [jujutsukaisenmanga.pro](https://jujutsukaisenmanga.pro) | Jujutsu Kaisen | 2026-12-16 |
-| [kaijuno8chapters.com](https://kaijuno8chapters.com) | English, single series | ❌ failing since 2026-11-02 (checked 2026-12-16) |
-| [kaijunochapter.com](https://kaijunochapter.com) | English, single series | 2026-12-16 |
-| [kaliscan.org](https://kaliscan.org) | English, mostly NSFW | ❌ failing since 2026-12-16 (checked 2026-12-16) |
+| [jojolandsmanga.com](https://jojolandsmanga.com) | The JoJoLands | 2026-12-29 |
+| [jujutsukaisenmanga.pro](https://jujutsukaisenmanga.pro) | Jujutsu Kaisen | 2026-12-29 |
+| [kaijuno8chapters.com](https://kaijuno8chapters.com) | English, single series | ❌ failing since 2026-11-02 (checked 2026-12-29) |
+| [kaijunochapter.com](https://kaijunochapter.com) | English, single series | 2026-12-29 |
+| [kaliscan.org](https://kaliscan.org) | English, mostly NSFW | ❌ failing since 2026-12-16 (checked 2026-12-29) |
 | [kansai.mag-garden.co.jp](https://kansai.mag-garden.co.jp) | Japanese, Mag Garden Kansai (Comici) | 2026-11-30 |
-| [kanzenin.info](https://kanzenin.info) | Indonesian, mostly NSFW | 2026-12-16 |
+| [kanzenin.info](https://kanzenin.info) | Indonesian, mostly NSFW | 2026-12-29 |
 | [kappabeast.com](https://kappabeast.com) \* |  | 2026-10-15 |
-| [kaynscans.com](https://kaynscans.com) | Kayn Scans, former kaynscan.org | 2026-12-16 |
-| [kazokuden.com](https://www.kazokuden.com) | Spanish | 2026-12-16 |
+| [kaynscans.com](https://kaynscans.com) | Kayn Scans, former kaynscan.org | 2026-12-29 |
+| [kazokuden.com](https://www.kazokuden.com) | Spanish | 2026-12-29 |
 | [kencomics.com](https://kencomics.com) | Ken Scans, English, locked chapters skipped | ❌ failing since 2026-12-08 (checked 2026-12-22) |
-| [kensscan.com](https://kensscan.com) | English | 2026-12-16 |
-| [keroscans.net](https://keroscans.net) | English, locked chapters skipped | 2026-12-16 |
-| [kewnscans.org](https://kewnscans.org) | English | 2026-12-16 |
+| [kensscan.com](https://kensscan.com) | English | 2026-12-29 |
+| [keroscans.net](https://keroscans.net) | English, locked chapters skipped | 2026-12-29 |
+| [kewnscans.org](https://kewnscans.org) | English | 2026-12-29 |
 | [kimicomi.com](https://kimicomi.com) | Japanese (Comici) | 2026-11-30 |
-| [kingofshojo.com](https://kingofshojo.com) |  | 2026-12-16 |
-| [kitsunedawn.com](https://kitsunedawn.com) | English | 2026-12-16 |
-| [klikmanga.org](https://klikmanga.org) | Indonesian | ❌ failing since 2026-12-16 (checked 2026-12-16) |
+| [kingofshojo.com](https://kingofshojo.com) |  | 2026-12-29 |
+| [kitsunedawn.com](https://kitsunedawn.com) | English | 2026-12-29 |
+| [klikmanga.org](https://klikmanga.org) | Indonesian | ❌ failing since 2026-12-16 (checked 2026-12-29) |
 | [kmansin09.top](https://kmansin09.top) | Japanese, raw | 2026-12-22 |
-| [kokomangas.com](https://kokomangas.com) | English | 2026-12-16 |
-| [kombatch.cc](https://kombatch.cc) | Indonesian | ❌ failing since 2026-12-16 (checked 2026-12-16) |
-| [komikdewasa.art](https://komikdewasa.art) | Indonesian, mostly NSFW | 2026-12-16 |
-| [komikdewasa.mom](https://komikdewasa.mom) | Indonesian, mostly NSFW | 2026-12-16 |
-| [komikindo.ch](https://komikindo.ch) |  | 2026-12-16 |
-| [komikindo.click](https://komikindo.click) | Indonesian, mostly NSFW, unrelated to komikindo.ch | 2026-12-16 |
-| [komikmanga.com](https://komikmanga.com) | English, Indonesian UI | 2026-12-16 |
-| [komikmu.top](https://komikmu.top) | Indonesian | 2026-12-16 |
-| [komikstation.org](https://komikstation.org) | Indonesian | 2026-12-16 |
+| [kokomangas.com](https://kokomangas.com) | English | 2026-12-29 |
+| [kombatch.cc](https://kombatch.cc) | Indonesian | ❌ failing since 2026-12-16 (checked 2026-12-29) |
+| [komikdewasa.art](https://komikdewasa.art) | Indonesian, mostly NSFW | 2026-12-29 |
+| [komikdewasa.mom](https://komikdewasa.mom) | Indonesian, mostly NSFW | 2026-12-29 |
+| [komikindo.ch](https://komikindo.ch) |  | ❌ failing since 2026-12-29 (checked 2026-12-29) |
+| [komikindo.click](https://komikindo.click) | Indonesian, mostly NSFW, unrelated to komikindo.ch | 2026-12-29 |
+| [komikmanga.com](https://komikmanga.com) | English, Indonesian UI | ❌ failing since 2026-12-29 (checked 2026-12-29) |
+| [komikmu.top](https://komikmu.top) | Indonesian | 2026-12-29 |
+| [komikstation.org](https://komikstation.org) | Indonesian | 2026-12-29 |
 | [komiktap.info](https://komiktap.info) | Indonesian, mostly NSFW | 2026-12-22 |
 | [komiku.org](https://komiku.org) | Indonesian | ❌ failing since 2026-12-22 (checked 2026-12-22) |
 | [komikzona.my.id](https://komikzona.my.id) | Indonesian | ❌ failing since 2026-12-22 (checked 2026-12-22) |
-| [ksgroupscans.com](https://ksgroupscans.com) | KSGroupScans | 2026-12-16 |
-| [kumapoi.info](https://kumapoi.info) | Indonesian, mostly NSFW, doujinshi | ❌ failing since 2026-12-16 (checked 2026-12-16) |
+| [ksgroupscans.com](https://ksgroupscans.com) | KSGroupScans | 2026-12-29 |
+| [kumapoi.info](https://kumapoi.info) | Indonesian, mostly NSFW, doujinshi | ❌ failing since 2026-12-16 (checked 2026-12-29) |
 | [kuragebunch.com](https://kuragebunch.com) | Japanese, Kurage Bunch (GigaViewer) | 2026-12-22 |
-| [lagoonscans.com](https://lagoonscans.com) |  | 2026-12-16 |
+| [lagoonscans.com](https://lagoonscans.com) |  | 2026-12-29 |
 | [lavascans.com](https://lavascans.com) | Arabic | 2026-12-22 |
-| [lector-darkroomfansub.blogspot.com](https://lector-darkroomfansub.blogspot.com) | Spanish, mostly NSFW | ❌ failing since 2026-12-16 (checked 2026-12-16) |
+| [lector-darkroomfansub.blogspot.com](https://lector-darkroomfansub.blogspot.com) | Spanish, mostly NSFW | 2026-12-29 |
 | [lector.lolivault.net](https://lector.lolivault.net) | Spanish, NSFW | 2026-12-22 |
 | [lector.pzykosis666hfansub.com](https://lector.pzykosis666hfansub.com) | Spanish, NSFW | 2026-12-22 |
-| [lectorhades.latamtoon.com](https://lectorhades.latamtoon.com) | Spanish | 2026-12-16 |
-| [lectortaurus.com](https://lectortaurus.com) | Spanish | 2026-12-16 |
+| [lectorhades.latamtoon.com](https://lectorhades.latamtoon.com) | Spanish | 2026-12-29 |
+| [lectortaurus.com](https://lectortaurus.com) | Spanish | 2026-12-29 |
 | [lecturacelestialmoon.site](https://lecturacelestialmoon.site) \* | Spanish, former celestialmoonscan.es | 2026-11-25 |
-| [leercapitulo.co](https://www.leercapitulo.co) |  | 2026-12-16 |
-| [leermanhwas.com](https://leermanhwas.com) | Spanish, mostly NSFW | 2026-12-16 |
+| [leercapitulo.co](https://www.leercapitulo.co) |  | ❌ failing since 2026-12-29 (checked 2026-12-29) |
+| [leermanhwas.com](https://leermanhwas.com) | Spanish, mostly NSFW | 2026-12-29 |
 | [legionscans.com](https://legionscans.com) | Spanish | 2026-10-19 |
 | [leitor.borutoexplorer.com.br](https://leitor.borutoexplorer.com.br) | Portuguese | 2026-12-22 |
-| [leitor.kamisama.com.br](https://leitor.kamisama.com.br) | Portuguese | ❌ failing since 2026-11-16 (checked 2026-12-16) |
-| [lelmanga.com](https://www.lelmanga.com) | French | 2026-12-16 |
-| [lelscan.net](https://lelscan.net) | French | 2026-12-16 |
-| [lelscanfr.com](https://www.lelscanfr.com) | French | 2026-12-16 |
-| [lepoytl.my.id](https://www.lepoytl.my.id) | Indonesian | ❌ failing since 2026-12-16 (checked 2026-12-16) |
+| [leitor.kamisama.com.br](https://leitor.kamisama.com.br) | Portuguese | ❌ failing since 2026-11-16 (checked 2026-12-29) |
+| [lelmanga.com](https://www.lelmanga.com) | French | ❌ failing since 2026-12-29 (checked 2026-12-29) |
+| [lelscan.net](https://lelscan.net) | French | ❌ failing since 2026-12-29 (checked 2026-12-29) |
+| [lelscanfr.com](https://www.lelscanfr.com) | French | ❌ failing since 2026-12-29 (checked 2026-12-29) |
+| [lepoytl.my.id](https://www.lepoytl.my.id) | Indonesian | 2026-12-29 |
 | [ler999.blogspot.com](https://ler999.blogspot.com) | Portuguese | 2026-10-19 |
 | [lgbtics.com](https://lgbtics.com) | English, NSFW | 2026-12-22 |
 | [lhtranslation.net](https://lhtranslation.net) | LHTranslation | ❌ failing since 2026-12-22 (checked 2026-12-22) |
 | [lianscans.com](https://www.lianscans.com) | Indonesian, mostly NSFW | ❌ failing since 2026-12-08 (checked 2026-12-22) |
-| [lilymanga.net](https://lilymanga.net) | yuri, some NSFW | 2026-12-16 |
+| [lilymanga.net](https://lilymanga.net) | yuri, some NSFW | 2026-12-29 |
 | [limonmanga.com](https://limonmanga.com) |  | 2026-10-18 |
 | [linkmanga.com](https://linkmanga.com) \* | English | 2026-11-25 |
 | [loner-tl.blogspot.com](https://loner-tl.blogspot.com) | Arabic | 2026-10-19 |
-| [lovesjane.site](https://lovesjane.site) | English | 2026-12-16 |
+| [lovesjane.site](https://lovesjane.site) | English | 2026-12-29 |
 | [luacomic.org](https://luacomic.org) | LuaScans | 2026-11-29 |
 | [lunatoons.net](https://lunatoons.net) | English, some NSFW | ❌ failing since 2026-12-22 (checked 2026-12-22) |
 | [lupiteam.net](https://lupiteam.net) | LupiTeam, Italian | 2026-12-22 |
-| [m1.manhwalist.my.id](https://m1.manhwalist.my.id) | Indonesian | 2026-12-16 |
-| [madaradex.org](https://madaradex.org) | some NSFW | ❌ failing since 2026-11-30 (checked 2026-12-16) |
-| [madarascans.net](https://madarascans.net) | former madarascans.org/.com | 2026-12-16 |
+| [m1.manhwalist.my.id](https://m1.manhwalist.my.id) | Indonesian | 2026-12-29 |
+| [madaradex.org](https://madaradex.org) | some NSFW | ❌ failing since 2026-11-30 (checked 2026-12-29) |
+| [madarascans.net](https://madarascans.net) | former madarascans.org/.com | 2026-12-29 |
 | [magcomi.com](https://magcomi.com) | Japanese, Mag Garden (GigaViewer) | 2026-12-22 |
-| [magustoon.org](https://magustoon.org) | English, locked chapters skipped | ❌ failing since 2026-12-16 (checked 2026-12-16) |
-| [mahoushoujobu.com](https://mahoushoujobu.com) | English | 2026-12-16 |
-| [maid.my.id](https://www.maid.my.id) |  | 2026-12-16 |
+| [magustoon.org](https://magustoon.org) | English, locked chapters skipped | ❌ failing since 2026-12-16 (checked 2026-12-29) |
+| [mahoushoujobu.com](https://mahoushoujobu.com) | English | 2026-12-29 |
+| [maid.my.id](https://www.maid.my.id) |  | ❌ failing since 2026-12-29 (checked 2026-12-29) |
 | [manga-ai-land.blogspot.com](https://manga-ai-land.blogspot.com) | Arabic | 2026-10-19 |
 | [manga-corporation.com](https://manga-corporation.com) | Manga-Corporation, French | 2026-12-22 |
-| [manga-lc.net](https://manga-lc.net) | Thai | 2026-12-16 |
+| [manga-lc.net](https://manga-lc.net) | Thai | 2026-12-29 |
 | [manga-neko.com](https://manga-neko.com) | Thai, some NSFW | 2026-12-22 |
 | [manga-zegra.com](https://manga-zegra.com) | Japanese (Comici) | 2026-11-30 |
-| [manga.adonisfansub.com](https://manga.adonisfansub.com) | Adonis Fansub, Turkish | ❌ failing since 2026-11-29 (checked 2026-12-16) |
-| [manga.fansubs.cat](https://manga.fansubs.cat) | Catalan | 2026-12-16 |
+| [manga.adonisfansub.com](https://manga.adonisfansub.com) | Adonis Fansub, Turkish | ❌ failing since 2026-11-29 (checked 2026-12-29) |
+| [manga.fansubs.cat](https://manga.fansubs.cat) | Catalan | 2026-12-29 |
 | [manga.smuglo.li](https://manga.smuglo.li) | Lilyreader, yuri | ❌ failing since 2026-11-16 (checked 2026-12-16) |
 | [manga18.me](https://manga18.me) | English, NSFW | 2026-12-22 |
-| [manga18free.com](https://manga18free.com) | English, mostly NSFW | ❌ failing since 2026-11-30 (checked 2026-12-16) |
+| [manga18free.com](https://manga18free.com) | English, mostly NSFW | ❌ failing since 2026-11-30 (checked 2026-12-29) |
 | [manga18fx.com](https://manga18fx.com) | English, NSFW | 2026-12-22 |
 | [mangaball.com](https://mangaball.com) | former mangaball.net | 2026-10-18 |
 | [mangabats.com](https://www.mangabats.com) | former mangabat.com | 2026-10-19 |
-| [mangaberri.com](https://mangaberri.com) |  | 2026-12-16 |
-| [mangabolt.com](https://mangabolt.com) | English, use a series URL | 2026-12-16 |
+| [mangaberri.com](https://mangaberri.com) |  | 2026-12-29 |
+| [mangabolt.com](https://mangabolt.com) | English, use a series URL | 2026-12-29 |
 | [mangabu.jp](https://mangabu.jp) | Japanese (Comici) | 2026-11-30 |
-| [mangacrazy.net](https://mangacrazy.net) | English, mostly NSFW | 2026-12-16 |
+| [mangacrazy.net](https://mangacrazy.net) | English, mostly NSFW | 2026-12-29 |
 | [mangadass.com](https://mangadass.com) | English, NSFW | 2026-12-22 |
 | [mangadelsiglotvmanga.com.mx](https://www.mangadelsiglotvmanga.com.mx) | Manga del Siglo TV Manga, Spanish | ❌ failing since 2026-11-29 (checked 2026-11-29) |
-| [mangadenizi.net](https://www.mangadenizi.net) |  | 2026-12-16 |
-| [mangadex.org](https://mangadex.org) | MangaDex | 2026-12-16 |
-| [mangadistrict.com](https://mangadistrict.com) | English, mostly NSFW | 2026-12-16 |
-| [mangadna.com](https://mangadna.com) | English, NSFW | 2026-12-16 |
-| [mangadot.net](https://mangadot.net) | MangaDot, multilingual | 2026-12-16 |
-| [mangaeclipse.com](https://mangaeclipse.com) | Manga Eclipse | 2026-12-16 |
+| [mangadenizi.net](https://www.mangadenizi.net) |  | 2026-12-29 |
+| [mangadex.org](https://mangadex.org) | MangaDex | 2026-12-29 |
+| [mangadistrict.com](https://mangadistrict.com) | English, mostly NSFW | 2026-12-29 |
+| [mangadna.com](https://mangadna.com) | English, NSFW | 2026-12-29 |
+| [mangadot.net](https://mangadot.net) | MangaDot, multilingual | ❌ failing since 2026-12-29 (checked 2026-12-29) |
+| [mangaeclipse.com](https://mangaeclipse.com) | Manga Eclipse | 2026-12-29 |
 | [mangafire.to](https://mangafire.to) \* |  | 2026-12-02 |
-| [mangaforfree.com](https://mangaforfree.com) | English | 2026-12-16 |
-| [mangaforfree.net](https://mangaforfree.net) | multilingual, mostly NSFW | 2026-12-16 |
-| [mangafox.fun](https://mangafox.fun) | MangaFox, English | 2026-12-16 |
-| [mangafree.info](https://mangafree.info) | English | 2026-12-16 |
-| [mangagg.com](https://mangagg.com) | English | 2026-12-16 |
-| [mangahere.cc](https://www.mangahere.cc) | MangaHere | 2026-12-16 |
-| [mangahere.onl](https://mangahere.onl) | MangaHere, English | 2026-12-16 |
-| [mangahub.io](https://mangahub.io) |  | 2026-12-16 |
-| [mangahub.us](https://mangahub.us) | English | 2026-12-16 |
-| [mangaisekaithai.net](https://www.mangaisekaithai.net) | Thai | 2026-12-16 |
-| [mangak.io](https://mangak.io) | MangaK, former mangabuddy.com | 2026-12-16 |
-| [mangakakalot.fun](https://mangakakalot.fun) | MangaKakalot, English | 2026-12-16 |
+| [mangaforfree.com](https://mangaforfree.com) | English | 2026-12-29 |
+| [mangaforfree.net](https://mangaforfree.net) | multilingual, mostly NSFW | 2026-12-29 |
+| [mangafox.fun](https://mangafox.fun) | MangaFox, English | ❌ failing since 2026-12-29 (checked 2026-12-29) |
+| [mangafree.info](https://mangafree.info) | English | ❌ failing since 2026-12-29 (checked 2026-12-29) |
+| [mangagg.com](https://mangagg.com) | English | ❌ failing since 2026-12-29 (checked 2026-12-29) |
+| [mangahere.cc](https://www.mangahere.cc) | MangaHere | 2026-12-29 |
+| [mangahere.onl](https://mangahere.onl) | MangaHere, English | ❌ failing since 2026-12-29 (checked 2026-12-29) |
+| [mangahub.io](https://mangahub.io) |  | ❌ failing since 2026-12-29 (checked 2026-12-29) |
+| [mangahub.us](https://mangahub.us) | English | ❌ failing since 2026-12-29 (checked 2026-12-29) |
+| [mangaisekaithai.net](https://www.mangaisekaithai.net) | Thai | 2026-12-29 |
+| [mangak.io](https://mangak.io) | MangaK, former mangabuddy.com | ❌ failing since 2026-12-29 (checked 2026-12-29) |
+| [mangakakalot.fun](https://mangakakalot.fun) | MangaKakalot, English | ❌ failing since 2026-12-29 (checked 2026-12-29) |
 | [mangakakalot.gg](https://www.mangakakalot.gg) \* | MangaKakalot | 2026-10-15 |
 | [mangakakalove.com](https://www.mangakakalove.com) | MangaKakalot, English | 2026-12-22 |
-| [mangakatana.com](https://mangakatana.com) |  | 2026-12-16 |
-| [mangakimi.com](https://www.mangakimi.com) | Thai | 2026-12-16 |
-| [mangakulesi.com](https://mangakulesi.com) | Turkish | ❌ failing since 2026-12-16 (checked 2026-12-16) |
-| [mangalami.com](https://mangalami.com) | LamiManga, Thai | ❌ failing since 2026-12-16 (checked 2026-12-16) |
+| [mangakatana.com](https://mangakatana.com) |  | 2026-12-29 |
+| [mangakimi.com](https://www.mangakimi.com) | Thai | 2026-12-29 |
+| [mangakulesi.com](https://mangakulesi.com) | Turkish | ❌ failing since 2026-12-16 (checked 2026-12-29) |
+| [mangalami.com](https://mangalami.com) | LamiManga, Thai | ❌ failing since 2026-12-16 (checked 2026-12-29) |
 | [mangalib.me](https://mangalib.me) | MangaLib | 2026-10-15 |
-| [mangalivre.to](https://mangalivre.to) | Manga Livre, former mangalivre.tv/mangalivre.net | ❌ failing since 2026-12-16 (checked 2026-12-16) |
+| [mangalivre.to](https://mangalivre.to) | Manga Livre, former mangalivre.tv/mangalivre.net | ❌ failing since 2026-12-16 (checked 2026-12-29) |
 | [mangalt.jp](https://mangalt.jp) | Japanese (Comici) | 2026-11-30 |
-| [mangamaniacs.org](https://mangamaniacs.org) | English, mostly NSFW, yaoi | 2026-12-16 |
+| [mangamaniacs.org](https://mangamaniacs.org) | English, mostly NSFW, yaoi | 2026-12-29 |
 | [mangamoins.com](https://mangamoins.com) \* | MangaMoins, French | 2026-11-28 |
-| [manganato.gg](https://www.manganato.gg) \* | MangaNato | 2026-12-16 |
-| [manganel.me](https://manganel.me) | MangaNel, English | 2026-12-16 |
-| [mangaonline.fun](https://mangaonline.fun) | MangaOnline, English | 2026-12-16 |
-| [mangaowl.io](https://mangaowl.io) | English | ❌ failing since 2026-12-16 (checked 2026-12-16) |
-| [mangapanda.onl](https://mangapanda.onl) | MangaPanda, English | 2026-12-16 |
+| [manganato.gg](https://www.manganato.gg) \* | MangaNato | 2026-12-29 |
+| [manganel.me](https://manganel.me) | MangaNel, English | ❌ failing since 2026-12-29 (checked 2026-12-29) |
+| [mangaonline.fun](https://mangaonline.fun) | MangaOnline, English | ❌ failing since 2026-12-29 (checked 2026-12-29) |
+| [mangaowl.io](https://mangaowl.io) | English | ❌ failing since 2026-12-16 (checked 2026-12-29) |
+| [mangapanda.onl](https://mangapanda.onl) | MangaPanda, English | ❌ failing since 2026-12-29 (checked 2026-12-29) |
 | [mangapark.cc](https://mangapark.cc) | MangaPark | 2026-12-22 |
-| [mangapark.tv](https://mangapark.tv) | English, unrelated to mangapark.cc | 2026-12-16 |
-| [mangapill.com](https://mangapill.com) |  | 2026-12-16 |
+| [mangapark.tv](https://mangapark.tv) | English, unrelated to mangapark.cc | 2026-12-29 |
+| [mangapill.com](https://mangapill.com) |  | 2026-12-29 |
 | [mangaplus.shueisha.co.jp](https://mangaplus.shueisha.co.jp) | Manga Plus, Shueisha's official reader | 2026-11-23 |
-| [mangaread.org](https://www.mangaread.org) |  | 2026-12-16 |
-| [mangareader.site](https://mangareader.site) | MangaReader, English | 2026-12-16 |
+| [mangaread.org](https://www.mangaread.org) |  | 2026-12-29 |
+| [mangareader.site](https://mangareader.site) | MangaReader, English | ❌ failing since 2026-12-29 (checked 2026-12-29) |
 | [mangareadz.com](https://www.mangareadz.com) | English | 2026-12-22 |
 | [mangas-origines.fr](https://mangas-origines.fr) | French | 2026-10-18 |
 | [mangashelf.co.il](https://mangashelf.co.il) | Hebrew | 2026-12-22 |
 | [mangaspa.nikkan-spa.jp](https://mangaspa.nikkan-spa.jp) | Japanese (Comici), mostly NSFW | 2026-11-30 |
 | [mangastep.com](https://mangastep.com) | Thai | 2026-11-02 |
-| [mangasushi.org](https://mangasushi.org) |  | 2026-12-16 |
-| [mangasusuku.com](https://mangasusuku.com) | Indonesian, mostly NSFW | 2026-12-16 |
+| [mangasushi.org](https://mangasushi.org) |  | 2026-12-29 |
+| [mangasusuku.com](https://mangasusuku.com) | Indonesian, mostly NSFW | 2026-12-29 |
 | [mangataro.org](https://mangataro.org) |  | 2026-12-22 |
 | [mangatime-square.com](https://mangatime-square.com) | Japanese, Mangatime Square (GigaViewer) | 2026-12-22 |
-| [mangatoday.fun](https://mangatoday.fun) | MangaToday, English | 2026-12-16 |
-| [mangatop.org](https://mangatop.org) | English | 2026-12-16 |
+| [mangatoday.fun](https://mangatoday.fun) | MangaToday, English | ❌ failing since 2026-12-29 (checked 2026-12-29) |
+| [mangatop.org](https://mangatop.org) | English | 2026-12-29 |
 | [mangatown.com](https://www.mangatown.com) |  | 2026-12-22 |
 | [mangatrend.org](https://mangatrend.org) | English | ❌ failing since 2026-12-22 (checked 2026-12-22) |
-| [mangavault.lat](https://mangavault.lat) | MangaVault | ❌ failing since 2026-11-30 (checked 2026-12-16) |
-| [mangaworld.me](https://www.mangaworld.me) | MangaWorld, Italian, former mangaworld.mx | 2026-12-16 |
+| [mangavault.lat](https://mangavault.lat) | MangaVault | ❌ failing since 2026-11-30 (checked 2026-12-29) |
+| [mangaworld.me](https://www.mangaworld.me) | MangaWorld, Italian, former mangaworld.mx | 2026-12-29 |
 | [mangawow.org](https://mangawow.org) | MangaWOW, Turkish | 2026-12-22 |
 | [mangaxhentai.com](https://mangaxhentai.com) | Arabic, mostly NSFW | ❌ failing since 2026-12-22 (checked 2026-12-22) |
-| [mangazin.org](https://mangazin.org) | MANGA ZIN | ❌ failing since 2026-11-29 (checked 2026-12-16) |
+| [mangazin.org](https://mangazin.org) | MANGA ZIN | ❌ failing since 2026-11-29 (checked 2026-12-29) |
 | [mangtto.com](https://mangtto.com) | Mangitto | 2026-10-15 |
 | [manhuabug.com](https://www.manhuabug.com) | Thai | 2026-12-22 |
 | [manhuahot.com](https://manhuahot.com) | English | 2026-12-22 |
 | [manhuanext.com](https://manhuanext.com) | English | 2026-12-22 |
 | [manhuaplus.com](https://manhuaplus.com) |  | 2026-12-22 |
-| [manhuaplus.org](https://manhuaplus.org) | English | 2026-12-16 |
-| [manhuaplus.top](https://manhuaplus.top) | English | 2026-12-16 |
+| [manhuaplus.org](https://manhuaplus.org) | English | 2026-12-29 |
+| [manhuaplus.top](https://manhuaplus.top) | English | ❌ failing since 2026-12-29 (checked 2026-12-29) |
 | [manhuathai.com](https://www.manhuathai.com) | Thai | ❌ failing since 2026-12-22 (checked 2026-12-22) |
 | [manhuatop.org](https://manhuatop.org) \* |  | 2026-11-10 |
 | [manhuaus.com](https://manhuaus.com) \* |  | 2026-10-15 |
-| [manhwa-online.com](https://manhwa-online.com) | Spanish | ❌ failing since 2026-11-30 (checked 2026-12-16) |
+| [manhwa-online.com](https://manhwa-online.com) | Spanish | ❌ failing since 2026-11-30 (checked 2026-12-29) |
 | [manhwa18.cc](https://manhwa18.cc) | English, NSFW | 2026-12-22 |
-| [manhwa18.net](https://manhwa18.net) | English, NSFW | 2026-12-16 |
+| [manhwa18.net](https://manhwa18.net) | English, NSFW | 2026-12-29 |
 | [manhwa18tx.com](https://manhwa18tx.com) | English, NSFW | 2026-12-22 |
-| [manhwa68.com](https://manhwa68.com) | English, mostly NSFW | ❌ failing since 2026-11-16 (checked 2026-12-16) |
+| [manhwa68.com](https://manhwa68.com) | English, mostly NSFW | ❌ failing since 2026-11-16 (checked 2026-12-29) |
 | [manhwabreakup.com](https://www.manhwabreakup.com) | Thai | 2026-12-22 |
-| [manhwabuddy.com](https://manhwabuddy.com) | English, raws | 2026-12-16 |
-| [manhwaclub.net](https://manhwaclub.net) | multilingual | 2026-12-16 |
+| [manhwabuddy.com](https://manhwabuddy.com) | English, raws | 2026-12-29 |
+| [manhwaclub.net](https://manhwaclub.net) | multilingual | 2026-12-29 |
 | [manhwaddict.com](https://manhwaddict.com) | English, NSFW | 2026-12-22 |
-| [manhwaden.com](https://www.manhwaden.com) | English | 2026-12-16 |
-| [manhwadesu.wiki](https://manhwadesu.wiki) | Indonesian, mostly NSFW | ❌ failing since 2026-12-16 (checked 2026-12-16) |
+| [manhwaden.com](https://www.manhwaden.com) | English | 2026-12-29 |
+| [manhwadesu.wiki](https://manhwadesu.wiki) | Indonesian, mostly NSFW | ❌ failing since 2026-12-16 (checked 2026-12-29) |
 | [manhwagalaxy.com](https://manhwagalaxy.com) | English, NSFW | 2026-12-22 |
-| [manhwahub.to](https://manhwahub.to) | English, mostly NSFW | 2026-12-16 |
-| [manhwanex.com](https://manhwanex.com) | English | ❌ failing since 2026-11-29 (checked 2026-12-16) |
-| [manhwaonline.org](https://manhwaonline.org) |  | 2026-12-16 |
+| [manhwahub.to](https://manhwahub.to) | English, mostly NSFW | 2026-12-29 |
+| [manhwanex.com](https://manhwanex.com) | English | ❌ failing since 2026-11-29 (checked 2026-12-29) |
+| [manhwaonline.org](https://manhwaonline.org) |  | 2026-12-29 |
 | [manhwareads.com](https://manhwareads.com) | English | 2026-12-16 |
 | [manhwatop.com](https://manhwatop.com) | MANHWATOP | 2026-12-16 |
 | [manhwaus.net](https://manhwaus.net) | English | 2026-12-22 |
@@ -787,35 +787,35 @@ environment variables and the [library](docs/cli.md#library), with its
 | [rawkuma.net](https://rawkuma.net) |  | 2026-12-22 |
 | [re-yume.my.id](https://www.re-yume.my.id) | Re-Yume, Indonesian | ❌ failing since 2026-12-22 (checked 2026-12-22) |
 | [read-nifteam.info](https://read-nifteam.info) | Italian | 2026-12-22 |
-| [read.yagami.me](https://read.yagami.me) | Russian | 2026-12-08 |
-| [readberserk.com](https://readberserk.com/manga/berserk/) | English | 2026-12-08 |
+| [read.yagami.me](https://read.yagami.me) | Russian | 2026-12-29 |
+| [readberserk.com](https://readberserk.com/manga/berserk/) | English | 2026-12-29 |
 | [readcomicsonline.ru](https://readcomicsonline.ru) \* | English, western comics | 2026-12-02 |
 | [reader.gtothegreatsite.net](https://reader.gtothegreatsite.net) | GTO The Great Site, Italian | 2026-12-22 |
 | [reader.mangatellers.gr](https://reader.mangatellers.gr) | Greek | 2026-12-22 |
 | [reader.seinagi.org.es](https://reader.seinagi.org.es) | English | 2026-12-16 |
-| [readhunters.xyz](https://readhunters.xyz) | Portuguese | ❌ failing since 2026-12-08 (checked 2026-12-08) |
-| [readkagura.com](https://readkagura.com) | English, single series | 2026-12-08 |
-| [readmanga18.com](https://readmanga18.com) | English, NSFW | 2026-12-08 |
+| [readhunters.xyz](https://readhunters.xyz) | Portuguese | ❌ failing since 2026-12-08 (checked 2026-12-29) |
+| [readkagura.com](https://readkagura.com) | English, single series | 2026-12-29 |
+| [readmanga18.com](https://readmanga18.com) | English, NSFW | 2026-12-29 |
 | [readspyxfamilymanga.com](https://readspyxfamilymanga.com) | English, single series, use a chapter URL | 2026-12-16 |
-| [reapertrans.com](https://reapertrans.com) | Thai | 2026-12-08 |
+| [reapertrans.com](https://reapertrans.com) | Thai | ❌ failing since 2026-12-29 (checked 2026-12-29) |
 | [resetscans.net](https://www.resetscans.net) | English, Reset Scans | 2026-12-16 |
 | [revivalscans.com](https://www.revivalscans.com) | English | 2026-12-16 |
 | [rimacomiplus.jp](https://rimacomiplus.jp) | Japanese (Comici) | 2026-11-30 |
-| [ritharscans.com](https://ritharscans.com) |  | 2026-12-08 |
+| [ritharscans.com](https://ritharscans.com) |  | 2026-12-29 |
 | [rizzfables.com](https://rizzfables.com) |  | ❌ failing since 2026-12-16 (checked 2026-12-16) |
-| [rokaricomics.com](https://rokaricomics.com) |  | 2026-12-08 |
-| [roliascan.com](https://roliascan.com) |  | 2026-12-08 |
-| [rosyscans.com](https://rosyscans.com) | Indonesian | 2026-12-08 |
-| [ruahapchanhday2.com](https://ruahapchanhday2.com) | Vietnamese | 2026-12-08 |
-| [rubycomics.net](https://rubycomics.net) | English | 2026-12-08 |
-| [ruyamanga2.com](https://www.ruyamanga2.com) | Rüya Manga, Turkish | 2026-12-08 |
-| [s2read.com](https://s2read.com) | English | 2026-12-08 |
-| [sacachispa.site](https://sacachispa.site) |  | 2026-12-08 |
+| [rokaricomics.com](https://rokaricomics.com) |  | 2026-12-29 |
+| [roliascan.com](https://roliascan.com) |  | 2026-12-29 |
+| [rosyscans.com](https://rosyscans.com) | Indonesian | 2026-12-29 |
+| [ruahapchanhday2.com](https://ruahapchanhday2.com) | Vietnamese | 2026-12-29 |
+| [rubycomics.net](https://rubycomics.net) | English | 2026-12-29 |
+| [ruyamanga2.com](https://www.ruyamanga2.com) | Rüya Manga, Turkish | 2026-12-29 |
+| [s2read.com](https://s2read.com) | English | ❌ failing since 2026-12-29 (checked 2026-12-29) |
+| [sacachispa.site](https://sacachispa.site) |  | 2026-12-29 |
 | [sakamotodays.com.lv](https://sakamotodays.com.lv) | English, single series | 2026-12-16 |
 | [samurai.j5z.xyz](https://samurai.j5z.xyz) | Spanish | ❌ failing since 2026-12-16 (checked 2026-12-16) |
-| [sanascans.com](https://sanascans.com) | Sana Scans | 2026-12-08 |
+| [sanascans.com](https://sanascans.com) | Sana Scans | 2026-12-29 |
 | [sasangeyou.net](https://sasangeyou.net) | Indonesian | 2026-12-16 |
-| [scan-inmortal.com](https://scan-inmortal.com) | Spanish | 2026-12-08 |
+| [scan-inmortal.com](https://scan-inmortal.com) | Spanish | ❌ failing since 2026-12-29 (checked 2026-12-29) |
 | [scan-vf.net](https://www.scan-vf.net) | ScanVF | 2026-12-16 |
 | [scanpinkrosa.blogspot.com](https://scanpinkrosa.blogspot.com) | Portuguese | 2026-11-30 |
 | [scythescans.com](https://scythescans.com) | English | 2026-12-16 |
@@ -826,21 +826,21 @@ environment variables and the [library](docs/cli.md#library), with its
 | [shadowceviri.blogspot.com](https://shadowceviri.blogspot.com) | Turkish | ❌ failing since 2026-12-16 (checked 2026-12-16) |
 | [shijiescans.com](https://shijiescans.com) | Turkish | ❌ failing since 2026-12-22 (checked 2026-12-22) |
 | [shinobiscans.com](https://shinobiscans.com) | Italian | ❌ failing since 2026-12-22 (checked 2026-12-22) |
-| [shiyurasub.blogspot.com](https://shiyurasub.blogspot.com) | Indonesian | ❌ failing since 2026-12-08 (checked 2026-12-08) |
-| [shonenjumpplus.com](https://shonenjumpplus.com) | Japanese, Jump+ (GigaViewer) | 2026-12-08 |
+| [shiyurasub.blogspot.com](https://shiyurasub.blogspot.com) | Indonesian | 2026-12-29 |
+| [shonenjumpplus.com](https://shonenjumpplus.com) | Japanese, Jump+ (GigaViewer) | 2026-12-29 |
 | [siikomik.com](https://siikomik.com) | Indonesian | 2026-12-16 |
 | [silentquill.net](https://silentquill.net) | Armageddon Scanlation | 2026-11-11 |
 | [sing-manga.com](https://www.sing-manga.com) | Thai | 2026-12-22 |
 | [slow-manga.net](https://www.slow-manga.net) | Thai | ❌ failing since 2026-12-22 (checked 2026-12-22) |
 | [snscoeurturkey.blogspot.com](https://snscoeurturkey.blogspot.com) | Turkish, mostly NSFW | 2026-11-30 |
-| [solooscan.blogspot.com](https://solooscan.blogspot.com) | Portuguese | 2026-12-08 |
+| [solooscan.blogspot.com](https://solooscan.blogspot.com) | Portuguese | 2026-12-29 |
 | [spanish.seraphic-deviltry.com](https://spanish.seraphic-deviltry.com) | Spanish, NSFW | 2026-12-22 |
 | [speed-manga.net](https://speed-manga.net) | Thai | ❌ failing since 2026-11-09 (checked 2026-12-16) |
 | [springtoons.com](https://springtoons.com) | English, mostly NSFW, BL | 2026-12-22 |
 | [spyxfamilymanga.com](https://spyxfamilymanga.com) | English, single series, use a chapter URL | 2026-12-22 |
 | [stonescape.xyz](https://stonescape.xyz) |  | 2026-12-22 |
 | [studio.booklista.co.jp](https://studio.booklista.co.jp) | Japanese (Comici), mostly NSFW | 2026-11-30 |
-| [sunday-webry.com](https://www.sunday-webry.com) | Japanese, Sunday Webry (GigaViewer) | 2026-12-08 |
+| [sunday-webry.com](https://www.sunday-webry.com) | Japanese, Sunday Webry (GigaViewer) | 2026-12-29 |
 | [sushiscan.net](https://sushiscan.net) \* |  | 2026-10-15 |
 | [sxfmanga.net](https://www.sxfmanga.net) | English, single series | ❌ failing since 2026-12-16 (checked 2026-12-16) |
 | [taiyo.moe](https://taiyo.moe) |  | ❌ failing since 2026-11-29 (checked 2026-12-16) |
@@ -855,96 +855,96 @@ environment variables and the [library](docs/cli.md#library), with its
 | [thaimanga.net](https://www.thaimanga.net) | Thai | ❌ failing since 2026-12-22 (checked 2026-12-22) |
 | [the-apothecary-diaries.com](https://the-apothecary-diaries.com) | The Apothecary Diaries | 2026-12-22 |
 | [thegirlfromrandomchatting.com](https://thegirlfromrandomchatting.com) | English, single series | 2026-12-22 |
-| [tilkiscans.com](https://www.tilkiscans.com) | Turkish | ❌ failing since 2026-12-08 (checked 2026-12-08) |
+| [tilkiscans.com](https://www.tilkiscans.com) | Turkish | ❌ failing since 2026-12-08 (checked 2026-12-29) |
 | [timelesstoons.org](https://timelesstoons.org) | English | 2026-12-22 |
 | [tmomanhwa.com](https://tmomanhwa.com) | Spanish, mostly NSFW | 2026-12-22 |
-| [tonarinoyj.jp](https://tonarinoyj.jp) | Japanese, Young Jump (GigaViewer) | 2026-12-08 |
+| [tonarinoyj.jp](https://tonarinoyj.jp) | Japanese, Young Jump (GigaViewer) | 2026-12-29 |
 | [toomtam-manga.com](https://toomtam-manga.com) | Thai | 2026-12-22 |
 | [toongod.cc](https://toongod.cc) | English | 2026-12-22 |
 | [toongod.org](https://www.toongod.org) \* |  | 2026-10-15 |
 | [toonhunter.com](https://toonhunter.com) | Thai, mostly NSFW | 2026-12-22 |
 | [toonily.com](https://toonily.com) \* |  | 2026-10-15 |
-| [toonizy.com](https://toonizy.com) | English | 2026-12-08 |
+| [toonizy.com](https://toonizy.com) | English | 2026-12-29 |
 | [toonkotsu.com](https://toonkotsu.com) | English, several groups per chapter | ❌ failing since 2026-12-16 (checked 2026-12-16) |
 | [toonx.to](https://toonx.to) \* | mostly NSFW | 2026-11-28 |
 | [toonz.to](https://toonz.to) \* |  | 2026-11-28 |
-| [topcomicporno.com](https://topcomicporno.com) | Spanish, mostly NSFW | 2026-12-08 |
-| [tortugaceviri.com](https://tortugaceviri.com) | Tortuga Çeviri | 2026-12-08 |
-| [tritinia.org](https://tritinia.org) | Tritinia Scans | 2026-12-08 |
-| [trmanga.com](https://trmanga.com) |  | 2026-12-08 |
-| [trmangaoku.com](https://trmangaoku.com) | Turkish | 2026-12-08 |
+| [topcomicporno.com](https://topcomicporno.com) | Spanish, mostly NSFW | 2026-12-29 |
+| [tortugaceviri.com](https://tortugaceviri.com) | Tortuga Çeviri | 2026-12-29 |
+| [tritinia.org](https://tritinia.org) | Tritinia Scans | 2026-12-29 |
+| [trmanga.com](https://trmanga.com) |  | 2026-12-29 |
+| [trmangaoku.com](https://trmangaoku.com) | Turkish | 2026-12-29 |
 | [truyenqqko.com](https://truyenqqko.com) | TruyenQQ, Vietnamese | ❌ failing since 2026-12-16 (checked 2026-12-16) |
-| [truyentranhdammyy.site](https://truyentranhdammyy.site) | Vietnamese, mostly NSFW | ❌ failing since 2026-12-08 (checked 2026-12-08) |
-| [tsundoku.com.br](https://tsundoku.com.br) | Portuguese | 2026-12-08 |
+| [truyentranhdammyy.site](https://truyentranhdammyy.site) | Vietnamese, mostly NSFW | ❌ failing since 2026-12-08 (checked 2026-12-29) |
+| [tsundoku.com.br](https://tsundoku.com.br) | Portuguese | 2026-12-29 |
 | [tumanga.net](https://tumanga.net) | Spanish | 2026-12-22 |
-| [turkcemanga.com](https://turkcemanga.com) | Turkce Manga, Turkish | 2026-12-08 |
+| [turkcemanga.com](https://turkcemanga.com) | Turkce Manga, Turkish | 2026-12-29 |
 | [tuttoanimemanga.net](https://tuttoanimemanga.net) | TuttoAnimeManga, Italian | 2026-12-22 |
-| [tvymanga3.com](https://tvymanga3.com) | Tv y Manga, Spanish | 2026-12-08 |
+| [tvymanga3.com](https://tvymanga3.com) | Tv y Manga, Spanish | 2026-12-29 |
 | [twmanga.com](https://www.twmanga.com) | 包子漫画, baozimh.com mirror | 2026-12-22 |
 | [uchuujinmangas.com](https://uchuujinmangas.com) | Spanish | 2026-12-22 |
-| [undertranslations.com](https://undertranslations.com) | Spanish | 2026-12-08 |
-| [up-manga.com](https://www.up-manga.com) | Thai | 2026-12-08 |
-| [utoon.us](https://www.utoon.us) | English, UToon | 2026-12-08 |
-| [utsukushii-bg.com](https://utsukushii-bg.com) | Bulgarian | 2026-12-08 |
+| [undertranslations.com](https://undertranslations.com) | Spanish | 2026-12-29 |
+| [up-manga.com](https://www.up-manga.com) | Thai | 2026-12-29 |
+| [utoon.us](https://www.utoon.us) | English, UToon | ❌ failing since 2026-12-29 (checked 2026-12-29) |
+| [utsukushii-bg.com](https://utsukushii-bg.com) | Bulgarian | 2026-12-29 |
 | [uzaymanga.com](https://uzaymanga.com) |  | 2026-10-18 |
-| [v7.kiryuu.to](https://v7.kiryuu.to) | Indonesian | 2026-12-16 |
-| [valirscans.org](https://valirscans.org) | English, locked chapters skipped | 2026-12-08 |
+| [v7.kiryuu.to](https://v7.kiryuu.to) | Indonesian | 2026-12-29 |
+| [valirscans.org](https://valirscans.org) | English, locked chapters skipped | 2026-12-29 |
 | [vermanhwa.com](https://vermanhwa.com) \* | Spanish | 2026-11-02 |
 | [vinlandsaga.website](https://vinlandsaga.website) | English, single series | 2026-12-22 |
-| [violetmanga.com](https://violetmanga.com) | Violet Scans, former violetscans.org | 2026-12-08 |
+| [violetmanga.com](https://violetmanga.com) | Violet Scans, former violetscans.org | 2026-12-29 |
 | [visorotaku.com](https://visorotaku.com) | Spanish | 2026-12-16 |
 | [vortexscans.org](https://vortexscans.org) |  | 2026-12-16 |
 | [w14.maid-sama.com](https://w14.maid-sama.com) | English, single series, rotating wNN subdomain | 2026-12-22 |
 | [w14.punchonemanga.com](https://w14.punchonemanga.com) | English, single series | 2026-12-22 |
 | [w2.dandadanmanga.net](https://w2.dandadanmanga.net) | English, single series | 2026-11-29 |
 | [w2.omniscient-readers-viewpoint.online](https://w2.omniscient-readers-viewpoint.online) | English, single series | 2026-12-16 |
-| [w2.ruridragon.com](https://w2.ruridragon.com) | English, single series | 2026-12-08 |
+| [w2.ruridragon.com](https://w2.ruridragon.com) | English, single series | 2026-12-29 |
 | [w22.thebeginningaftertheendmanga.com](https://w22.thebeginningaftertheendmanga.com) | English, single series | 2026-12-16 |
 | [w26.boruto-twobluevortex.com](https://w26.boruto-twobluevortex.com) | English, single series | 2026-12-22 |
 | [w27.onepunchman-manga.net](https://w27.onepunchman-manga.net) | English, single series | 2026-12-22 |
-| [w28.jujutsukaisen-online.com](https://w28.jujutsukaisen-online.com) | English, single series | 2026-12-16 |
+| [w28.jujutsukaisen-online.com](https://w28.jujutsukaisen-online.com) | English, single series | 2026-12-29 |
 | [w28.read-tokyorevengers.com](https://w28.read-tokyorevengers.com) | English, single series | 2026-12-22 |
 | [w50.blue-lock-manga.com](https://w50.blue-lock-manga.com) | English, single series | 2026-12-22 |
 | [w53.omniscientreaderviewpoint.com](https://w53.omniscientreaderviewpoint.com) | English, single series | 2026-12-22 |
 | [w6.dandadan.net](https://w6.dandadan.net) | English, single series | 2026-12-22 |
 | [w82.thetowerofgod.com](https://w82.thetowerofgod.com) | English, single series | 2026-12-22 |
-| [w9.kaijimanga.com](https://w9.kaijimanga.com) | English, single series | 2026-12-16 |
-| [webtoonia.fun](https://webtoonia.fun) | Turkish, former diamondfansub.com, some NSFW | 2026-12-08 |
+| [w9.kaijimanga.com](https://w9.kaijimanga.com) | English, single series | 2026-12-29 |
+| [webtoonia.fun](https://webtoonia.fun) | Turkish, former diamondfansub.com, some NSFW | ❌ failing since 2026-12-29 (checked 2026-12-29) |
 | [webtoons.com](https://www.webtoons.com) | WEBTOON, free episodes only | 2026-12-22 |
-| [weebcentral.com](https://weebcentral.com) |  | 2026-12-08 |
-| [witchtoons.net](https://witchtoons.net) | WitchToons, former witchscans.com | 2026-12-08 |
+| [weebcentral.com](https://weebcentral.com) |  | 2026-12-29 |
+| [witchtoons.net](https://witchtoons.net) | WitchToons, former witchscans.com | 2026-12-29 |
 | [wolfscanbr.blogspot.com](https://wolfscanbr.blogspot.com) | Portuguese | 2026-12-16 |
-| [writerscans.com](https://writerscans.com) |  | 2026-12-08 |
+| [writerscans.com](https://writerscans.com) |  | 2026-12-29 |
 | [ww1.the-blue-lock.com](https://ww1.the-blue-lock.com) | English, single series, use a chapter URL | 2026-12-22 |
-| [ww12.readsnk.com](https://ww12.readsnk.com) | English | 2026-12-08 |
-| [ww12.tokyoghoulre.com](https://ww12.tokyoghoulre.com) | English | 2026-12-08 |
-| [ww13.readonepiece.com](https://ww13.readonepiece.com) | English | 2026-12-08 |
+| [ww12.readsnk.com](https://ww12.readsnk.com) | English | 2026-12-29 |
+| [ww12.tokyoghoulre.com](https://ww12.tokyoghoulre.com) | English | 2026-12-29 |
+| [ww13.readonepiece.com](https://ww13.readonepiece.com) | English | 2026-12-29 |
 | [ww4.readsololeveling.org](https://ww4.readsololeveling.org/manga/solo-leveling-ragnarok/) | English | ❌ failing since 2026-12-16 (checked 2026-12-16) |
 | [ww5.blmangafree.com](https://ww5.blmangafree.com) | English, single series | 2026-12-22 |
-| [ww6.readchainsawman.com](https://ww6.readchainsawman.com) | English | 2026-12-08 |
-| [ww6.readjujutsukaisen.com](https://ww6.readjujutsukaisen.com/manga/jujutsu-kaisen/) | English | 2026-12-08 |
-| [ww6.readkingdom.com](https://ww6.readkingdom.com) | English | 2026-12-08 |
+| [ww6.readchainsawman.com](https://ww6.readchainsawman.com) | English | 2026-12-29 |
+| [ww6.readjujutsukaisen.com](https://ww6.readjujutsukaisen.com/manga/jujutsu-kaisen/) | English | 2026-12-29 |
+| [ww6.readkingdom.com](https://ww6.readkingdom.com) | English | 2026-12-29 |
 | [ww7.readopm.com](https://ww7.readopm.com/manga/one-punch-man/) | English | 2026-12-16 |
 | [ww8.read7deadlysins.com](https://ww8.read7deadlysins.com) | English | 2026-12-22 |
-| [ww9.readfairytail.com](https://ww9.readfairytail.com) | English | 2026-12-08 |
-| [www2.gachiakutas.com](https://www2.gachiakutas.com) | English, single series | 2026-12-16 |
-| [xn--l3c0azab5a2gta.com](https://www.xn--l3c0azab5a2gta.com) | Thai | 2026-12-08 |
-| [xsano-manga.com](https://www.xsano-manga.com) | Arabic | ❌ failing since 2026-12-08 (checked 2026-12-08) |
-| [yakshacomics.com](https://yakshacomics.com) | English | 2026-12-08 |
+| [ww9.readfairytail.com](https://ww9.readfairytail.com) | English | 2026-12-29 |
+| [www2.gachiakutas.com](https://www2.gachiakutas.com) | English, single series | 2026-12-29 |
+| [xn--l3c0azab5a2gta.com](https://www.xn--l3c0azab5a2gta.com) | Thai | 2026-12-29 |
+| [xsano-manga.com](https://www.xsano-manga.com) | Arabic | ❌ failing since 2026-12-08 (checked 2026-12-29) |
+| [yakshacomics.com](https://yakshacomics.com) | English | 2026-12-29 |
 | [yaoiflix.nl](https://yaoiflix.nl) | Turkish, mostly NSFW | 2026-12-16 |
-| [yaoihub.org](https://yaoihub.org) | English, mostly NSFW | ❌ failing since 2026-12-08 (checked 2026-12-08) |
-| [yaoiscan.me](https://yaoiscan.me) | English, NSFW | 2026-12-08 |
-| [yaoiscan.org](https://yaoiscan.org) | English, mostly NSFW, BL | 2026-12-08 |
+| [yaoihub.org](https://yaoihub.org) | English, mostly NSFW | ❌ failing since 2026-12-08 (checked 2026-12-29) |
+| [yaoiscan.me](https://yaoiscan.me) | English, NSFW | 2026-12-29 |
+| [yaoiscan.org](https://yaoiscan.org) | English, mostly NSFW, BL | 2026-12-29 |
 | [yokai-team.blogspot.com](https://yokai-team.blogspot.com) | Arabic | ❌ failing since 2026-12-16 (checked 2026-12-16) |
 | [younganimal.com](https://younganimal.com) | Japanese, Young Animal (Comici) | 2026-11-30 |
 | [youngchampion.jp](https://youngchampion.jp) | Japanese (Comici) | 2026-11-30 |
-| [yuri-online.com](https://yuri-online.com) | Spanish, mostly NSFW | ❌ failing since 2026-12-08 (checked 2026-12-08) |
-| [yurilab.top](https://yurilab.top) | Indonesian, yuri, some NSFW | 2026-12-08 |
+| [yuri-online.com](https://yuri-online.com) | Spanish, mostly NSFW | ❌ failing since 2026-12-08 (checked 2026-12-29) |
+| [yurilab.top](https://yurilab.top) | Indonesian, yuri, some NSFW | 2026-12-29 |
 | [yurimoonsub.blogspot.com](https://yurimoonsub.blogspot.com) | Arabic, mostly NSFW | 2026-12-16 |
-| [yurionair.top](https://yurionair.top) | Yuri Verso, Portuguese, yuri, some NSFW | 2026-12-08 |
+| [yurionair.top](https://yurionair.top) | Yuri Verso, Portuguese, yuri, some NSFW | 2026-12-29 |
 | [zenithscans.com](https://zenithscans.com) | Turkish | ❌ failing since 2026-11-23 (checked 2026-12-16) |
-| [zinmanga.net](https://www.zinmanga.net) | ZinManga, English | 2026-12-08 |
-| [zonatmo.org](https://zonatmo.org) | TuMangaOnline, former zonatmo.com | ❌ failing since 2026-12-08 (checked 2026-12-08) |
+| [zinmanga.net](https://www.zinmanga.net) | ZinManga, English | 2026-12-29 |
+| [zonatmo.org](https://zonatmo.org) | TuMangaOnline, former zonatmo.com | ❌ failing since 2026-12-08 (checked 2026-12-29) |
 
 Verified weekly by CI. Sites marked `*` open a browser window, so they are checked by hand and their dates are older. `—` means not checked yet.
 
